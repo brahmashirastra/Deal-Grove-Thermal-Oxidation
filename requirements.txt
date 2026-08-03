@@ -1,0 +1,9 @@
+numpy>=2.0
+
+# scipy: the growth ODE (solve_ivp), the recipe root find (brentq), and
+# the Monte Carlo capability statistics (norm).
+scipy>=1.10
+
+# matplotlib: figures only. The model, its self-tests and the pytest
+# suite do not need it.
+matplotlib>=3.6
