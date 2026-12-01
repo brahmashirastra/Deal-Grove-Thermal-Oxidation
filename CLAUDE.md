@@ -8,11 +8,12 @@ Scope boundary
 Upstream (private repo `brahmashirastra/tcad-plan`)
 - Vol I chapter 2 (oxidation); suite rules in chapter 1; milestones O1 to O8 with gates V1, V2, V5 in chapter 5; benchmarks in Appendix B.
 - Open questions live in `notes/CONFLICTS.md` (register, C-xx). Never edit it here; propose entries in the report.
-- Find a source page: `python3 tools/find.py "<query>"` in tcad-plan, then `tools/page.sh`.
+- Access: cloud chats attach the private repo (add_repo `brahmashirastra/tcad-plan`) and clone it as its own CLAUDE.md says; run `python3 tools/find.py "<query>"` and `tools/page.sh <key> <page>` inside that clone, and read numbers from the page image.
 
 Work rules
-- Load the `tcad-coding-assistant` skill, then read `.agent/always.md`. One module per task, named by milestone ID.
+- Load the `tcad-coding-assistant` skill, then read `.agent/always.md`. One module per task, named by milestone ID. If that skill is not available, read `vol1/coding_skill.md` in tcad-plan (same contract).
 - `specs/` holds one spec per module (see `specs/README.md`); implement only specs with `Status: accepted`.
+- No spec yet for a milestone: the first task is to draft it (`Status: draft`) from its Vol I chapter and ch05 rows. It becomes `accepted` only when every benchmark row has a source (Vol I ch06) and the maintainer sets it; no code before that.
 - `DECISIONS.md` is append-only (D-n entries); `PROVENANCE.md` traces every number.
 - Public repo: nothing personal in any file or commit.
 
