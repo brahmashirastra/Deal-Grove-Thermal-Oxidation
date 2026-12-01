@@ -1,0 +1,19 @@
+{
+ "sources": [
+  "CLAUDE.md",
+  "README.md",
+  "PROVENANCE.md",
+  "DECISIONS.md",
+  "specs/*.md",
+  ".agent/*.md",
+  "*.py"
+ ],
+ "skip": [],
+ "rule_files": [
+  ".agent/rules.md"
+ ],
+ "startup_files": [
+  "CLAUDE.md",
+  ".agent/always.md"
+ ]
+}
