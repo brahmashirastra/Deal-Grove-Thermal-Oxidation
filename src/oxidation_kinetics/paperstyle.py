@@ -178,7 +178,9 @@ def panel_label(ax, letter: str, x: float = 0.03, y: float = 0.95) -> None:
 def save(fig, stem: str, outdir) -> list:
     """Write ``<stem>.pdf`` (vector) and ``<stem>.png`` (300 dpi) to outdir.
 
-    The PDF carries no creation date, so a rerun gives the same file.
+    The PDF carries no creation date. With LaTeX on, the embedded font
+    subsets get new random tags on each run, so the PDF bytes still change;
+    the PNG and the figure report do not.
     """
     import logging
     from pathlib import Path
