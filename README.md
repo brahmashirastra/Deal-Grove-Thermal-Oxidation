@@ -64,41 +64,24 @@ python scripts/legacy/oed.py                    # oxidation-enhanced diffusion c
 supersaturation against measured data, and the sign flip between
 interstitial and vacancy diffusers.
 
-![OED](docs/figures/fig10_oxidation_enhanced_diffusion.png)
+![OED](docs/figures/fig12_oxidation_enhanced_diffusion.png)
 
 **The Massoud thin-oxide enhancement** — where pure Deal–Grove fails.
 
-![Thin-oxide regime](docs/figures/fig03_thin_oxide_massoud.png)
+![Thin-oxide regime](docs/figures/fig05_thin_oxide_massoud.png)
 
 **Full furnace recipe** — temperature and growth through the recipe, with
 each segment's share of growth against its share of the boron thermal
 budget.
 
-![Furnace recipe](docs/figures/fig04_furnace_recipe.png)
+![Furnace recipe](docs/figures/fig06_furnace_recipe.png)
 
 **Process capability** — 20,000-sample distributions for three control
 scenarios against the ±2 percent spec.
 
-![Monte Carlo capability](docs/figures/fig05_monte_carlo_cpk.png)
+![Monte Carlo capability](docs/figures/fig09_monte_carlo_cpk.png)
 
-<details>
-<summary>All eleven figures</summary>
-
-| File | Content |
-|---|---|
-| `fig01_arrhenius_rate_constants.png` | Arrhenius plots of B and B/A, wet vs dry |
-| `fig02_kinetics_and_validation.png` | Growth curves, ODE vs analytic, linear/parabolic asymptotes |
-| `fig03_thin_oxide_massoud.png` | Thin-regime growth and growth-rate anatomy |
-| `fig04_furnace_recipe.png` | Recipe profile, growth vs thermal-budget shares |
-| `fig05_monte_carlo_cpk.png` | Capability histograms with fitted normals |
-| `fig06_sensitivity_tornado.png` | Thickness shift per 1σ of each tool input |
-| `fig07_design_chart.png` | Thickness vs time for a temperature family |
-| `fig08_recipe_design_map.png` | Iso-thickness contours over (soak time, temperature) |
-| `fig09_cpk_vs_temperature_control.png` | Cpk and ppm vs temperature stability |
-| `fig10_oxidation_enhanced_diffusion.png` | Interstitial supersaturation and dopant response |
-| `fig11_orientation_and_consumption.png` | Orientation family and where the silicon goes |
-
-</details>
+All twelve figures and three animated demos are in `docs/figures/`, made by `scripts/make_figures.py` and `scripts/make_demos.py`.
 
 Every curve comes from the model itself. None is copied from a printed plot.
 

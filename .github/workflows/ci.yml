@@ -27,6 +27,14 @@ jobs:
           python scripts/legacy/oed.py
           python scripts/legacy/deal_grove_oxidation.py > /tmp/legacy_report.txt
           diff tests/data/legacy_report_expected.txt /tmp/legacy_report.txt
+          test "$(ls build/legacy_figures/fig*.png | wc -l)" -eq 11
       - name: Figures regenerate (V5)
         run: |
-          for f in docs/figures/fig*.png; do test -s "build/legacy_figures/$(basename "$f")" || { echo "missing $f"; exit 1; }; done
+          python scripts/make_figures.py --outdir /tmp/figs > /tmp/figures_report.txt
+          diff tests/data/figures_report_expected.txt /tmp/figures_report.txt
+          for f in docs/figures/fig*.png; do test -s "/tmp/figs/$(basename "$f")" || { echo "missing $f"; exit 1; }; done
+      - name: Demos regenerate
+        if: matrix.python-version == '3.12'
+        run: |
+          python scripts/make_demos.py --outdir /tmp/demos
+          for f in docs/figures/demo_*.gif; do test -s "/tmp/demos/$(basename "$f")" || { echo "missing $f"; exit 1; }; done
