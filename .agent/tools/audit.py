@@ -8,14 +8,14 @@ Checks:
   2 GROWTH    loaded files that grew since the last snapshot (how/_state/sizes.json).
   3 STALE     next.md older than 7 days, area logs silent for 14 days.
   4 RULES     counters (harmful > helpful), near-duplicate rules.
-  5 HOTSPOTS  from how/usage.md: areas with the most tool calls, big files opened most often.
-Usage: python3 how/tools/audit.py [--quiet] [--save] [--report FILE] [--strict]   (--strict: exit 1 if a startup is over budget)
+  5 HOTSPOTS  from the usage log, if the repo keeps one: areas with the most tool calls, big files opened most often.
+Usage: python3 .agent/tools/audit.py [--quiet] [--save] [--report FILE] [--strict]   (--strict: exit 1 if a startup is over budget)
 Budget and limits: how/tools/audit.json or <agent dir>/config.json if present: {"startup_budget_tokens": 5000, "stale_days": 14}
 """
 import collections, datetime, glob, importlib.util, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-AGENT = os.path.dirname(HERE)  # "how" in Foundry, ".agent" in other repos
+AGENT = os.path.dirname(HERE)  # the .agent folder
 ROOT = os.path.dirname(AGENT)
 CFG = {"startup_files": ["CLAUDE.md", "how/skills/seed/SKILL.md", "how/always.md", "MEMORY.md"], "startup_budget_tokens": 5000, "stale_days": 14, "next_days": 7, "growth_pct": 25, "growth_bytes": 1024}
 for _f in (os.path.join(HERE, "audit.json"), os.path.join(AGENT, "config.json")):
