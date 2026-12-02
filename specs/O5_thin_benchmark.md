@@ -1,5 +1,5 @@
 Milestone: O5
-Status: accepted
+Status: implemented
 # thin-regime benchmark: withdraw 3.20 nm; regress against eye-read Massoud 1987 Fig. 5
 
 ## Purpose
@@ -57,3 +57,9 @@ Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (
 - C-43: time form not used against the 800 C points.
 - C-26 sub-item: comparison uses the Table III nodes (the default set); `massoud_1985_fit` is not asserted against Fig 5.
 - The "within about 3 %" and "5-19 % low" rows: own calculation, tcad-plan `figures/src/massoud_pairing.py` (worst 3.2 %; icf 5.1-19.6 % low). Tolerances T5: each point within 4 %; icf pairing low by 4-25 % at every point. X0 = 20 A (as in the script).
+
+## Implementation (2026-12-02)
+`tests/data/massoud1987_fig5_eyeread.yaml` (eye-read, +/-5 A, X0 20 A) and `tests/test_oxidation_massoud_fig5.py`
+(`test_fig5_massoud_1985[800|900|1000]`, `test_fig5_icf_massoud_is_low`, marker `eyeread`), tolerance class T5: the
+`massoud_1985` default within 4 % of every point, `icf_massoud` low by 4-25 %. `tests/test_docs_hygiene.py`: no 3.20 nm
+benchmark anywhere; 3.20 nm is reached after 42.01 min (documented non-benchmark).

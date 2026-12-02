@@ -1,0 +1,58 @@
+# Deal-Grove parameter sets (milestone O3). One set = one source; sets are never mixed.
+# B = B0 exp(-EaB/kT); B/A = BA0 exp(-EaBA/kT) for (111), scaled to (110) and (100) by the orientation block.
+# time_unit says how the source prints the prefactors (min or h); the loader converts to um^2/min and um/min.
+# Registry ids are rows of tcad-plan constants/constants.csv.
+dry:
+  icf:
+    B0: 12.87
+    EaB: 1.23
+    BA0: 1.04e5
+    EaBA: 2.0
+    time_unit: min
+    source: plummer2023icf Table 6-1 (PDF p.264), dry O2
+    registry: ox.icf.dry.B_pre, ox.icf.dry.B_Ea, ox.icf.dry.BA_pre, ox.icf.dry.BA_Ea (VR#1)
+    status: verified in print
+  pdg2000:
+    B0: 7.72e2
+    EaB: 1.23
+    BA0: 6.23e6
+    EaBA: 2.0
+    time_unit: h
+    source: plummer2000vlsi Table 6.2 (PDF p.300, 1999 web draft), dry O2
+    registry: ox.pdg.dry.* (VR#13)
+    status: verified in print
+wet:
+  icf:
+    B0: 7.0
+    EaB: 0.78
+    BA0: 2.95e6
+    EaBA: 2.05
+    time_unit: min
+    source: plummer2023icf Table 6-1 (PDF p.264), H2O
+    registry: ox.icf.wet.B_pre, ox.icf.wet.B_Ea, ox.icf.wet.BA_pre, ox.icf.wet.BA_Ea (VR#1)
+    status: verified in print
+    valid_min_c: 900.0      # ICF ch 6 text: the wet table is an extrapolation below about 900 C (second-hand, C-04)
+  pdg2000_h2o:
+    B0: 3.86e2
+    EaB: 0.78
+    BA0: 1.63e8
+    EaBA: 2.05
+    time_unit: h
+    source: plummer2000vlsi Table 6.2 (PDF p.300, 1999 web draft), H2O (steam)
+    registry: ox.pdg.h2o.* (VR#13)
+    status: verified in print
+  pdg2000_wet_o2:
+    B0: 2.14e2
+    EaB: 0.71
+    BA0: 8.95e7
+    EaBA: 2.05
+    time_unit: h
+    source: plummer2000vlsi Table 6.2 (PDF p.300, 1999 web draft), wet O2 (95 C bubbler)
+    registry: ox.pdg.wet_o2.* (VP1201)
+    status: verified in print
+orientation:
+  # (B/A)_111 = 1.4 (B/A)_110 = 1.68 (B/A)_100; B carries no orientation (ICF eq 6.20)
+  ratio_111_over_100: 1.68     # plummer2023icf Table 6-1 / eq 6.20, PDF p.264 (ox.icf.orient.111_over_100, VR#1)
+  ratio_111_over_110: 1.4      # plummer2023icf eq 6.20, PDF p.269 (ox.icf.orient.111_over_110, VP1201)
+pressure:
+  dry_BA_exponent: 0.75        # design choice inside ICF eq 6.19's 0.7-0.8 (decision D-7)

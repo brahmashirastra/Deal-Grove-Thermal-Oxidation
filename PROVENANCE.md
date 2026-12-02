@@ -210,3 +210,14 @@ reproduced in `tests/test_recipe.py` at tolerance class T2 (D-3). The parameter-
 registry (`src/oxidation_kinetics/parameter_sets.py`) names the source of every set
 a recipe can select, and every `run_recipe` result repeats the set names, their
 sources, the constants mode and the recipe hash in its provenance block.
+
+## Parameter sets and thin oxide (O3-O5)
+
+Every Deal-Grove and Massoud number the engine uses is in `src/oxidation_kinetics/data/`, one named set per source,
+each with its source key and locator, its tcad-plan registry row and a status word: ICF Table 6-1 (plummer2023icf,
+PDF p.264), PDG Table 6.2 (plummer2000vlsi, PDF p.300, per hour), Massoud Part I Table III and the p.1751 fits
+(massoud1985a_kinetics), Massoud Part I Table I C2 and L2 (massoud1985b_part1), and the 1987 time-form constants
+(massoud1987 Table I). The orientation ratios 1.68 / 1.4 are ICF eq. 6.20; the dry pressure exponent 0.75 is a design
+choice inside ICF's 0.7-0.8 (D-7). The O4 thickness rows (59.6 / 69.6 / 59.2 / 49.1 A, 4.915 / 2.475 nm and the F4 table)
+are own calculations of tcad-plan `figures/src/massoud_pairing.py` and `F4_massoud.py`, labelled regression. The O5
+points are eye-read from massoud1987 Fig. 5 (p.3420), +/-5 A, in `tests/data/massoud1987_fig5_eyeread.yaml`.

@@ -19,10 +19,11 @@ dev = ["pytest>=7", "ruff>=0.5", "matplotlib>=3.6"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-oxidation_kinetics = ["schemas/*.json"]
+oxidation_kinetics = ["schemas/*.json", "data/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["eyeread: compares a model with points read by eye from a printed plot (tolerance class T5)"]
 
 [tool.ruff]
 line-length = 120

@@ -1,0 +1,11 @@
+# Measured dry-O2 (100) thickness against time, 1 atm, massoud1987 Fig. 5 (JAP 62, p.3420).
+# status: eye-read from a 300 dpi render, not digitised; reading uncertainty +/-5 A (Vol I appB tab:b-fig5).
+# Same points as tcad-plan figures/src/massoud_pairing.py.
+source: massoud1987 Fig. 5, p.3420
+status: eye-read
+uncertainty_A: 5
+x0_A: 20          # start thickness used by the own calculation (massoud_pairing.py); the print gives 10-25 A
+points:           # temperature C: [[time min, thickness A], ...]
+  800: [[100, 85], [250, 150], [500, 240], [750, 325], [1000, 395], [1250, 468]]
+  900: [[18, 90], [50, 175], [100, 272], [200, 425], [300, 580]]
+  1000: [[10, 170], [20, 265], [40, 415], [60, 540], [80, 670]]

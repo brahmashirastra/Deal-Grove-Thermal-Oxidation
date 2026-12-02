@@ -18,7 +18,7 @@
     "constants_mode": {"enum": ["exact", "book_examples", "devsim_parity"]},
     "parameter_sets": {
       "type": "object",
-      "propertyNames": {"enum": ["oxidation.dg.dry", "oxidation.dg.wet", "oxidation.thin", "diffusivity.boron"]},
+      "propertyNames": {"enum": ["oxidation.dg.dry", "oxidation.dg.wet", "oxidation.thin", "oxidation.thin_form", "diffusivity.boron"]},
       "additionalProperties": {"type": "string"}
     },
     "conditions": {

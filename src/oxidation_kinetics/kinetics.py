@@ -1,9 +1,12 @@
 """Deal-Grove rate constants (ICF Table 6-1), orientation and pressure scaling, closed forms. Moved from the v1
-module `deal_grove_oxidation.py` in O1 without changes to any number (see PROVENANCE.md)."""
+module `deal_grove_oxidation.py` in O1 without changes to any number (see PROVENANCE.md). Since O3 the numbers live in
+`data/oxidation_dg.yaml` and `data/massoud.yaml`; the v1 dicts below are built from those files, and `rate_constants`
+selects a named set (`dg_set`)."""
 from __future__ import annotations
 
 import numpy as np
 
+from . import paramdata
 from .constants import C_TO_K, K_B
 from .errors import ExtrapolationWarning, RefusalError  # noqa: F401  (re-exported)
 
@@ -22,10 +25,8 @@ A_TO_UM = 1.0e-4            # Angstrom to micrometer
 # with the caption "Deal-Grove (111) oxidation kinetics at 1 atmosphere.
 # For (100) silicon, the B/A values should be divided by 1.68."
 # B is in um^2/min; B/A is in um/min; activation energy is in eV.
-ARRHENIUS = {
-    "dry": {"B0": 12.87, "EaB": 1.23, "BA0": 1.04e5, "EaBA": 2.00},
-    "wet": {"B0": 7.00,  "EaB": 0.78, "BA0": 2.95e6, "EaBA": 2.05}
-}
+ARRHENIUS = {env: {k: paramdata.dg_set(env, "icf")[k] for k in ("B0", "EaB", "BA0", "EaBA")}
+             for env in ("dry", "wet")}   # data/oxidation_dg.yaml, set icf
 
 # Table 6-1 carries a limitation that this model inherits: for wet
 # oxidation below about 900 C the linear constant is roughly twice, and the
@@ -34,7 +35,7 @@ ARRHENIUS = {
 # modern simulators do not. Growth below this temperature in a wet ambient is
 # therefore extrapolation, and simulate_recipe warns once when a recipe
 # crosses it.
-WET_TABLE_VALID_MIN_C = 900.0
+WET_TABLE_VALID_MIN_C = paramdata.dg_set("wet", "icf")["valid_min_c"]
 
 # Why wet >> dry: the oxidant's equilibrium solubility C* in SiO2 at 1000 C
 # is ~3e19 cm^-3 for H2O vs ~5.2e16 cm^-3 for O2 (Deal & Grove 1965);
@@ -45,14 +46,15 @@ WET_TABLE_VALID_MIN_C = 900.0
 # so the factors below are B/A relative to (111). Only B/A carries the
 # orientation, because it is the interface reaction that sees the available
 # bond density; B is diffusion through existing oxide and does not.
-ORIENTATION_FACTOR = {"111": 1.0, "110": 1.0 / 1.4, "100": 1.0 / 1.68}
+_OR = paramdata.load("oxidation_dg")["orientation"]
+ORIENTATION_FACTOR = {"111": 1.0, "110": 1.0 / _OR["ratio_111_over_110"], "100": 1.0 / _OR["ratio_111_over_100"]}
 
 # Pressure dependence, ICF eqs 6.18 and 6.19:
 #     H2O : B/A = (B/A)_1atm * P,      B = B_1atm * P
 #     O2  : B/A = (B/A)_1atm * P^n,    B = B_1atm * P,   n = 0.7 to 0.8
 # Both are Henry's law on the oxidant solubility, with the dry linear term
 # empirically sublinear. Lie, Razouk and Deal (1982) measured about 0.7.
-DRY_PRESSURE_EXPONENT = 0.75
+DRY_PRESSURE_EXPONENT = paramdata.load("oxidation_dg")["pressure"]["dry_BA_exponent"]   # D-7
 
 # Si consumed per unit oxide grown: N(SiO2)/N(Si) = 2.2e22/5.0e22 = 0.44.
 # ICF chapter 6 states the same thing as a 2.2 times volume expansion of the
@@ -99,10 +101,9 @@ def silicon_consumed_um(x_oxide_um):
 # that a nonlinear pressure dependence has been observed in the thin regime
 # too. rate_constants therefore refuses use_massoud away from 1 atm rather
 # than mixing a scaled Deal-Grove term with an unscaled thin-oxide one.
-MASSOUD = {
-    "100": {"C2_0_A_min": 6.57e10, "Ea_C2": 2.37, "L2_um": 69.0e-4},
-    "111": {"C2_0_A_min": 5.87e10, "Ea_C2": 2.32, "L2_um": 78.0e-4},
-}
+_C2 = paramdata.load("massoud")["table_I_C2"]
+MASSOUD = {o: {"C2_0_A_min": _C2[o]["C2_0"], "Ea_C2": _C2[o]["EaC2"], "L2_um": _C2[o]["L2"] * 1.0e-4}
+           for o in ("100", "111")}   # data/massoud.yaml; (110) is stored there but refused until tested (O4)
 
 # Boron intrinsic diffusivity in Si.
 # Source: Plummer and Griffin, Integrated Circuit Fabrication, Table 7.2
@@ -137,7 +138,7 @@ def arrhenius(prefactor: float, ea_ev: float, temp_k):
     """
     return prefactor * np.exp(-ea_ev / (K_B * temp_k))
 
-def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_atm = 1.0):
+def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_atm = 1.0, dg_set: str = "icf"):
     """
     Return B, B/A, A for the given conditions.
     B     : parabolic rate constant, um^2/min (oxidant diffusion through oxide)
@@ -145,15 +146,27 @@ def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_
     A     : B / (B/A), um; ~2x the linear->parabolic transition thickness
 
     Vectorized: temp_c and pressure_atm may be numpy arrays for Monte Carlo.
+
+    dg_set (O3) names the parameter set: dry `icf` (default) | `pdg2000` | `massoud_1985` | `massoud_1985_fit`;
+    wet `icf` (default) | `pdg2000_h2o` | `pdg2000_wet_o2`. The Massoud sets are dry, 1 atm, 800-1000 C, and carry
+    their own orientation data; outside that they refuse (no extrapolation).
     """
     env = environment.lower()
     if env not in ARRHENIUS:
          raise ValueError(f"Environment must be 'dry' or 'wet', got {environment!r}")
+    if dg_set in MASSOUD_DG_SETS:
+        if env != "dry":
+            raise RefusalError(f"{dg_set!r} is a dry O2 set; wet steps use a wet set (icf, pdg2000_h2o, pdg2000_wet_o2)")
+        if not np.all(np.isclose(pressure_atm, 1.0)):
+            raise RefusalError(f"{dg_set!r} B, B/A are 1 atm measurements (C-23); use a Deal-Grove set away from 1 atm")
+        B, BA = massoud_B_BA(temp_c, orientation, dg_set)
+        B, BA = np.asarray(B, float), np.asarray(BA, float)
+        return B, BA, B / BA
     if orientation not in ORIENTATION_FACTOR:
         raise ValueError(f"Orientation must be one of {sorted(ORIENTATION_FACTOR)}, "
                          f"got {orientation!r}. Eq 6.20 gives the (111), (110) "
                          f"and (100) chain and nothing further.")
-    p = ARRHENIUS[env]
+    p = ARRHENIUS[env] if dg_set == "icf" else paramdata.dg_set(env, dg_set)
     temp_k = np.asarray(temp_c, dtype=float) + C_TO_K
 
     # Base rate constants at 1 atm.
@@ -176,6 +189,48 @@ def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_
 
     A = B / BA
     return B, BA, A
+
+MASSOUD_DG_SETS = ("massoud_1985", "massoud_1985_fit")
+
+
+def massoud_B_BA(temp_c, orientation="100", dg_set="massoud_1985"):
+    """Massoud's own dry B (um^2/min) and B/A (um/min), (O3; data/massoud.yaml).
+
+    massoud_1985: Table III nodes (massoud1985a_kinetics p.1750), ln B and ln(B/A) linear in 1/T between nodes
+    (Vol I's interpolation rule, decision D-4). massoud_1985_fit: the printed Arrhenius fits (p.1751), the
+    T <= 1000 C branch inside the valid range. Both refuse outside 800-1000 C and orientations without data.
+    """
+    data = paramdata.load("massoud")
+    lo, hi = data["range_c"]
+    tc = np.asarray(temp_c, dtype=float)
+    if np.any(tc < lo - 1e-9) or np.any(tc > hi + 1e-9):
+        raise RefusalError(f"{dg_set!r} is measured over {lo:g}-{hi:g} C only; got {temp_c} C (no extrapolation)")
+    if orientation == "110":
+        raise RefusalError(f"orientation (110) is refused for {dg_set!r} until tested (spec O4); supported: 100, 111")
+    temp_k = tc + C_TO_K
+    if dg_set == "massoud_1985":
+        nodes = data["table_III"]["nodes"].get(orientation)
+        if nodes is None:
+            raise RefusalError(f"no Table III nodes for orientation {orientation!r}; supported: 100, 111")
+        ts = sorted(nodes)
+        inv = [1.0 / (float(t) + C_TO_K) for t in ts][::-1]           # increasing 1/T
+        lnB = [np.log(nodes[t][0]) for t in ts][::-1]
+        lnBA = [np.log(nodes[t][1]) for t in ts][::-1]
+        B_A2 = np.exp(np.interp(1.0 / temp_k, inv, lnB))
+        BA_A = np.exp(np.interp(1.0 / temp_k, inv, lnBA))
+    elif dg_set == "massoud_1985_fit":
+        fit = data["fit_1985"].get(orientation)
+        if fit is None:
+            raise RefusalError(f"massoud_1985_fit is printed for (100) only in the registry; got {orientation!r}")
+        lo_b, hi_b = fit["lt1000"], fit["gt1000"]
+        use_hi = tc > 1000.0
+        B_A2 = np.where(use_hi, arrhenius(hi_b["B0"], hi_b["EaB"], temp_k), arrhenius(lo_b["B0"], lo_b["EaB"], temp_k))
+        BA_A = np.where(use_hi, arrhenius(hi_b["BA0"], hi_b["EaBA"], temp_k),
+                        arrhenius(lo_b["BA0"], lo_b["EaBA"], temp_k))
+    else:
+        raise ValueError(f"unknown Massoud set {dg_set!r}; registered: {', '.join(MASSOUD_DG_SETS)}")
+    return B_A2 * A_TO_UM ** 2, BA_A * A_TO_UM
+
 
 #----------------------------------------------------------------------------
 # Section 2 - Closed-Form Deal-Grove Solution and Inverse Recipe Solver

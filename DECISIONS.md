@@ -117,3 +117,19 @@ Options and choices (each a design choice unless a source is named):
 - Legacy API: the pre-soak helpers in `capability.py` and `sensitivity_tornado` now take the recipe's segments; called without them they raise. The root adapter `deal_grove_oxidation.py` keeps v1 calls working: its `default_recipe(soak_min, soak_temp_c)` reads the example file, and its wrappers pass those segments. Text report and `python oed.py` output unchanged from O1 (diffed). The adapter's module `__getattr__` no longer loads the figures module for dunder probes (an import cycle found here).
 Consequence: pyproject adds `pyyaml>=6.0` and `jsonschema>=4.18` and ships the schema as package data; 23 new tests (66 total).
 Register: C-04, C-23 (unchanged defaults), C-40 via D-4.
+
+## D-14 oxidation: O3-O5 parameter sets, thin oxide and Fig. 5 benchmark choices
+Context: implementing O3 (named sets), O4 (thin-oxide sets and forms) and O5 (thin benchmark). The specs leave storage, a few refusals and one Vol I sentence open.
+Options and choices (each a design choice unless a source is named):
+- Storage: parameter values live in `src/oxidation_kinetics/data/oxidation_dg.yaml` and `massoud.yaml` (package data), each set with its source, registry row and status; `kinetics.py` builds its tables from them. PyYAML (YAML 1.1) reads `1.04e5` as a string, so `paramdata.load` converts exponent strings to floats; values are unchanged.
+- Legacy flag: `use_massoud=True` (v1) maps to the labelled cross-source set `icf_massoud`, so v1 calls, the text report and `python oed.py` stay byte-identical. A recipe that names no thin set gets the registry default `massoud_1985` (D-4); the example recipe pins `icf_massoud` and is unchanged.
+- Pairing rule (ch02): a `massoud_1985*` thin set supplies the dry B and B/A as well as C2. Naming such a thin set together with an explicit `oxidation.dg.dry` is rejected; provenance records the dry entry as "via oxidation.thin pairing rule".
+- Fit branch: `massoud_1985_fit` uses the p.1751 low-temperature fit for T <= 1000 C (the whole 800-1000 C range); the high-temperature branch is stored, never selected inside the range.
+- Refusals: Massoud sets outside 800-1000 C (Part I range), at P != 1 atm (C-23) and for (110) (stored, not used: no (110) B, B/A in Table III), and for wet ambient. The 800-1000 C refusal also applies to dry steps of a recipe using a Massoud set.
+- Time form (`thin_form: time_1987`, massoud1987 Table I): pairs only with Massoud's own B, B/A sets; refused with `icf_massoud`, and refused in recipes, because the closed form needs time from the start of oxidation at constant temperature. `two_exponential` is not implemented (L1 range only, C1 unverified; O4 open item).
+- F4 table: the "ICF-literal eqs 6.15-6.16" column is not a registered set, so `test_f4_table_900_1000C` asserts the other five columns only.
+- Vol I ch02 says the ICF dry row equals the PDG dry row "to 0.1 %". B agrees to 0.03 %, B/A differs by 0.16 % (1.04e5 x 60 = 6.24e6 against 6.23e6). The test asserts B within 0.1 % and records the B/A ratio exactly; the stated tolerance is not loosened. Proposed register entry C-48: ch02 text should say 0.2 % (or "B to 0.1 %").
+- Fig. 5 (O5): eye-read points live in `tests/data/massoud1987_fig5_eyeread.yaml` (status eye-read, +/-5 A), X0 = 20 A as in tcad-plan `figures/src/massoud_pairing.py`; tolerance class T5 (4 % per point), `icf_massoud` recorded as low by 4-25 %. Tests run (not skipped) under the `eyeread` marker, since T5 is now a stated design tolerance (C-01 stays partly open until a digitised set exists).
+- Hygiene: `tests/test_docs_hygiene.py` greps for the withdrawn 3.20 nm figure and records the documented non-benchmark: the ICF + C2 pairing reaches 3.20 nm from 0.6 nm after 42.01 min at 800 C.
+Consequence: 34 new tests (100 total); O3-O5 specs implemented.
+Register: C-01, C-03, C-23, C-26, C-40 (via D-4), C-43; proposed C-48.

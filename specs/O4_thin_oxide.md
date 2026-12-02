@@ -1,5 +1,5 @@
 Milestone: O4
-Status: accepted
+Status: implemented
 # thin-oxide model: Massoud C2 thickness form (default form) and 1987 time form (selectable)
 
 ## Purpose
@@ -72,3 +72,10 @@ Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (
 - The 59.6 A, 49.1 A, 69.6 A and 59.2 A rows: own calculation, tcad-plan `figures/src/massoud_pairing.py` (2026-12-02, reproduces all four to the quoted digit); tolerance T2.
 - `two_exponential` (C1 term): out of scope for O4; not implemented, because L1(T) is not specified by the source beyond its range (Massoud Part I p.2689 allows dropping C1 with <5 % error).
 - Selector naming (D-9): `oxidation.thin_form: c2 | time_1987` and `oxidation.thin: massoud_1985 | massoud_1985_fit | icf_massoud`.
+
+## Implementation (2026-12-02)
+`thin.py` (`thin_set`, `thin_form`, `time_form_thickness`), `data/massoud.yaml`, recipe pairing in `recipe_io.py` (D-14).
+All rows pass in `tests/test_oxidation_massoud.py` at T2: 59.6, 69.6 / 59.2, 49.1 A; 4.915 / 2.475 nm; 4.501 / 1.878 nm;
+5.778 nm; tau1 12.5, tau2 183 min, K1 1440, K2 730; time form 7.206 nm; the F4 table at 800 / 900 / 1000 C (five columns,
+the ICF-literal column is not a registered set). `test_massoud_1985_nodes_regression` runs: the C-26 sub-item was
+settled for nodes by D-4. `two_exponential` is not implemented (open item above).

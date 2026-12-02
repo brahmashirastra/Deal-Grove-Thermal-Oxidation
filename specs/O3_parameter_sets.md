@@ -1,5 +1,5 @@
 Milestone: O3
-Status: accepted
+Status: implemented
 # parameter sets: Deal-Grove B, B/A as named registry selectors
 
 ## Purpose
@@ -76,3 +76,10 @@ Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (
 - Outside 800-1000 C every `massoud_1985*` set raises `ValueError` (refusal, no extrapolation; skill rule 5).
 - Tolerances for the per-hour, ratio and 1000 C rows: T2.
 - n = 0.75: kept, design choice inside ICF eq 6.19's 0.7-0.8 range (D-7).
+
+## Implementation (2026-12-02)
+`src/oxidation_kinetics/data/oxidation_dg.yaml`, `paramdata.py`, `kinetics.py` (`rate_constants(..., dg_set=)`,
+`massoud_B_BA`), registry in `parameter_sets.py` (D-14). All rows pass in `tests/test_oxidation_param_sets.py`:
+per hour (100) 772.2 / 3.714e6, 420 / 1.054e8; PDG H2O 386 / 9.70e7, ratios 1.088 / 1.086; 1000 C dry 0.01044 / 0.04496 /
+0.2322, wet 0.34325 / 0.80857 / 0.4245; B/A 1.259e-3 / 8.99e-4 / 7.49e-4; fit within 11.7 % of Table III. The ch02
+"PDG dry = ICF dry to 0.1 %" holds for B only; B/A differs by 0.16 % (D-14, proposed C-48).

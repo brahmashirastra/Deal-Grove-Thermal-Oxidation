@@ -10,6 +10,7 @@ from scipy.integrate import solve_ivp
 from .constants import C_TO_K, K_B
 from .kinetics import *  # noqa: F401,F403
 from .thin import *  # noqa: F401,F403
+from .thin import dry_dg_set_for, massoud_delta_rate, resolve_thin
 
 # ----------------------------------------------------------------------------
 # Section 4 -- Non-Isothermal Furnace Recipes
@@ -31,7 +32,7 @@ class Segment:
     ambient     : str    # 'inert', 'dry', or 'wet'
 
 def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0,
-                    use_massoud=True, pts_per_segment=150):
+                    use_massoud=True, pts_per_segment=150, thin_set=None, dg_dry="icf", dg_wet="icf"):
     """
     Integrate the oxide growth over a multi-segment furnace recipe.
     The oxide thickness x is the state variable, so it carries correctly
@@ -39,7 +40,12 @@ def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0
 
     Returns dict with t, x, temp_c arrays, per-segment growth and Dt,
     and segment boundaries for plotting.
+
+    O3/O4: `dg_dry`, `dg_wet` name the Deal-Grove sets and `thin_set` the thin-regime set (default: the v1 meaning
+    of `use_massoud`, i.e. `icf_massoud` or `none`). A massoud_1985* thin set supplies the dry B, B/A too.
     """
+    thin_name = resolve_thin(thin_set, use_massoud)
+    dry_set = dry_dg_set_for(thin_name, dg_dry)
     # Initialize arrays to hold the time, thickness, temperature, and segment boundaries.
     t_all = [np.array([0.0])]
     x_all = [np.array([x_init_um])]
@@ -62,9 +68,11 @@ def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0
             def rhs(t_loc, y, seg=seg):
                 T_loc = seg.temp_start_c + (seg.temp_end_c - seg.temp_start_c) * (
                     t_loc / seg.duration_min)
-                B, _, A = rate_constants(T_loc, seg.ambient, orientation, pressure_atm)
+                dry = seg.ambient.lower() == "dry"
+                B, _, A = rate_constants(T_loc, seg.ambient, orientation, pressure_atm,
+                                         dg_set=dry_set if dry else dg_wet)
                 rate = B / (2.0 * y[0] + A)
-                if use_massoud and seg.ambient.lower() == "dry":
+                if dry and thin_name != "none":
                     rate += massoud_delta_rate(y[0], T_loc, orientation)
                 return [rate]
 

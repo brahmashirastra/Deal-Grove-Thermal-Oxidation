@@ -83,13 +83,25 @@ def validate_recipe(recipe: dict) -> dict:
                            f"{', '.join(ENGINE_CONSTANTS_MODES)}); book_examples is for printed worked examples only "
                            f"(decision D-5) and devsim_parity belongs to the device repo")
 
+    explicit = dict(r.get("parameter_sets") or {})
     sets = dict(DEFAULTS)
-    sets.update(r.get("parameter_sets") or {})
+    sets.update(explicit)
     for kind, name in sets.items():
         try:
             get_set(kind, name)
         except ValueError as exc:
             raise RecipeValidationError(str(exc)) from None
+    thin_name = sets["oxidation.thin"]
+    thin = REGISTRY["oxidation.thin"][thin_name]
+    if thin["pairs_dry"] and "oxidation.dg.dry" in explicit:
+        raise RecipeValidationError(
+            f"oxidation.thin: {thin_name} supplies the dry B, B/A as well as C2 (pairing rule, ch02), so "
+            f"oxidation.dg.dry: {explicit['oxidation.dg.dry']} would mix sources; remove oxidation.dg.dry, or choose "
+            f"oxidation.thin: icf_massoud (labelled cross-source) or none")
+    if sets["oxidation.thin_form"] != "c2":
+        raise RefusalError(f"oxidation.thin_form: {sets['oxidation.thin_form']} is not run by the recipe engine: the "
+                           f"1987 time form needs time from the onset of oxidation at constant temperature (use the "
+                           f"isothermal API, simulate_isothermal(..., thin_form='time_1987'))")
     r["parameter_sets"] = sets
 
     cond = dict(DEFAULT_CONDITIONS)
@@ -103,7 +115,6 @@ def validate_recipe(recipe: dict) -> dict:
             f"orientation {cond['orientation']!r} is not supported by the chosen sets "
             f"({', '.join(f'{k}: {sets[k]}' for k in ('oxidation.dg.dry', 'oxidation.dg.wet', 'oxidation.thin'))}); "
             f"supported: {', '.join(sorted(supported))}")
-    thin = REGISTRY["oxidation.thin"][sets["oxidation.thin"]]
     if thin["atmospheric_only"] and not math.isclose(cond["pressure_atm"], 1.0):
         raise RefusalError(f"pressure_atm = {cond['pressure_atm']} with thin-regime set {sets['oxidation.thin']!r}: "
                            f"the Massoud coefficients are 1 atm measurements (register C-23); use "
@@ -119,6 +130,11 @@ def validate_recipe(recipe: dict) -> dict:
         if step["ambient"] not in AMBIENTS:
             raise RecipeValidationError(f"{label}: ambient {step['ambient']!r} not allowed; allowed: "
                                         f"{', '.join(AMBIENTS)}")
+        rng = thin.get("range_c")
+        if step["ambient"] == "dry" and rng and (min(temps) < rng[0] or max(temps) > rng[1]):
+            raise RefusalError(f"{label}: dry step at {min(temps):g}-{max(temps):g} C is outside the "
+                               f"{rng[0]:g}-{rng[1]:g} C range of oxidation.thin: {thin_name} (no extrapolation); "
+                               f"choose oxidation.thin: icf_massoud or none for this recipe")
     return r
 
 
@@ -135,6 +151,17 @@ def recipe_segments(recipe: dict) -> list[Segment]:
         t0 = float(s.get("temp", s.get("temp_from")))
         t1 = float(s.get("temp", s.get("temp_to")))
         out.append(Segment(s["name"], float(s["duration"]), t0, t1, s["ambient"]))
+    return out
+
+
+def _provenance_sets(sets: dict) -> dict:
+    out = {k: {"name": v, "source": REGISTRY[k][v]["source"]} for k, v in sets.items()}
+    thin = sets["oxidation.thin"]
+    if REGISTRY["oxidation.thin"][thin]["pairs_dry"]:
+        out["oxidation.dg.dry"] = {"name": thin, "source": REGISTRY["oxidation.thin"][thin]["source"],
+                                   "via": "oxidation.thin pairing rule"}
+    if thin in ("icf_massoud",):
+        out["oxidation.thin"]["label"] = "cross-source"
     return out
 
 
@@ -168,8 +195,8 @@ def run_recipe(recipe, pts_per_segment: int = 150) -> dict:
 
     segs = recipe_segments(r)
     res = simulate_recipe(segs, orientation=cond["orientation"], pressure_atm=cond["pressure_atm"],
-                          x_init_um=cond["initial_oxide_um"],
-                          use_massoud=REGISTRY["oxidation.thin"][sets["oxidation.thin"]]["use_massoud"],
+                          x_init_um=cond["initial_oxide_um"], thin_set=sets["oxidation.thin"],
+                          dg_dry=sets["oxidation.dg.dry"], dg_wet=sets["oxidation.dg.wet"],
                           pts_per_segment=pts_per_segment)
     grown = res["final_um"] - cond["initial_oxide_um"]
     consumed, above = (float(v) for v in silicon_consumed_um(grown))
@@ -196,7 +223,7 @@ def run_recipe(recipe, pts_per_segment: int = 150) -> dict:
             "constants_mode": mode,
             "k_B_eV_K": MODES[mode]["k_B"],
             "C_to_K": MODES[mode]["C_TO_K"],
-            "parameter_sets": {k: {"name": v, "source": REGISTRY[k][v]["source"]} for k, v in sets.items()},
+            "parameter_sets": _provenance_sets(sets),
             "conditions": dict(cond),
             "code_version": __version__,
             "git_hash": _git_hash(),
