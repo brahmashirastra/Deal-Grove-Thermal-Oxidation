@@ -1,5 +1,5 @@
 # Agent guide: oxidation repo
-Today: extended Deal-Grove thermal oxidation model, package `oxidation_kinetics` in `src/` since O1 (legacy adapters `deal_grove_oxidation.py`, `oed.py` in `scripts/legacy/` since D-17); recipes are YAML files in `examples/` since O2 (copies ship in `src/oxidation_kinetics/data/examples/`); figures and demos in `docs/figures/` from `scripts/make_figures.py` (V5 report) and `scripts/make_demos.py`. Future: `oxidation-kinetics-sim`, package `oxidation_kinetics` (Vol I, Table of the suite). The GitHub repo name stays as is (maintainer, 2026-12-01).
+Today: extended Deal-Grove thermal oxidation model, package `oxidation_kinetics` in `src/` since O1 (legacy adapters `deal_grove_oxidation.py`, `oed.py` in `scripts/legacy/` since D-17); recipes are YAML files in `examples/` since O2 (copies ship in `src/oxidation_kinetics/data/examples/`); figures and demos in `docs/figures/` from `scripts/make_figures.py` (V5 report) and `scripts/make_demos.py`; notebook plot functions in `src/oxidation_kinetics/interactive.py` (matplotlib imported lazily, D-19). Future: `oxidation-kinetics-sim`, package `oxidation_kinetics` (Vol I, Table of the suite). The GitHub repo name stays as is (maintainer, 2026-12-01).
 
 Scope boundary
 - No imports between suite repos (oxidation, implant, device); each runs standalone.

@@ -1,166 +1,255 @@
-# Extended Deal–Grove Thermal Oxidation Model
+# Deal-Grove thermal oxidation of silicon (`oxidation-kinetics-sim`)
 
-A physics-based process model for thermal oxidation of silicon, in Python. It
-extends the classic Deal–Grove formulation with Massoud thin-oxide
-corrections, crystal-orientation and pressure effects, non-isothermal furnace
-recipes, substrate consumption, a 20,000-run Monte Carlo process-capability
-analysis over the whole recipe, and oxidation-enhanced diffusion.
+A Python package that computes how thick a thermal oxide grows on silicon, and what that growth does to the wafer: the
+Deal-Grove model with named, sourced parameter sets, the Massoud thin-oxide term, furnace recipes written as YAML
+files, substrate consumption, the boron thermal budget, Monte Carlo process capability, and oxidation-enhanced
+diffusion. It is meant for students and engineers who want to see where each number comes from: every constant is
+traced to a table or equation in `PROVENANCE.md`, and the code refuses inputs outside the range its sources cover
+instead of extrapolating. It is the oxidation part of a three-repository process and device simulation suite.
 
-Every physical constant traces to a specific equation, table or figure in a
-named source. `PROVENANCE.md` gives that trace for each one, and says where a
-value the model needs has no source behind it.
+![Oxide growing through the example furnace recipe](docs/figures/demo_recipe_growth.gif)
+
+*The example recipe (`examples/example_wet_1000C.yaml`): temperature, oxide thickness and a cross-section, with the
+ambient of each step. 44 % of the oxide ends up below the original silicon surface.*
+
+## Install
 
 ```bash
-pip install -e ".[dev]"            # package oxidation_kinetics from src/, plus pytest, ruff, matplotlib, h5py
-pytest -q                          # 24 legacy tests, 14 converted self-tests, layout, recipe and validation tests
-python -c "from oxidation_kinetics import run_recipe; print(run_recipe('examples/example_wet_1000C.yaml')['final_um'])"
-python scripts/legacy/deal_grove_oxidation.py   # v1 analysis report, 14 self-test blocks, 11 figures into build/legacy_figures
-python scripts/legacy/oed.py                    # oxidation-enhanced diffusion checks
+pip install "git+https://github.com/brahmashirastra/Deal-Grove-Thermal-Oxidation.git"
 ```
 
-## What the model does
+That is the whole install: numpy, scipy, PyYAML and jsonschema come with it. For figures add the `plot` extra, for
+the slider notebooks `interactive`, for writing `structure.h5` `export`
+(`pip install "oxidation-kinetics-sim[plot,interactive] @ git+https://github.com/brahmashirastra/Deal-Grove-Thermal-Oxidation.git"`).
+From a checkout: `pip install -e .`, or `pip install -e ".[dev]"` for everything plus pytest and ruff.
+Python 3.10 to 3.13.
 
-1. **Deal–Grove kinetics** — linear-parabolic growth from ICF eqs 6.9 to
-   6.11, with the Table 6-1 Arrhenius rate constants for wet and dry
-   ambients. Orientation follows eq 6.20, which gives the full
-   (111):(110):(100) chain; pressure follows eqs 6.18 and 6.19, linear in
-   both constants for wet and sublinear in the dry linear constant. Closed
-   form x(t) and exact inverse t(x) for recipe targeting.
-2. **Thin-oxide (Massoud) correction** — Deal–Grove underpredicts dry growth
-   below about 30 nm. The dominant Massoud term is integrated with
-   `scipy.solve_ivp`. Targeting 150 Å of dry oxide at 900 °C, pure
-   Deal–Grove overpredicts the soak time by 1.9×. ICF prints the same model
-   as eqs 6.15 and 6.16 with independently fitted coefficients that agree
-   with Massoud's Table I to about 1 percent.
-3. **Furnace recipes** — growth integrated through push, dry ramp, wet soak,
-   N₂ anneal, ramp-down and pull, with piecewise-linear T(t) and per-segment
-   ambient. Oxide thickness is the ODE state variable, so it carries across
-   ambient changes.
-4. **Substrate consumption** — oxidation eats silicon. 44 percent of the
-   final film sits below the original surface and 56 percent above, from the
-   2.2× volume expansion of ICF chapter 6.
-5. **Thermal budget** — boron intrinsic diffusivity integrated over the
-   recipe. Ramps and the anneal add about 12 percent to the budget while
-   growing almost no oxide, which is the standard argument for why thermal
-   budget is not growth time.
-6. **Monte Carlo and capability** — tool variation in furnace temperature,
-   soak time, barometric pressure, native oxide and ramp duration propagated
-   through 20,000 runs of the *whole recipe* against a ±2 percent spec
-   (scenario A, whole recipe). Scenario A: baseline Cpk 0.64; pressure
-   feed-forward raises it to 0.78; tightening temperature control to ±0.5 °C
-   reaches 1.90. The uncompensated process cannot reach 1.33 at any
-   temperature stability. A second, isothermal-soak scenario (B, ±2.5 percent
-   of a bare 150 min soak) gives 0.47 at a 3 °C temperature sigma; every Cpk
-   the code returns carries its scenario label. All sigmas and spec limits are
-   assumptions (DECISIONS D-11).
-7. **Oxidation-enhanced diffusion** (`oed.py`) — a growing oxide injects
-   silicon interstitials. Phosphorus, boron and arsenic speed up; antimony
-   slows down, because the excess interstitials consume the vacancies it
-   diffuses by. Reproduces Antoniadis and Moskowitz Table I for all four.
+## Try it without installing
 
-## Selected figures
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/brahmashirastra/Deal-Grove-Thermal-Oxidation/blob/main/examples/notebooks/explore_oxidation.ipynb)
+[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/brahmashirastra/Deal-Grove-Thermal-Oxidation/main?labpath=examples%2Fnotebooks%2Fexplore_oxidation.ipynb)
 
-**Oxidation-enhanced and retarded diffusion** — the interstitial
-supersaturation against measured data, and the sign flip between
-interstitial and vacancy diffusers.
+`examples/notebooks/explore_oxidation.ipynb` has sliders for growth at one temperature, every parameter set side by
+side, the thin-regime term, the example recipe and process capability. The links work once this branch is merged to
+`main`.
 
-![OED](docs/figures/fig12_oxidation_enhanced_diffusion.png)
+## Quick start
 
-**The Massoud thin-oxide enhancement** — where pure Deal–Grove fails.
+```bash
+pip install "git+https://github.com/brahmashirastra/Deal-Grove-Thermal-Oxidation.git"
+```
 
-![Thin-oxide regime](docs/figures/fig05_thin_oxide_massoud.png)
+Run the example recipe that ships with the package:
 
-**Full furnace recipe** — temperature and growth through the recipe, with
-each segment's share of growth against its share of the boron thermal
-budget.
+```python
+from oxidation_kinetics import examples, run_recipe
 
-![Furnace recipe](docs/figures/fig06_furnace_recipe.png)
+r = run_recipe(examples.path("example_wet_1000C.yaml"))
+print(round(r["final_um"], 4), r["provenance"]["parameter_sets"]["oxidation.thin"]["name"])
+for s in r["segments"]:
+    print(f'{s["name"]:<10} {s["ambient"]:<6} {s["growth_um"] * 1e3:7.2f} nm')
+```
 
-**Process capability** — 20,000-sample distributions for three control
-scenarios against the ±2 percent spec.
+```text
+0.7406 icf_massoud
+push       inert     0.00 nm
+ramp up    dry      10.80 nm
+wet soak   wet     729.77 nm
+N2 anneal  inert     0.00 nm
+ramp down  inert     0.00 nm
+pull       inert     0.00 nm
+```
 
-![Monte Carlo capability](docs/figures/fig09_monte_carlo_cpk.png)
+Pick a named parameter set; a set used outside its range is refused, not extrapolated:
 
-All twelve figures and three animated demos are in `docs/figures/`, made by `scripts/make_figures.py` and `scripts/make_demos.py`.
+```python
+from oxidation_kinetics import RefusalError
+from oxidation_kinetics.thin import simulate_isothermal
 
-Every curve comes from the model itself. None is copied from a printed plot.
+for s in ("none", "icf_massoud", "massoud_1985"):           # dry 900 C, 100 min, from 20 A
+    t, x = simulate_isothermal(100.0, 900.0, "dry", x_init_um=0.002, thin_set=s)
+    print(f"{s:<13} {x[-1] * 1e4:.1f} A")
 
-## Validation
+try:
+    simulate_isothermal(60.0, 1100.0, "dry", thin_set="massoud_1985")
+except RefusalError as e:
+    print("refused:", e)
+```
 
-`run_self_tests()` runs on every execution: 15 checks covering numerics,
-physical orderings, source transcriptions and input guards. `pytest -q` adds
-24, which check the printed constants against their sources, reproduce
-Antoniadis Table I, and exercise every guard.
+```text
+none          171.6 A
+icf_massoud   241.6 A
+massoud_1985  270.8 A
+refused: 'massoud_1985' is measured over 800-1000 C only; got 1100.0 C (no extrapolation)
+```
 
-Three checks are worth naming because they hold independent parts of the
-model against each other.
+Write the hand-off files the other suite repositories read, and draw a figure:
 
-- **Tornado against Monte Carlo.** The root-sum-square of the four
-  one-at-a-time sensitivities equals the Monte Carlo sigma to better than 1
-  percent, which is what makes the tornado readable as a variance budget
-  rather than a ranking.
-- **Recipe Monte Carlo against the recipe.** The vectorized sampler tracks
-  the fully ODE-integrated recipe to about 3 Å.
-- **Massoud against OED.** Reproducing Antoniadis Table I lands within 13
-  percent with the thin-oxide term and 40 percent without it. A 1985
-  thin-oxide paper and a 1982 point-defect paper agree with no tuning.
+```python
+from oxidation_kinetics import examples, interactive, run_recipe
+from oxidation_kinetics.io import write_structure, write_thermal_history
 
-End to end, the nominal process (wet, 1000 °C, (100), 150 min soak) gives
-0.7406 µm through the full recipe.
+r = run_recipe(examples.path("example_dry_1000C_export.yaml"))
+write_thermal_history(r, "thermal_history.json")     # growth rate and OED supersaturation for the implant repo
+write_structure(r, "structure.h5")                    # needs the [export] extra (h5py); also writes structure.json
+interactive.growth_curve(temp_c=900.0, ambient="dry", thin_set="massoud_1985").savefig("growth.png")  # [plot]
+```
 
-## Scope
+## Models
 
-The model covers oxide **growth**: how thick a film gets, how fast, under
-what conditions, with what variability, and what it does to the dopants
-underneath. For now, the model stops where ICF chapter 6 turns from growth to what the oxide
-is like once grown.
+Longer notes, validation and references: [`docs/models.md`](docs/models.md). Every named set with its source and
+range: [`docs/parameter_sets.md`](docs/parameter_sets.md). All figures are made by `scripts/make_figures.py`; the
+footnote under each names the source and the sets plotted.
 
-Outside that boundary by choice: interface and oxide charge (ICF section
-6.9), interface characterization (6.10), and oxide flow and stress in two
-dimensions (6.8). Each is a different kind of model from growth kinetics.
+### Deal-Grove kinetics
 
-Outside it for want of a source:
+dx/dt = B/(2x + A) with Arrhenius B and B/A (ICF eqs 6.9 to 6.11, Table 6-1), orientation by eq 6.20, pressure by
+eqs 6.18 and 6.19. Closed form x(t) and inverse t(x).
 
-- **Substrate doping effects.** ICF eq 6.21 prints the correction, and
-  chapter 3 eqs 3.11 to 3.13 give the charged vacancy populations it needs,
-  but the three vacancy energy levels appear only as an unlabelled schematic
-  in figure 3.11. ICF itself uses eq 6.21 qualitatively without evaluating
-  it.
-- **Wet oxidation below 900 °C.** ICF chapter 6 notes a break in the Table
-  6-1 slopes there, reaching a factor of two by 750 °C, and ignores it. So
-  does this model, which makes growth below that temperature an
-  extrapolation.
-- **Thin-oxide growth away from 1 atm.** Massoud's coefficients are 1 atm
-  measurements, and ICF chapter 6 notes the thin regime has its own
-  nonlinear pressure dependence. Rather than mix a scaled Deal–Grove term
-  with an unscaled thin-oxide one, the model refuses.
+| set | source | range | default? |
+|---|---|---|---|
+| `icf` (dry and wet) | Plummer and Griffin, ICF Table 6-1 | wet warns below 900 °C (extrapolation, C-04) | yes |
+| `pdg2000` (dry) | Plummer, Deal and Griffin, Table 6.2 (web draft) | none enforced | |
+| `pdg2000_h2o`, `pdg2000_wet_o2` (wet) | same table, H₂O and wet-O₂ rows | none enforced | |
+| `massoud_1985`, `massoud_1985_fit` (dry) | Massoud et al. 1985, Table III nodes and Arrhenius fits | 800-1000 °C, 1 atm | |
 
-Also not modelled: chlorine chemistry, LOCOS geometry, deposited oxides.
+![Rate constants of every named set](docs/figures/fig01_arrhenius_rate_constants.png)
+*B and B/A against 1000/T for every set. The dry ICF and PDG rows coincide; the PDG wet rows sit below ICF; the
+Massoud sets exist only over 800-1000 °C. Grey: where the wet table is an extrapolation.*
 
-## References
+![ODE against closed form](docs/figures/fig02_kinetics_and_validation.png)
+*Left: the ODE integrator (crosses) on the closed form at 1000 °C, set `icf`. Right: the dry curve on log axes, with
+the linear (slope 1) and parabolic (slope 1/2) limits crossing at A²/4B = 77 min.*
 
-- B. E. Deal and A. S. Grove, "General Relationship for the Thermal Oxidation
-  of Silicon," *J. Appl. Phys.* **36**, 3770 (1965).
-- J. D. Plummer and P. B. Griffin, *Integrated Circuit Fabrication: Science
-  and Technology*, Cambridge University Press, 2023 (online 1 Dec 2023, hardback 2024),
-  doi:10.1017/9781009303606. Chapter 6 for oxidation, chapter 7 for
-  dopant diffusion and point defects, chapter 3 for point defect statistics.
-- H. Z. Massoud, J. D. Plummer, E. A. Irene, "Thermal Oxidation of Silicon in
-  Dry Oxygen: Growth-Rate Enhancement in the Thin Regime, I,"
-  *J. Electrochem. Soc.* **132**, 2685 (1985). Thin-oxide C₂/L₂ from Table I.
-- D. A. Antoniadis and I. Moskowitz, "Diffusion of substitutional impurities
-  in silicon at short oxidation times: an insight into point defect
-  kinetics," *J. Appl. Phys.* **53**, 6788 (1982). Interstitial injection,
-  vacancy kinetics, and the Table I validation data.
-- L. N. Lie, R. R. Razouk, B. E. Deal, "High Pressure Oxidation of Silicon in
-  Dry Oxygen," *J. Electrochem. Soc.* **129**, 2828 (1982).
+![Parameter-set deltas](docs/figures/fig03_parameter_set_deltas.png)
+*Oxide after 60 min, each PDG set against `icf`. Dry sets agree to 0.16 % or better; `pdg2000_h2o` is 4-8 % thinner;
+`pdg2000_wet_o2` (95 °C bubbler) is 10-49 % thinner, most at low temperature.*
 
-## Repository contents
+![Orientation and consumption](docs/figures/fig04_orientation_and_consumption.png)
+*Left: (111), (110), (100) at dry 1000 °C; only B/A carries orientation, (B/A)₁₁₁/(B/A)₁₀₀ = 1.68. Right: 44 % of
+the oxide lies below the original surface.*
 
-- `src/oxidation_kinetics/` — the library: `kinetics.py` (Deal-Grove sets), `thin.py` (Massoud sets and the 1987 time form), `recipe.py`, `recipe_io.py` (YAML recipes, schema, provenance), `parameter_sets.py` (registry), `paramdata.py` and `data/*.yaml` (every parameter with its source), `capability.py`, `sensitivity.py`, `oed.py`, `io.py` (`structure.h5` + sidecar, `thermal_history.json`), `adapters.py` (cm, s, K), `constants.py` (modes), `errors.py`.
-- `examples/` — recipe files: `example_wet_1000C.yaml` (the former built-in recipe) and `example_dry_1000C_export.yaml` (export example with a substrate block).
-- `scripts/legacy/` — legacy adapters `deal_grove_oxidation.py`, `oed.py` and the v1 report code: the v1 names and printed output still work.
-- `tests/` — pytest suite (`test_oxidation.py` legacy cases, `test_selftests_converted.py`, `test_layout.py`, `test_recipe*.py`, `test_no_hardcoded_recipe.py`).
-- `examples/` — recipes as data (YAML, schema `src/oxidation_kinetics/schemas/recipe_v1.json`); `examples/example_wet_1000C.yaml` is the former built-in recipe.
-- `PROVENANCE.md` — constant-by-constant sourcing, and what is still open.
-- `docs/figures/` — the figures.
+### Thin-oxide regime (Massoud)
+
+dx/dt = B/(2x + A) + C2 exp(-x/L2) in dry O₂ (Massoud et al. 1985, Part I Table I; ICF eqs 6.15 and 6.16). The thin
+set fixes which B and B/A go with C2:
+
+| set | B, B/A from | range | default? |
+|---|---|---|---|
+| `massoud_1985` | Massoud 1985 Table III | 800-1000 °C, 1 atm, (100) (111) | yes, in recipes |
+| `massoud_1985_fit` | Massoud 1985 Arrhenius fits | 800-1000 °C, 1 atm, (100) | |
+| `icf_massoud` | ICF Table 6-1 (labelled cross-source) | 1 atm | v1 functions, example recipe |
+| `none` | no thin term | | |
+
+The 1987 time form (`thin_form="time_1987"`, Massoud and Plummer 1987) is available in the isothermal functions.
+
+![Thin oxide against Massoud 1987 Fig. 5](docs/figures/fig05_thin_oxide_massoud.png)
+*Dry (100) growth from 20 Å at 800, 900, 1000 °C for each thin set, with the eye-read points of Massoud and Plummer
+1987 Fig. 5 (±5 Å). `massoud_1985` stays within 3.2 % of every point; Deal-Grove alone (`none`) is far below.*
+
+![The thin-regime term fading](docs/figures/demo_massoud_switch.gif)
+*Dry 900 °C with and without C2 on the same B and B/A (`none` against `icf_massoud`). The C2 term dominates the first
+few tens of ångström and fades over L2 = 69 Å.*
+
+### Furnace recipes
+
+A recipe is a YAML file (`examples/`, schema `src/oxidation_kinetics/schemas/recipe_v1.json`): steps with duration,
+temperature or a linear ramp, and ambient (inert, dry, wet), plus the parameter sets. `run_recipe` validates it,
+integrates growth step by step, sums the boron thermal budget (ICF Table 7.2) and returns a provenance block.
+
+![Example furnace recipe](docs/figures/fig06_furnace_recipe.png)
+*Temperature and thickness through `examples/example_wet_1000C.yaml`: 10.8 nm in the dry ramp, 729.8 nm in the wet
+soak, 740.6 nm in total.*
+
+![Design chart](docs/figures/fig07_design_chart.png)
+*Thickness against time from 800 to 1200 °C, dry (`icf_massoud`) solid and wet (`icf`) dashed; wet at 800 °C is an
+extrapolation (dotted).*
+
+![Recipe design map](docs/figures/fig08_recipe_design_map.png)
+*Final oxide of the example recipe for any wet-soak time and temperature; white lines are iso-thickness contours,
+hatching marks the wet extrapolation below 900 °C.*
+
+### Monte Carlo and process capability
+
+Tool variation in temperature, soak time, pressure, native oxide and ramp duration, sampled with a seeded
+`numpy.random.Generator`. Every Cpk carries its scenario: `A_whole_recipe` (whole recipe, ±2 % of 0.7406 µm) or
+`B_isothermal_soak` (soak alone from native oxide, ±2.5 % of 0.7381 µm). All sigmas and spec limits are assumptions
+(DECISIONS D-11).
+
+![Scenario A histograms](docs/figures/fig09_monte_carlo_cpk.png)
+*Scenario A, 20 000 runs each: baseline Cpk 0.64; 0.78 with pressure feed-forward; 1.90 with a 0.5 °C temperature
+sigma as well.*
+
+![Cpk against temperature sigma](docs/figures/fig10_cpk_vs_temperature_sigma.png)
+*Cpk of both scenarios against furnace temperature sigma, at 1 % and 0.1 % pressure sigma. Without feed-forward
+neither scenario reaches 1.33; scenario B gives 0.47 at 3 °C.*
+
+![Cpk demo](docs/figures/demo_cpk_vs_sigma.gif)
+*The two scenario distributions widening as the temperature sigma grows.*
+
+![Sensitivity tornado](docs/figures/fig11_sensitivity_tornado.png)
+*Thickness shift per +1 sigma of each input for the wet soak: temperature 60 Å and pressure 45 Å dominate; native
+oxide and ramp duration are about 1 Å.*
+
+### Oxidation-enhanced diffusion
+
+The growth rate sets the interstitial supersaturation and the dopant diffusivity ratio (Antoniadis and Moskowitz
+1982, eqs 5a, 14, 15, 17, with their K_I/C_I*, f_I and tau_V at 1000, 1090 and 1100 °C only).
+
+![Oxidation-enhanced diffusion](docs/figures/fig12_oxidation_enhanced_diffusion.png)
+*Left: mean supersaturation at dry 1000 °C for three thin sets against AM82 Table I. Right: P and B (1000 °C,
+`massoud_1985`) and As, Sb (1090, 1100 °C, `icf_massoud`, since `massoud_1985` refuses above 1000 °C) with the
+measured ratios; antimony is retarded.*
+
+## Refusals and limits
+
+- Massoud sets outside 800-1000 °C, away from 1 atm, or on an orientation without data: `RefusalError`.
+- Any thin-regime set at a pressure other than 1 atm (its coefficients are 1 atm measurements).
+- A recipe that names a `massoud_1985*` thin set and also `oxidation.dg.dry` (that would mix sources).
+- The 1987 time form in a recipe (it needs time from the onset at one temperature).
+- OED at a temperature AM82 did not tabulate, a species away from its AM82 temperature, or `f_I` set `icf` (no
+  matching supersaturation set).
+- A Cpk without a scenario label.
+- Unknown set names, units that differ from the engine's, recipe versions the schema cannot read.
+- Wet below 900 °C is run but warned (`ExtrapolationWarning`) and shaded in the figures.
+- Not modelled: substrate-doping effect on growth, chlorine, LOCOS, deposited oxides, oxide charge.
+
+## Repository layout
+
+```text
+src/oxidation_kinetics/      the library (no printing, no plotting at import); data/ holds every parameter and the example recipes
+src/oxidation_kinetics/interactive.py   plot functions for the notebooks (matplotlib imported inside them)
+examples/                    YAML recipes; notebooks/explore_oxidation.ipynb
+scripts/make_figures.py      every figure in docs/figures/ and the V5 text report
+scripts/make_demos.py        the three GIFs in docs/figures/
+scripts/legacy/              the v1 scripts deal_grove_oxidation.py and oed.py, same output as before
+docs/                        models.md, parameter_sets.md, figures/
+tests/                       pytest suite; tests/data/ holds the Fig. 5 points and the expected reports
+specs/                       one spec per milestone (O1-O8)
+.binder/                     Binder setup (installs the interactive extra)
+.agent/                      notes and tools for coding agents
+PROVENANCE.md, DECISIONS.md, CHANGELOG.md, CITATION.cff, LICENSE
+```
+
+## Testing
+
+```bash
+pip install -e ".[dev]"
+ruff check .
+pytest -q
+```
+
+CI runs ruff and pytest on Python 3.10 to 3.13, runs the example recipe, runs the v1 scripts and diffs their report
+(`python scripts/legacy/deal_grove_oxidation.py`, `python scripts/legacy/oed.py`), regenerates every figure and
+diffs the figure report against `tests/data/figures_report_expected.txt` (gate V5; pixels are not compared), and
+rebuilds the demos. The three HDF5 tests skip when h5py is missing.
+
+## Provenance, decisions and the suite
+
+- [`PROVENANCE.md`](PROVENANCE.md): the source of every constant, with status words; [`DECISIONS.md`](DECISIONS.md):
+  every choice a source left open (append-only); [`specs/`](specs/): the milestone specs the code implements.
+- The suite: this repository, an ion implantation and diffusion repository and a device repository, planned in the
+  suite's plan (Vol I). The repositories never import each other. This one hands over `thermal_history.json` (oxide
+  growth rate and OED supersaturation) and `structure.h5` with its JSON sidecar, which the device repository reads.
+- Cite with [`CITATION.cff`](CITATION.cff), and cite the physics sources in `PROVENANCE.md`. Licence: MIT
+  ([`LICENSE`](LICENSE)).

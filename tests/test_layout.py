@@ -22,7 +22,18 @@ def test_src_has_no_plotting_or_print():
         text = f.read_text(encoding="utf-8")
         code = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
         assert not re.search(r"\bprint\(", code), f"print( in {f.name}"
+        if f.name == "interactive.py":     # D-19: the notebook plot functions; matplotlib only inside functions
+            continue
         assert not re.search(r"\bdef fig_|matplotlib", code), f"plotting in {f.name}"
+
+
+def test_interactive_imports_matplotlib_lazily():
+    # D-19: importing the package (or interactive.py) never imports matplotlib; no module-level plotting import
+    import ast
+    tree = ast.parse((SRC / "interactive.py").read_text(encoding="utf-8"))
+    top = [n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom))]
+    names = [a.name for n in top for a in n.names] + [n.module or "" for n in top if isinstance(n, ast.ImportFrom)]
+    assert not any(x.split(".")[0] in ("matplotlib", "ipywidgets") for x in names), names
 
 
 def test_refusal_error_is_value_error():
