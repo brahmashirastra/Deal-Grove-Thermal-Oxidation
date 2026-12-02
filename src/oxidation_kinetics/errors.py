@@ -8,3 +8,11 @@ class RefusalError(ValueError):
 
 class ExtrapolationWarning(UserWarning):
     """Emitted when a result relies on a parameter set outside the range it was measured over."""
+
+
+class RecipeValidationError(ValueError):
+    """A recipe failed validation (Vol I ch01 tab:suite:validation); the whole recipe is rejected, nothing runs."""
+
+
+class RecipeSchemaError(RecipeValidationError):
+    """Shape or type error against the JSON Schema; the message names the JSON path of each error."""

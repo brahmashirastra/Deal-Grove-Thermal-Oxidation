@@ -20,6 +20,8 @@ jobs:
         run: ruff check .
       - name: Tests
         run: pytest -q
+      - name: Example recipe
+        run: python -c "from oxidation_kinetics import run_recipe; r = run_recipe('examples/example_wet_1000C.yaml'); assert round(r['final_um'], 4) == 0.7406"
       - name: Legacy entry points
         run: python oed.py
       - name: Figure smoke test

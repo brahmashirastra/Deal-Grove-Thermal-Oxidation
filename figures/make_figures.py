@@ -27,6 +27,16 @@ from scipy.stats import norm
 
 from oxidation_kinetics.legacy import *  # noqa: E402,F401,F403
 
+# isort: split
+# O2: legacy calls without segments use the example recipe file, through the adapter
+from deal_grove_oxidation import (  # noqa: E402,F401
+    default_recipe,
+    presoak_oxide_um,
+    presoak_ramp_sensitivity_um_per_min,
+    recipe_monte_carlo,
+    sensitivity_tornado,
+)
+
 plt.rcParams.update({
     "font.family": "serif",
     "font.serif": ["DejaVu Serif", "Bitstream Vera Serif", "serif"],

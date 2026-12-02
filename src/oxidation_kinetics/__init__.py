@@ -88,4 +88,5 @@ from __future__ import annotations
 __version__ = "2.0.0.dev0"
 
 from .constants import DEFAULT_MODE, MODES, get_mode  # noqa: F401,E402
-from .errors import ExtrapolationWarning, RefusalError  # noqa: F401,E402
+from .errors import ExtrapolationWarning, RecipeSchemaError, RecipeValidationError, RefusalError  # noqa: F401,E402
+from .recipe_io import load_recipe, recipe_hash, recipe_segments, run_recipe, validate_recipe  # noqa: F401,E402

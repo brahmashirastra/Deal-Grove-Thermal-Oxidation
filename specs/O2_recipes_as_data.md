@@ -1,5 +1,5 @@
 Milestone: O2
-Status: accepted
+Status: implemented
 # recipe engine: recipes as YAML data, schema, validator; `default_recipe()` removed
 
 ## Purpose
@@ -65,3 +65,10 @@ Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (
 - C-04, C-23, C-21: defaults as listed above, unchanged.
 - C-40: settled (D-4): thin default becomes `massoud_1985`; the example recipe pins `oxidation.thin: icf_massoud`, so 0.7406 um stays a regression of the legacy pairing.
 - Recipe literals for `test_no_recipe_literals_in_src` (D-10): the function name `default_recipe`, and any segment tuple of the example file (temperature with its duration on one line, e.g. `1000` next to `150`) found by a regex built from the example YAML at test time, so the test follows the file.
+
+## Implementation (2026-12-02)
+`src/oxidation_kinetics/recipe_io.py` (load, validate, run, hash), `parameter_sets.py` (registry), `schemas/recipe_v1.json`;
+example `examples/example_wet_1000C.yaml` (D-13: `examples/`, as ch05 and the coding contract say, rather than ch01's
+`recipes/`). All benchmark rows pass in `tests/test_recipe.py`, `tests/test_recipe_validation.py` and
+`tests/test_no_hardcoded_recipe.py`: 0.740569 um (0.7406), 10.799 / 729.771 nm, 325.9 / 414.7 nm, 1.43603e-10 cm^2
+(soak 87.6 %), 37.9935 min, 50.37 / 98.04 min.

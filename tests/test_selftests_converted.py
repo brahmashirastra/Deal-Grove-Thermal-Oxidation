@@ -9,6 +9,16 @@ import pytest  # noqa: F401
 from oxidation_kinetics.legacy import *  # noqa: F401,F403
 from oxidation_kinetics.legacy import A_TO_UM  # noqa: F401
 
+# isort: split
+# O2: legacy calls without segments use the example recipe file, through the adapter
+from deal_grove_oxidation import (  # noqa: E402,F401
+    default_recipe,
+    presoak_oxide_um,
+    presoak_ramp_sensitivity_um_per_min,
+    recipe_monte_carlo,
+    sensitivity_tornado,
+)
+
 
 def ok(msg):
     return None

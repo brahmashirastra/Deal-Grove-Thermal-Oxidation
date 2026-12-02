@@ -11,7 +11,7 @@ from .thin import *  # noqa: F401,F403
 
 def sensitivity_tornado(soak_min, temp_c, environment, orientation="100",
                         pressure_atm=1.0,
-                        variation: VariationModel = VariationModel()):
+                        variation: VariationModel = VariationModel(), segments=None):
     """Delta thickness (angstrom) for a +1-sigma move of each input.
 
     Unlike the Monte Carlo, this moves one input by its 1-sigma while holding
@@ -44,7 +44,7 @@ def sensitivity_tornado(soak_min, temp_c, environment, orientation="100",
         f"Ramp duration +{variation.sigma_ramp_min:g} min":
             x_of(temp_c, soak_min, pressure_atm,
                  variation.native_mean_a
-                 + presoak_ramp_sensitivity_um_per_min(temp_c)
+                 + presoak_ramp_sensitivity_um_per_min(temp_c, segments=segments)
                  * variation.sigma_ramp_min / A_TO_UM) - x0,
     }
     # Return baseline and the deltas converted um to angstrom for readability.

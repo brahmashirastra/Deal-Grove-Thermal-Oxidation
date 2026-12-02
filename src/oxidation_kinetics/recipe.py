@@ -1,4 +1,5 @@
-"""Non-isothermal furnace recipes (v1 Section 4, moved unchanged in O1)."""
+"""Non-isothermal furnace engine (v1 Section 4, moved in O1). The v1 built-in recipe function was removed in O2: the
+example recipe is the file examples/example_wet_1000C.yaml, loaded and run through `recipe_io`."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -28,26 +29,6 @@ class Segment:
     temp_start_c: float
     temp_end_c  : float
     ambient     : str    # 'inert', 'dry', or 'wet'
-
-def default_recipe(soak_min=150.0, soak_temp_c=1000.0):
-    """
-    A representative atmospheric-furnace wet-oxidation recipe.
-
-    push     : load wafers into cooler furnace (no oxidation yet)
-    ramp up  : heat to soak temperature under dry O2 (thin base oxide forms)
-    wet soak : main oxidation step in steam
-    N2 anneal: densify the oxide in inert N2 (no further growth)
-    ramp down: cool furnace (inert)
-    pull     : unload wafers
-    """
-    return [
-        Segment("push",      10.0,  800.0,  800.0, "inert"),
-        Segment("ramp up",   20.0,  800.0, soak_temp_c, "dry"),
-        Segment("wet soak",  soak_min, soak_temp_c, soak_temp_c, "wet"),
-        Segment("N2 anneal", 10.0, soak_temp_c, soak_temp_c, "inert"),
-        Segment("ramp down", 40.0, soak_temp_c, 800.0, "inert"),
-        Segment("pull",      10.0,  800.0,  800.0, "inert"),
-    ]
 
 def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0,
                     use_massoud=True, pts_per_segment=150):

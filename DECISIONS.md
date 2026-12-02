@@ -103,3 +103,17 @@ Options: A invent a 15th test; B convert the 14 blocks one for one and record th
 Chosen: B; A (block 4's line, marked in a comment); B, so the O1 diff stays a move with no reformatting of numbers or physics.
 Consequence: `tests/test_selftests_converted.py` holds 14 tests plus a count test (14); README now says 14. CI runs `ruff check`, not `ruff format --check`. Report differences: none in the text report (lines 1-55 identical to v1 apart from the figure step) and `python oed.py` output identical.
 Register: none.
+
+## D-13 oxidation: O2 recipe engine choices
+Context: implementing O2 (recipes as data). Vol I disagrees on the folder (ch01 `recipes/`, ch05 and the coding contract `examples/`) and leaves some engine behaviour open.
+Options and choices (each a design choice unless a source is named):
+- Folder: A `recipes/` (ch01); B `examples/` (ch05 O2 row, coding contract "shipped examples are files in examples/"). Chosen B; the gate "example files exist and are exercised by tests" holds either way.
+- Literal guard (refines D-10): temperature and duration on one line also matched a data table in `oed.py` (AM82 entries at 1000 C with a 10 min point). The guard now also needs the step's ambient as a string literal on the line, which is how v1 wrote a segment. Checked: a v1 segment line added to `src/` fails the test.
+- Constants mode: the oxidation engine runs `exact` only; `book_examples` (printed examples, D-5) and `devsim_parity` (device repo) are refused with a RefusalError rather than run with mixed constants.
+- Thin default: until O4 registers `massoud_1985` (D-4), the registry's default thin set is `icf_massoud`, the only thin set with data in the engine; O4 switches it.
+- Errors: schema errors are `RecipeSchemaError` (message has every JSON path); other validation errors `RecipeValidationError`; both are ValueError. Refusals (units, pressure with a thin set, constants mode) are `RefusalError`.
+- The v1 code comment said `simulate_recipe` warns once for wet below 900 C, but no warning existed; `run_recipe` now emits one `ExtrapolationWarning` per recipe and lists it in the result.
+- Silicon consumed is computed on the oxide grown by the recipe (final minus initial), equal to v1 for the example.
+- Legacy API: the pre-soak helpers in `capability.py` and `sensitivity_tornado` now take the recipe's segments; called without them they raise. The root adapter `deal_grove_oxidation.py` keeps v1 calls working: its `default_recipe(soak_min, soak_temp_c)` reads the example file, and its wrappers pass those segments. Text report and `python oed.py` output unchanged from O1 (diffed). The adapter's module `__getattr__` no longer loads the figures module for dunder probes (an import cycle found here).
+Consequence: pyproject adds `pyyaml>=6.0` and `jsonschema>=4.18` and ships the schema as package data; 23 new tests (66 total).
+Register: C-04, C-23 (unchanged defaults), C-40 via D-4.

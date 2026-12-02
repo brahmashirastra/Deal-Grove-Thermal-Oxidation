@@ -76,13 +76,21 @@ def monte_carlo(n, soak_min, temp_c, environment, orientation="100",
     B, _, A = rate_constants(T, environment, orientation, P)
     return dg_thickness_analytic(t, B, A, x_init_um=xi)
 
+
+def _need_segments(segments):
+    """O2: no recipe lives in code, so the pre-soak helpers need the recipe's segments passed in."""
+    if segments is None:
+        raise ValueError("segments required (O2: no recipe in code); e.g. "
+                         "recipe_segments(load_recipe('examples/example_wet_1000C.yaml'))")
+    return segments
+
 def presoak_oxide_um(soak_temp_c, segments=None, orientation="100",
                      pressure_atm=1.0, x_init_um=0.0, n_temp=9):
     """
     Oxide already on the wafer when the wet soak begins, against soak
     temperature, as an interpolating function.
 
-    Everything before the soak in the default recipe is a push in inert
+    Everything before the soak in the example recipe is a push in inert
     ambient, which grows nothing, and a dry ramp that ends at the soak
     temperature, which grows about 100 A. That ramp contribution is
     deterministic once the soak temperature is fixed, so it can be tabulated
@@ -91,7 +99,7 @@ def presoak_oxide_um(soak_temp_c, segments=None, orientation="100",
 
     Returns a callable mapping soak temperature in C to pre-soak oxide in um.
     """
-    segs = default_recipe() if segments is None else segments
+    segs = _need_segments(segments)
     pre = [s for s in segs if s.ambient.lower() != "wet"]  # noqa: F841  (v1 line kept unchanged in O1)
     # Keep only the segments that run before the first wet step.
     lead = []
@@ -128,7 +136,7 @@ def presoak_ramp_sensitivity_um_per_min(soak_temp_c, segments=None,
     excursions a furnace actually shows, so one slope is enough and the
     Monte Carlo does not need a second interpolation axis.
     """
-    segs = default_recipe() if segments is None else segments
+    segs = _need_segments(segments)
     lead = []
     for s in segs:
         if s.ambient.lower() == "wet":

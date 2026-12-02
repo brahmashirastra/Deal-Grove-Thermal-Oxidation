@@ -198,3 +198,15 @@ leaving Cp at 0.64. That is the distinction the two numbers exist to carry:
 Cp measures spread against the spec, Cpk measures spread and centring
 together, so a difference between them diagnoses aim rather than
 variability.
+
+## Recipes as data (O2)
+
+The example recipe `examples/example_wet_1000C.yaml` carries the segment times of the
+former built-in recipe (v1 `default_recipe`; Vol I ch01 example, "illustrative, not a
+process-of-record"): a design choice, not a measured process. Its regression values
+(0.7406 um final, 10.80 / 729.77 nm per step, 326 / 415 nm consumed / above, boron
+(Dt) 1.436e-10 cm^2) are earlier runs of this code, quoted in Vol I ch02 and
+reproduced in `tests/test_recipe.py` at tolerance class T2 (D-3). The parameter-set
+registry (`src/oxidation_kinetics/parameter_sets.py`) names the source of every set
+a recipe can select, and every `run_recipe` result repeats the set names, their
+sources, the constants mode and the recipe hash in its provenance block.
