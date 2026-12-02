@@ -19,4 +19,10 @@ Register: C-xx (or "new, proposed C-yy: <text>").
 
 ## Entries
 
-(none yet)
+## D-1 oxidation: where the Cpk 0.279 (2 C bias) case belongs
+Context: drafting O7. Vol I ch05 and appB put Cpk 0.279 on the isothermal 150 min wet scenario; ch02, VERIFY_REPORT row 28 and `figures/src/F6_cpk.py` put it on the whole recipe.
+Options: A the isothermal scenario (ch05, appB); B the whole recipe (ch02, VERIFY_REPORT, script).
+Chosen: pending: maintainer decides. O7 keeps the case as an open item and skips the test that names it.
+Consequence: O7 benchmark row for the bias case stays skipped until settled.
+Register: new, proposed C-yy: Cpk 0.279 scenario label differs between ch05/appB and ch02/VERIFY_REPORT.
+
