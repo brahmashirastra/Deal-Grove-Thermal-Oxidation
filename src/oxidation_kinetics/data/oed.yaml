@@ -1,0 +1,26 @@
+# Oxidation-enhanced diffusion data (milestone O6). AM82 = antoniadis1982 (J. Appl. Phys. 53, 6788).
+am82:
+  source: antoniadis1982 eq 5a p.6790 (K_I/C_I*), Table III p.6793 (f_I, tau_V), Table I (validation)
+  KI_over_CI_star:      # (min/um)^0.5, printed at these temperatures only; no Arrhenius form (C-35)
+    status: verified in print
+    registry: ox.oed.am82.KI_CI.<T>C (VR#25)
+    values: {1000.0: 301.1, 1090.0: 56.3, 1100.0: 45.8}
+  growth_rate_exponent:
+    status: second-hand
+    source: antoniadis1982 eq 15, Appendix A (eq A2 fitted to eq A3)
+    value: 0.5
+  f_I:                  # each measured at one temperature (species_temp_c)
+    status: verified in print
+    registry: ox.oed.am82.fI.* (VR#25)
+    values: {phosphorus: 0.38, boron: 0.30, arsenic: 0.35, antimony: 0.015}
+  species_temp_c: {phosphorus: 1000.0, boron: 1000.0, arsenic: 1090.0, antimony: 1100.0}
+  tau_V_s:
+    status: second-hand
+    source: antoniadis1982 Table III as quoted in Vol I ch02 tab:ox:oed; not in the constants registry
+    values: {1000.0: 9.0e3, 1090.0: 3.0e3, 1100.0: 2.0e3}
+icf:
+  f_I:
+    source: plummer2023icf Table 7.4, PDF p.343 (book p.331)
+    status: verified in print
+    registry: diff.icf.t74.fI.* (VR#4)
+    values: {boron: 1.0, phosphorus: 1.0, arsenic: 0.4, antimony: 0.02}

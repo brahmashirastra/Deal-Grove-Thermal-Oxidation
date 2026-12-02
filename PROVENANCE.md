@@ -221,3 +221,14 @@ PDF p.264), PDG Table 6.2 (plummer2000vlsi, PDF p.300, per hour), Massoud Part I
 choice inside ICF's 0.7-0.8 (D-7). The O4 thickness rows (59.6 / 69.6 / 59.2 / 49.1 A, 4.915 / 2.475 nm and the F4 table)
 are own calculations of tcad-plan `figures/src/massoud_pairing.py` and `F4_massoud.py`, labelled regression. The O5
 points are eye-read from massoud1987 Fig. 5 (p.3420), +/-5 A, in `tests/data/massoud1987_fig5_eyeread.yaml`.
+
+## OED and capability (O6-O7)
+
+OED constants are in `src/oxidation_kinetics/data/oed.yaml`: AM82 (antoniadis1982) K_I/C_I* 301.1 / 56.3 / 45.8 (eq 5a,
+p.6790, verified in print), f_I (Table III, p.6793, verified in print), tau_V 9.0e3 / 3.0e3 / 2.0e3 s (second-hand, via Vol I
+ch02), growth-rate exponent 0.5 (Appendix A, second-hand); ICF Table 7.4 f_I as the comparison set `icf`. The legacy
+Table I rows (worst 13 % supersaturation, 28 % diffusivity) are regressions under `icf_massoud`. Rerun under the
+`massoud_1985` thin set (reported, not asserted; D-15): phosphorus 1000 C supersaturation column -3.9 / -8.5 / -9.8 /
+-8.1 / -1.9 % at 5 / 10 / 20 / 30 / 60 min; 1090 and 1100 C are outside the Massoud range and refused. Capability numbers
+are own calculations of tcad-plan `figures/src/F6_cpk.py` reproduced with its seeds; every sigma and spec limit is a
+design choice (D-11).

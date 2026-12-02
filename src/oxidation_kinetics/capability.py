@@ -14,6 +14,41 @@ from .thin import *  # noqa: F401,F403
 # Section 5 -- Monte Carlo Variability and Process Capability
 # ----------------------------------------------------------------------------
 
+# O7 (C-24): every Cpk carries the scenario it describes. A whole-recipe number and an isothermal-soak number
+# describe different processes and are never quoted under one label.
+SCENARIOS = ("A_whole_recipe", "B_isothermal_soak")
+
+
+class ScenarioSamples(np.ndarray):
+    """Monte Carlo thickness samples (um) that remember their scenario label; behaves as a plain ndarray."""
+
+    def __new__(cls, values, scenario):
+        if scenario not in SCENARIOS:
+            raise ValueError(f"unknown scenario {scenario!r}; registered: {', '.join(SCENARIOS)}")
+        obj = np.asarray(values, dtype=float).view(cls)
+        obj.scenario = scenario
+        return obj
+
+    def __array_finalize__(self, obj):
+        self.scenario = getattr(obj, "scenario", None)
+
+
+def _generator(rng, seed):
+    """O7: the sampler takes an explicit numpy Generator; v1 `seed` builds one locally (never a global seed)."""
+    if rng is not None:
+        if not isinstance(rng, np.random.Generator):
+            raise TypeError("rng must be a numpy.random.Generator (no global seeding)")
+        return rng
+    return np.random.default_rng(seed)
+
+
+def _check_inputs(n, variation):
+    if int(n) < 1:
+        raise ValueError(f"n must be >= 1, got {n}")
+    for name in ("sigma_temp_c", "sigma_time_min", "sigma_pressure_frac", "native_sigma_a", "sigma_ramp_min"):
+        if getattr(variation, name) < 0:
+            raise ValueError(f"{name} must be >= 0, got {getattr(variation, name)}")
+
 @dataclass(frozen=True)
 class VariationModel:
     """
@@ -43,7 +78,7 @@ class VariationModel:
 
 def monte_carlo(n, soak_min, temp_c, environment, orientation="100",
                 pressure_atm=1.0, variation: VariationModel = VariationModel(),
-                seed=42):
+                seed=42, rng=None):
     """
     Vectorized Monte Carlo over an isothermal soak, using the closed form.
 
@@ -59,8 +94,11 @@ def monte_carlo(n, soak_min, temp_c, environment, orientation="100",
 
     Ramp duration is not sampled here, since there is no ramp in an
     isothermal soak.
+
+    Scenario B (`B_isothermal_soak`, O7): the samples carry that label.
     """
-    rng = np.random.default_rng(seed)  # Seeded random number generator for reproducibility
+    _check_inputs(n, variation)
+    rng = _generator(rng, seed)  # explicit Generator, or one seeded locally from `seed`
     # Draw n samples of each varying input from a normal distribution. The
     # temperature bias shifts every draw together, so it moves the mean
     # without widening the distribution: Cp is untouched, Cpk falls.
@@ -74,7 +112,7 @@ def monte_carlo(n, soak_min, temp_c, environment, orientation="100",
     # rate_constants and dg_thickness_analytic are vectorized, so T and P being
     # length-n arrays yields length-n B, A, and finally length-n thicknesses.
     B, _, A = rate_constants(T, environment, orientation, P)
-    return dg_thickness_analytic(t, B, A, x_init_um=xi)
+    return ScenarioSamples(dg_thickness_analytic(t, B, A, x_init_um=xi), "B_isothermal_soak")
 
 
 def _need_segments(segments):
@@ -160,7 +198,7 @@ def presoak_ramp_sensitivity_um_per_min(soak_temp_c, segments=None,
 def recipe_monte_carlo(n, soak_min, temp_c, orientation="100",
                        pressure_atm=1.0,
                        variation: VariationModel = VariationModel(),
-                       seed=42, segments=None):
+                       seed=42, segments=None, rng=None):
     """
     Monte Carlo over the whole recipe rather than the soak alone.
 
@@ -179,8 +217,11 @@ def recipe_monte_carlo(n, soak_min, temp_c, orientation="100",
     barometric swing moves the roughly 100 A ramp oxide by under 2 A, against
     45 A on the soak, so the omission is smaller than the grid this model is
     plotted on. Stated rather than hidden.
+
+    Scenario A (`A_whole_recipe`, O7): the samples carry that label.
     """
-    rng = np.random.default_rng(seed)
+    _check_inputs(n, variation)
+    rng = _generator(rng, seed)
     T = rng.normal(temp_c + variation.bias_temp_c,
                    variation.sigma_temp_c, n)
     t = rng.normal(soak_min, variation.sigma_time_min, n)
@@ -202,18 +243,30 @@ def recipe_monte_carlo(n, soak_min, temp_c, orientation="100",
     x_start = np.maximum(pre(T) + slope * d_ramp + native, 0.0)
 
     B, _, A = rate_constants(T, "wet", orientation, P)
-    return dg_thickness_analytic(t, B, A, x_init_um=x_start)
+    return ScenarioSamples(dg_thickness_analytic(t, B, A, x_init_um=x_start), "A_whole_recipe")
 
 
-def capability(samples_um, target_um, tol_frac=0.02):
+def capability(samples_um, target_um, tol_frac=0.02, scenario=None):
     """
     Cp, Cpk, and out-of-spec estimate against target +/- tol_frac.
 
     Process capability estimates the ability of a process to produce output
     within specification limits. Cp measures spread relative to the spec width,
     while Cpk measures how centered the process is within the spec.
-    Cpk >= 1.33 is generally taken as capable, >= 1.67 for critical steps.
+    Cpk >= 1.33 is generally taken as capable, >= 1.67 for critical steps (common industry values, design choice).
+
+    O7 (C-24): the result carries `scenario`, taken from the samples (monte_carlo / recipe_monte_carlo label them)
+    or given explicitly; samples with no scenario are refused rather than returned as an unlabelled Cpk.
     """
+    label = getattr(samples_um, "scenario", None)
+    if scenario is not None and label is not None and scenario != label:
+        raise ValueError(f"samples are {label!r}, not {scenario!r}")
+    scenario = scenario or label
+    if scenario not in SCENARIOS:
+        raise ValueError(f"capability needs a scenario label ({', '.join(SCENARIOS)}); refusing an unlabelled Cpk")
+    if not tol_frac > 0:
+        raise ValueError(f"tol_frac must be > 0, got {tol_frac}")
+    samples_um = np.asarray(samples_um, dtype=float)
     # Lower/upper spec limits (+/- 2% of target).
     lsl, usl = target_um * (1 - tol_frac), target_um * (1 + tol_frac)
     mu, s = float(np.mean(samples_um)), float(np.std(samples_um, ddof=1))   # Sample mean and standard deviation
@@ -222,7 +275,7 @@ def capability(samples_um, target_um, tol_frac=0.02):
         inside = lsl <= mu <= usl
         val = float("inf") if inside else 0.0
         return {"lsl": lsl, "usl": usl, "mean": mu, "sigma": 0.0,
-                "cp": val, "cpk": val,
+                "cp": val, "cpk": val, "scenario": scenario,
                 "ppm_normal": 0.0 if inside else 1e6,
                 "ppm_observed": 1e6 * n_out / samples_um.size}
     cp = (usl - lsl) / (6.0 * s)                # Spec width / 6-sigma spread
@@ -231,5 +284,5 @@ def capability(samples_um, target_um, tol_frac=0.02):
     # area of both tails beyond the spec limits.
     ppm_normal = 1e6 * (norm.cdf((lsl - mu) / s) + norm.sf((usl - mu) / s))
     return {"lsl": lsl, "usl": usl, "mean": mu, "sigma": s,
-            "cp": cp, "cpk": cpk, "ppm_normal": ppm_normal,
+            "cp": cp, "cpk": cpk, "scenario": scenario, "ppm_normal": ppm_normal,
             "ppm_observed": 1e6 * n_out / samples_um.size}   # Observed ppm out-of-spec from the actual samples

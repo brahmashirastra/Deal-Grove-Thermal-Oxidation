@@ -1,5 +1,5 @@
 Milestone: O7
-Status: accepted
+Status: implemented
 # capability: Monte Carlo Cp/Cpk with two labelled scenarios
 
 ## Purpose
@@ -62,3 +62,9 @@ Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (
 - Tolerances: T4, absolute 0.03 on every Cpk row at N = 20 000 and seed 1; RSS vs MC sigma 3 % (stated).
 - 0.461: labelled `own calculation` (F6_cpk.py reimplementation), never cited to the blueprint.
 - Every sigma and spec limit recorded as a design choice (D-11).
+
+## Implementation (2026-12-02)
+`capability.py` (scenario labels, `rng` Generator, input checks; D-15). Rows pass in `tests/test_capability.py` with the
+F6_cpk.py seeds: A baseline 0.637, feed-forward 0.777, tight 1.896, +2 C bias 0.279 with Cp 0.646 unchanged; B nominal
+0.7381 um, B Cpk 0.467 (mean of seeds 7-16). Legacy `test_bias_separates_cp_and_cpk` and
+`test_recipe_monte_carlo_tracks_the_recipe` stay in `tests/test_oxidation.py`.

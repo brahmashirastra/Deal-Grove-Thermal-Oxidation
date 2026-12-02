@@ -84,6 +84,6 @@ Notes
 | O3 | `O3_parameter_sets.md` | implemented | 0 (resolved 2026-12-02) |
 | O4 | `O4_thin_oxide.md` | implemented | 0 (resolved 2026-12-02) |
 | O5 | `O5_thin_benchmark.md` | implemented | 0 (resolved 2026-12-02) |
-| O6 | `O6_oed.md` | accepted | 0 (resolved 2026-12-02) |
-| O7 | `O7_capability.md` | accepted | 0 (resolved 2026-12-02) |
+| O6 | `O6_oed.md` | implemented | 0 (resolved 2026-12-02) |
+| O7 | `O7_capability.md` | implemented | 0 (resolved 2026-12-02) |
 | O8 | `O8_export_and_docs.md` | draft | 8 |

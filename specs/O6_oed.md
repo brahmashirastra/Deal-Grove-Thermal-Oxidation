@@ -1,5 +1,5 @@
 Milestone: O6
-Status: accepted
+Status: implemented
 # OED: Antoniadis-Moskowitz interstitial supersaturation and diffusivity enhancement
 
 ## Purpose
@@ -62,3 +62,9 @@ Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (
 - C-40: the legacy 13 % / rel 0.15 row stays a `regression` under `icf_massoud` (the pairing that produced it). The rerun under `massoud_1985` is reported by the module and in PROVENANCE, not asserted (notes/TOLERANCES.md: no second script yet).
 - tau_V: second-hand values, labelled second-hand in PROVENANCE; not used as benchmark rows.
 - The 10.5 / 31.1 / 9.27 rows: `regression` under `icf_massoud`, tolerance T2.
+
+## Implementation (2026-12-02)
+`src/oxidation_kinetics/oed.py` with `data/oed.yaml` (D-15). Rows pass in `tests/test_oed.py` and the legacy rows in
+`tests/test_oxidation.py`: 10.52 / 31.11 (T2 on 10.5 / 31.1); 9.266 under `icf_massoud` (T2 on 9.27); Table I diffusivity
+worst 28.0 %; vacancy response lags 1/S; f_I sets refuse to mix; species-temperature pairing refused. Under `massoud_1985`
+the Table I phosphorus column is reproduced within 9.8 % (worst), reported in PROVENANCE, not asserted.

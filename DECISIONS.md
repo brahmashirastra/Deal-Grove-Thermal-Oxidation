@@ -133,3 +133,17 @@ Options and choices (each a design choice unless a source is named):
 - Hygiene: `tests/test_docs_hygiene.py` greps for the withdrawn 3.20 nm figure and records the documented non-benchmark: the ICF + C2 pairing reaches 3.20 nm from 0.6 nm after 42.01 min at 800 C.
 Consequence: 34 new tests (100 total); O3-O5 specs implemented.
 Register: C-01, C-03, C-23, C-26, C-40 (via D-4), C-43; proposed C-48.
+
+## D-15 oxidation: O6-O7 OED selectors, scenario labels and generators
+Context: implementing O6 (OED) and O7 (capability). The specs fix the defaults; a few interface details are open.
+Options and choices (each a design choice unless a source is named):
+- OED data: AM82 K_I/C_I*, f_I, tau_V and ICF Table 7.4 f_I move to `data/oed.yaml` with source and status; values unchanged. Untabulated temperatures now raise `RefusalError` (a ValueError, so v1 guards still catch it).
+- Thin set in OED: `growth_history`, `average_supersaturation`, `vacancy_response` and `average_enhancement` take `thin_set`; without it the v1 `use_massoud` meaning applies (`icf_massoud`), so `python oed.py` output is unchanged. `massoud_1985*` sets refuse 1090 and 1100 C (outside 800-1000 C), so the Table I rerun under `massoud_1985` covers the 1000 C columns only.
+- Table I under `massoud_1985` (C-40): reported, not asserted (no second script yet). Phosphorus 1000 C column: -3.9, -8.5, -9.8, -8.1, -1.9 % at 5, 10, 20, 30, 60 min, worst 9.8 %, against 13.1 % worst for `icf_massoud` on the same column. Recorded in PROVENANCE.
+- f_I sets: `oed.f_I` is `am82` (default) or `icf`; an enhancement with `icf` is refused (C-20: no supersaturation set fitted with it). The v1 `f_i=` numeric override stays for legacy callers; it is an explicit user value, not a named set.
+- Species-temperature pairing (AM82 Table III): `average_enhancement` refuses P or B away from 1000 C, As away from 1090 C, Sb away from 1100 C.
+- Scenario labels (C-24): `monte_carlo` returns samples labelled `B_isothermal_soak`, `recipe_monte_carlo` `A_whole_recipe` (an ndarray subclass); `capability` copies the label into its result and refuses unlabelled samples or a mismatched explicit label.
+- Generators: both samplers take `rng` (a `numpy.random.Generator`); the v1 `seed` argument builds a local Generator, never the global one, so seeded results are identical to v1.
+- Inputs: n < 1, negative sigmas and `tol_frac` <= 0 raise ValueError.
+Consequence: 18 new tests (118 total); text report and `python oed.py` output unchanged (diffed). All F6_cpk.py numbers reproduce with the same seeds: 0.637, 0.777, 1.896, 0.279 (Cp 0.646), isothermal 0.467 (0.462-0.473), nominal 0.7381 um.
+Register: C-20, C-24, C-35, C-40, C-44.
