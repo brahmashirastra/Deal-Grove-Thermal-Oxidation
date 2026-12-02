@@ -46,10 +46,14 @@ python oed.py                      # oxidation-enhanced diffusion checks
    budget is not growth time.
 6. **Monte Carlo and capability** — tool variation in furnace temperature,
    soak time, barometric pressure, native oxide and ramp duration propagated
-   through 20,000 runs of the *whole recipe* against a ±2 percent spec.
-   Baseline Cpk 0.64; pressure feed-forward raises it to 0.78; tightening
-   temperature control to ±0.5 °C reaches 1.90. The uncompensated process
-   cannot reach 1.33 at any temperature stability.
+   through 20,000 runs of the *whole recipe* against a ±2 percent spec
+   (scenario A, whole recipe). Scenario A: baseline Cpk 0.64; pressure
+   feed-forward raises it to 0.78; tightening temperature control to ±0.5 °C
+   reaches 1.90. The uncompensated process cannot reach 1.33 at any
+   temperature stability. A second, isothermal-soak scenario (B, ±2.5 percent
+   of a bare 150 min soak) gives 0.47 at a 3 °C temperature sigma; every Cpk
+   the code returns carries its scenario label. All sigmas and spec limits are
+   assumptions (DECISIONS D-11).
 7. **Oxidation-enhanced diffusion** (`oed.py`) — a growing oxide injects
    silicon interstitials. Phosphorus, boron and arsenic speed up; antimony
    slows down, because the excess interstitials consume the vacancies it
@@ -156,7 +160,8 @@ Also not modelled: chlorine chemistry, LOCOS geometry, deposited oxides.
 - B. E. Deal and A. S. Grove, "General Relationship for the Thermal Oxidation
   of Silicon," *J. Appl. Phys.* **36**, 3770 (1965).
 - J. D. Plummer and P. B. Griffin, *Integrated Circuit Fabrication: Science
-  and Technology*, Cambridge, 2022. Chapter 6 for oxidation, chapter 7 for
+  and Technology*, Cambridge University Press, 2023 (online 1 Dec 2023, hardback 2024),
+  doi:10.1017/9781009303606. Chapter 6 for oxidation, chapter 7 for
   dopant diffusion and point defects, chapter 3 for point defect statistics.
 - H. Z. Massoud, J. D. Plummer, E. A. Irene, "Thermal Oxidation of Silicon in
   Dry Oxygen: Growth-Rate Enhancement in the Thin Regime, I,"
@@ -170,7 +175,8 @@ Also not modelled: chlorine chemistry, LOCOS geometry, deposited oxides.
 
 ## Repository contents
 
-- `src/oxidation_kinetics/` — the library: `kinetics.py` (Deal-Grove, ICF Table 6-1), `thin.py` (Massoud), `recipe.py`, `capability.py`, `sensitivity.py`, `oed.py`, `constants.py` (modes), `errors.py`.
+- `src/oxidation_kinetics/` — the library: `kinetics.py` (Deal-Grove sets), `thin.py` (Massoud sets and the 1987 time form), `recipe.py`, `recipe_io.py` (YAML recipes, schema, provenance), `parameter_sets.py` (registry), `paramdata.py` and `data/*.yaml` (every parameter with its source), `capability.py`, `sensitivity.py`, `oed.py`, `io.py` (`structure.h5` + sidecar, `thermal_history.json`), `adapters.py` (cm, s, K), `constants.py` (modes), `errors.py`.
+- `examples/` — recipe files: `example_wet_1000C.yaml` (the former built-in recipe) and `example_dry_1000C_export.yaml` (export example with a substrate block).
 - `deal_grove_oxidation.py`, `oed.py` — legacy adapters: the v1 import names and command lines still work.
 - `figures/make_figures.py` — figures and the text report.
 - `tests/` — pytest suite (`test_oxidation.py` legacy cases, `test_selftests_converted.py`, `test_layout.py`, `test_recipe*.py`, `test_no_hardcoded_recipe.py`).

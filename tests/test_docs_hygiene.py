@@ -28,3 +28,28 @@ def test_3p20nm_is_reached_at_42min_not_75min():
     # 42.01 min at 800 C, nowhere near 75.06 min. Recorded, T2.
     t = time_for_thickness_numeric(0.0032, 800.0, "dry", x_init_um=0.0006, thin_set="icf_massoud")
     assert abs(t - 42.01) <= 0.005
+
+
+DOCS = [ROOT / "README.md", ROOT / "PROVENANCE.md", *ROOT.joinpath("docs").rglob("*.md")]
+
+
+def test_icf_citation_year():
+    # C-09: plummer2023icf (online Dec 2023, hardback Jan 2024); never "Cambridge, 2022"
+    bad = [f"{f.name}:{n}" for f in DOCS if f.exists()
+           for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1)
+           if re.search(r"Cambridge,\s*2022|plummer2022", line)]
+    assert not bad, bad
+
+
+def test_cpk_quotes_labelled():
+    # C-24: a paragraph that quotes a Cpk value names its scenario (whole recipe or isothermal soak)
+    num = re.compile(r"Cpk[^.\n]{0,40}?\d\.\d")
+    label = re.compile(r"whole[- ]recipe|scenario|isothermal", re.I)
+    bad = []
+    for f in DOCS:
+        if not f.exists():
+            continue
+        for para in re.split(r"\n\s*\n", f.read_text(encoding="utf-8")):
+            if num.search(para) and not label.search(para):
+                bad.append(f"{f.name}: {para.strip()[:80]}")
+    assert not bad, bad

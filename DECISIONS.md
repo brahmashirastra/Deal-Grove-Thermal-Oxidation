@@ -147,3 +147,18 @@ Options and choices (each a design choice unless a source is named):
 - Inputs: n < 1, negative sigmas and `tol_frac` <= 0 raise ValueError.
 Consequence: 18 new tests (118 total); text report and `python oed.py` output unchanged (diffed). All F6_cpk.py numbers reproduce with the same seeds: 0.637, 0.777, 1.896, 0.279 (Cp 0.646), isothermal 0.467 (0.462-0.473), nominal 0.7381 um.
 Register: C-20, C-24, C-35, C-40, C-44.
+
+## D-16 oxidation: O8 export contents, OED block and docs
+Context: implementing O8. The spec was draft because Vol I does not say what mesh and species the oxidation writer emits, gives no dose tolerance and no `method` vocabulary. Accepted under the maintainer's delegation with the choices below (each a design choice unless a source is named).
+Options and choices:
+- Structure contents: A layers-only file (breaks the schema, which requires `/mesh/x` and a field); B invent a dopant model here (out of scope: segregation and OED profiles are the implant repo's); C the wafer after oxidation: a uniform substrate doping from the recipe on a depth mesh, plus the layers. Chosen C. The recipe declares `conditions.substrate {species, concentration_cm3}` (recipe schema 1.1, an optional key, so MINOR; 1.0 recipes stay valid and a 1.0 recipe with the key is refused). Without a substrate the structure writer refuses; `thermal_history.json` needs none. Mesh 0-2 um, 201 nodes (a uniform field is exact on any mesh). The sidecar warns that no redistribution is modelled.
+- `x_original_surface` = -(0.44 x final oxide thickness), the spec equation; with a bare start it equals the recipe's silicon consumed (326 nm for the example).
+- Dose tolerance (ch01 invariant 4): class T6, relative 1e-10 (the trapezoid integral of a uniform field is exact). net_doping: relative 1e-12 (ch01).
+- OED block: AM82 measured K_I/C_I* in dry O2, so the block is computed only for a dry step held at 1000, 1090 or 1100 C, as the eq 5a time average of eq 15 over that step using the recipe's own growth rate (method `am82_eq5a_dry_step_average`); otherwise null with a reason that names the steps. The wet 1000 C example therefore gets null ("AM82 K_I/C_I* was measured in dry O2"). For a 60 min dry 1000 C recipe the block gives 9.2668, within 4e-5 of the O6 module's 9.2664.
+- `thermal_history.json` also carries `growth_rate_um_min` (np.gradient of x), the growth rate ch01 says the implant repo's segregation solver takes.
+- HDF5: h5py is an optional extra `export` (also in `dev`, so CI runs the HDF5 tests). It could not be installed in the container that wrote this entry, so the three HDF5 tests (hash, round trip, reader refusals) ran first in CI; the payload, version and units rules are tested without h5py.
+- V_bi integration row: owned by the device repo (ch05 places the integration test there); not tested here.
+- Docs: README cites plummer2023icf (CUP 2023; online Dec 2023, hardback Jan 2024; C-09); every Cpk paragraph names its scenario (C-24), and the fig05 / fig09 titles now name scenario A / B (fig09 samples the isothermal soak against the recipe's +/-2 % target, as in v1). Figures regenerated. CI regenerates them and diffs the text report against `tests/data/text_report_expected.txt` (V5); PNG pixels are not diffed (they differ across matplotlib versions).
+- The O2 test that pinned the recipe schema version moves from 1.0 to 1.1 with this entry.
+Consequence: `io.py`, `adapters.py`, `examples/example_dry_1000C_export.yaml`, CHANGELOG.md, CITATION.cff; 17 new tests (135 total, 3 need h5py).
+Register: C-09, C-11, C-22, C-24, C-31, C-35.

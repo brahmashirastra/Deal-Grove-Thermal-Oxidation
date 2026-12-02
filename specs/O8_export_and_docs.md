@@ -1,5 +1,5 @@
 Milestone: O8
-Status: draft
+Status: implemented
 
 # export: `structure.h5` + JSON sidecar, `thermal_history.json`; docs cleanup; figures regenerate
 
@@ -60,3 +60,14 @@ Write the suite integration files: `structure.h5` with its `structure.json` side
 - The dose tolerance (invariant 4) has no value in Vol I. The 0.220 um row has no tolerance.
 - The V_bi row is computed by the device repo from the file. Which repo's spec owns that benchmark is to be confirmed.
 - The `oed_supersaturation.method` vocabulary is not defined.
+
+## Acceptance (2026-12-02)
+Accepted by Claude under the maintainer's delegation (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: each open item resolved in DECISIONS D-16; every benchmark row has a source, an own-calculation script or a tolerance class.
+- Writer contents: uniform substrate from the recipe's `conditions.substrate` (recipe schema 1.1) on a 0-2 um, 201-node mesh, plus layers; refused without a substrate.
+- Dose tolerance: T6 (relative 1e-10). 0.220 um row: T2.
+- `method` vocabulary: `am82_eq5a_dry_step_average`; null with a reason for wet steps or untabulated temperatures.
+- V_bi integration row: device repo.
+- C-22 files only; C-11 / C-31 `assumed_full`; C-09 citation fixed.
+
+## Implementation (2026-12-02)
+`src/oxidation_kinetics/io.py` (`structure_payload`, `write_structure`, `read_structure`, `thermal_history`, `write_thermal_history`, `check_version`, `check_units`), `adapters.py`, `examples/example_dry_1000C_export.yaml`. Tests: `tests/test_io_structure.py` (payload rows, versions, units, substrate; three HDF5 rows need h5py), `tests/test_io_thermal_history.py`, `tests/test_docs_hygiene.py` (`test_icf_citation_year`, `test_cpk_quotes_labelled`). Numbers: 0.5 um oxide gives -0.220 um; example recipe 0.7406 um oxide, -326 nm original surface; dose 2e11 cm^-2 exact; OED block 9.27 for 60 min dry at 1000 C. CI job "Figures regenerate (V5)" diffs the text report.

@@ -24,5 +24,8 @@ jobs:
         run: python -c "from oxidation_kinetics import run_recipe; r = run_recipe('examples/example_wet_1000C.yaml'); assert round(r['final_um'], 4) == 0.7406"
       - name: Legacy entry points
         run: python oed.py
-      - name: Figure smoke test
-        run: python -c "import deal_grove_oxidation as dg; dg.main(outdir='/tmp/figs')"
+      - name: Figures regenerate (V5)
+        run: |
+          python -c "import deal_grove_oxidation as dg; dg.main(outdir='/tmp/figs')" > /tmp/report.txt
+          diff tests/data/text_report_expected.txt /tmp/report.txt
+          for f in figures/fig*.png; do test -s "/tmp/figs/$(basename "$f")" || { echo "missing $f"; exit 1; }; done

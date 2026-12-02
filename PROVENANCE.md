@@ -232,3 +232,11 @@ Table I rows (worst 13 % supersaturation, 28 % diffusivity) are regressions unde
 -8.1 / -1.9 % at 5 / 10 / 20 / 30 / 60 min; 1090 and 1100 C are outside the Massoud range and refused. Capability numbers
 are own calculations of tcad-plan `figures/src/F6_cpk.py` reproduced with its seeds; every sigma and spec limit is a
 design choice (D-11).
+
+## Export files (O8)
+
+`structure.h5` follows Vol I ch01 tab:suite:h5 (schema 1.0, a design choice of the plan). The silicon consumed
+fraction 0.44 is the ratio of molecular densities 2.2e22 / 5.0e22 that ICF chapter 6 states as a 2.2-times expansion
+(plummer2023icf; second-hand in the constants registry). The substrate concentration and the export mesh are inputs and
+design choices (D-16). The `oed_supersaturation` value uses the AM82 constants listed under O6. The example
+`examples/example_dry_1000C_export.yaml` is illustrative, not a process-of-record.

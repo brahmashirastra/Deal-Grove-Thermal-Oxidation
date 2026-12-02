@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite the physics sources listed in PROVENANCE.md."
+title: "oxidation-kinetics-sim: extended Deal-Grove thermal oxidation model with Massoud thin-regime sets, OED and process capability"
+type: software
+authors:
+  - name: "Deal-Grove-Thermal-Oxidation contributors"
+version: "2.0.0.dev0"
+license: MIT
+repository-code: "https://github.com/brahmashirastra/Deal-Grove-Thermal-Oxidation"
+keywords:
+  - thermal oxidation
+  - Deal-Grove
+  - silicon
+  - TCAD
+references:
+  - type: book
+    title: "Integrated Circuit Fabrication: Science and Technology"
+    authors:
+      - family-names: Plummer
+        given-names: James D.
+      - family-names: Griffin
+        given-names: Peter B.
+    publisher:
+      name: Cambridge University Press
+    year: 2023
+    doi: 10.1017/9781009303606

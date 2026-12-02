@@ -27,7 +27,7 @@ from .kinetics import BORON, silicon_consumed_um
 from .parameter_sets import DEFAULTS, REGISTRY, get_set
 from .recipe import Segment, simulate_recipe
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"   # 1.1 adds the optional conditions.substrate (O8); 1.0 recipes stay valid
 ENGINE_UNITS = {"time": "min", "temperature": "C", "thickness": "um"}
 ENGINE_CONSTANTS_MODES = ("exact",)
 AMBIENTS = ("inert", "dry", "wet")
@@ -103,6 +103,14 @@ def validate_recipe(recipe: dict) -> dict:
                            f"1987 time form needs time from the onset of oxidation at constant temperature (use the "
                            f"isothermal API, simulate_isothermal(..., thin_form='time_1987'))")
     r["parameter_sets"] = sets
+
+    major, minor = (int(v) for v in r["recipe_version"].split("."))
+    s_major, s_minor = (int(v) for v in SCHEMA_VERSION.split("."))
+    if major != s_major or minor > s_minor:
+        raise RefusalError(f"recipe_version {r['recipe_version']} is not readable by schema {SCHEMA_VERSION} "
+                           f"(same MAJOR and MINOR <= {s_minor} required, Vol I ch01 versioning)")
+    if "substrate" in (r.get("conditions") or {}) and minor < 1:
+        raise RecipeValidationError(f"conditions.substrate needs recipe_version 1.1 or later, got {r['recipe_version']}")
 
     cond = dict(DEFAULT_CONDITIONS)
     cond.update(r.get("conditions") or {})

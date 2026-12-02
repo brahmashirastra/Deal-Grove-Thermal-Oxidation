@@ -93,7 +93,7 @@ def test_target_dry_900C_150A_thin_on_off():
 def test_recipe_hash_in_provenance(example):
     p = example["provenance"]
     assert p["recipe_hash"].startswith("sha256:") and len(p["recipe_hash"]) == 7 + 64
-    assert p["schema_version"] == "1.0" and p["constants_mode"] == "exact"
+    assert p["schema_version"] == "1.1" and p["constants_mode"] == "exact"   # 1.1 since O8 (D-16)
     assert p["parameter_sets"]["oxidation.thin"]["name"] == "icf_massoud"
     # the hash follows content, not YAML layout
     assert run_recipe(load_recipe(EXAMPLE))["provenance"]["recipe_hash"] == p["recipe_hash"]

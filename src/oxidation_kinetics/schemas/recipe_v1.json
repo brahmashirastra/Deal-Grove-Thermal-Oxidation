@@ -27,7 +27,16 @@
       "properties": {
         "orientation": {"type": "string"},
         "pressure_atm": {"type": "number", "exclusiveMinimum": 0},
-        "initial_oxide_um": {"type": "number", "minimum": 0}
+        "initial_oxide_um": {"type": "number", "minimum": 0},
+        "substrate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["species", "concentration_cm3"],
+          "properties": {
+            "species": {"enum": ["boron", "phosphorus", "arsenic", "antimony"]},
+            "concentration_cm3": {"type": "number", "exclusiveMinimum": 0}
+          }
+        }
       }
     },
     "steps": {

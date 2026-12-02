@@ -1,0 +1,57 @@
+------------------------------------------------------------------------
+EXTENDED DEAL-GROVE THERMAL OXIDATION MODEL -- ANALYSIS REPORT
+------------------------------------------------------------------------
+
+[1] Nominal conditions: wet O2/H2O, 1000 degC, (100), 1 atm, 150 min soak
+    B = 0.005721 um^2/min | B/A = 0.01348 um/min | A = 0.425 um | transition time A^2/4B = 7.9 min
+    Closed-form final thickness: 0.7381 um (7381 A)
+
+[2] Self-tests (numerics + physics sanity):
+  PASS  ODE matches closed form (wet): max |error| = 2.8e-10 um
+  PASS  ODE matches closed form (dry): max |error| = 2.6e-15 um
+  PASS  wet (0.411 um) > dry (0.039 um) at 1000 C / 60 min
+  PASS  (111) (26 A) > (100) (16 A) in linear regime
+  PASS  inverse round trip: 0.300 um -> 37.99 min -> 0.300 um
+  PASS  thin-oxide excess at 950 C / 120 min: +86 A over Deal-Grove
+  PASS  thin-oxide enhancement decays: rate(0A)/rate(500A) = 1403x
+  PASS  input guards: invalid target / orientation raise ValueError, from both the analytic and the numerical inverse solver
+  PASS  recipe per-segment growth sums to final thickness
+  PASS  orientation chain matches eq 6.20: (B/A) ratios 111:110:100 = 1.000 : 0.714 : 0.595
+  PASS  tornado vs Monte Carlo: root-sum-square 76.7 A against sigma 76.7 A (0.0%)
+  PASS  silicon consumption: a 0.5 um oxide eats 220 nm of Si and stands 280 nm proud
+  PASS  thin-oxide term refuses pressures its coefficients do not cover
+  PASS  a 2 degC tool bias separates Cpk from Cp: centred 0.64/0.64, offset 0.64/0.29, with Cp unchanged because bias shifts the mean and not the spread
+  PASS  recipe Monte Carlo tracks the integrated recipe to 3.3 A, where the soak-only version sits 22 A below it
+  All self-tests passed.
+
+[3] Inverse (recipe) solver:
+    Wet 1000 degC, target 3000 A  ->  soak 38.0 min (analytic)
+    Dry 900 degC, target 150 A   ->  50.4 min with Massoud vs 98.0 min pure DG (DG overestimates time 1.9x)
+
+[4] Full furnace recipe (push/ramp/soak/anneal/ramp-down/pull):
+    push           10 min    800->800   degC  inert   growth    0.00 nm   Dt 2.19e-14 cm^2
+    ramp up        20 min    800->1000  degC  dry     growth   10.80 nm   Dt 3.15e-12 cm^2
+    wet soak      150 min   1000->1000  degC  wet     growth  729.77 nm   Dt 1.26e-10 cm^2
+    N2 anneal      10 min   1000->1000  degC  inert   growth    0.00 nm   Dt 8.38e-12 cm^2
+    ramp down      40 min   1000->800   degC  inert   growth    0.00 nm   Dt 6.29e-12 cm^2
+    pull           10 min    800->800   degC  inert   growth    0.00 nm   Dt 2.19e-14 cm^2
+    Recipe final thickness: 0.7406 um vs soak-only 0.7381 um (ramp steps add +25 A)
+    Silicon consumed: 326 nm eaten, 415 nm standing above the original surface (44% / 56% split, ICF chapter 6)
+    Boron thermal budget: Dt = 1.436e-10 cm^2, sqrt(Dt) = 120 nm (soak alone: 88%; ramps/anneal add 12% with little growth)
+
+[5] Monte Carlo process capability (n = 20,000, spec +/-2%):
+    Nominal thickness depends on what is counted: 7381 A for the bare-wafer soak alone, 7384 A adding a 15 A native oxide, 7406 A for the full recipe. The spec is set on the last of these.
+    Baseline tool                  mean    7408 A  sigma  76.4 A  Cp 0.65  Cpk 0.64  est.   52566 ppm OOS
+    + Pressure feed-forward        mean    7409 A  sigma  61.9 A  Cp 0.80  Cpk 0.78  est.   16937 ppm OOS
+    + Tight T control (0.5 degC)   mean    7409 A  sigma  25.4 A  Cp 1.94  Cpk 1.90  est.       0 ppm OOS
+
+[6] Sensitivity (thickness shift per +1-sigma input move):
+    Temperature +1.5 degC      +60.2 A
+    Pressure +1 %              +45.0 A
+    Soak time +0.5 min         +15.0 A
+    Native oxide +5 A           +1.1 A
+    Ramp duration +1 min        +0.8 A
+
+[7] Writing figures...
+    11 figures saved.
+------------------------------------------------------------------------

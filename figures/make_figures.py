@@ -398,7 +398,7 @@ def fig_monte_carlo(path, runs, target_a):
         Line2D([], [], color="0.2", ls=":", label="Target")],
         loc="upper left")
     axes[-1].set_xlabel("Final Oxide Thickness  (\u00c5)")
-    fig.suptitle("Process Capability: 20,000 Samples per Scenario, "
+    fig.suptitle("Process Capability, Scenario A (Whole Recipe): 20,000 Samples, "
                  "Spec = Target \u00b1 2%", fontsize=13.5, y=0.99)
     fig.tight_layout()
     _save(fig, path)
@@ -612,10 +612,10 @@ def fig_cpk_vs_control(path, soak_min, temp_c, environment, target_um):
     axp.set_ylabel("Predicted Out-of-Spec  (ppm)")
     _panel_tag(axc, "(a)")
     _panel_tag(axp, "(b)")
-    fig.suptitle("Value of Furnace Temperature Control \u2014 "
-                 f"{environment.capitalize()}, {temp_c:.0f} \u00b0C, "
-                 f"{soak_min:.0f} min Soak",
-                 fontsize=13.5, y=1.01)
+    fig.suptitle("Value of Furnace Temperature Control \u2014 Scenario B "
+                 f"(Isothermal Soak): {environment.capitalize()}, {temp_c:.0f} \u00b0C, "
+                 f"{soak_min:.0f} min, Spec \u00b1 2% of the Recipe Target",
+                 fontsize=12.5, y=1.01)
     fig.tight_layout()
     _save(fig, path)
 
