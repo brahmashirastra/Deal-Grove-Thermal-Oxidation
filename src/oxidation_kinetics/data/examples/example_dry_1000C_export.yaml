@@ -1,0 +1,19 @@
+# Example for the suite export files (O8): one dry step held at 1000 C, so thermal_history.json carries an AM82
+# supersaturation, and a substrate block, so structure.h5 can be written. Illustrative only (design choice, D-16).
+# Run: python -c "from oxidation_kinetics import run_recipe; from oxidation_kinetics.io import write_thermal_history; write_thermal_history(run_recipe('examples/example_dry_1000C_export.yaml'), 'thermal_history.json')"
+recipe_version: "1.1"
+name: example_dry_1000C_export
+description: >
+  Dry O2 at 1000 C for 60 min from a bare (100) wafer, lightly boron-doped substrate. Illustrative, not a
+  process-of-record.
+units: {time: min, temperature: C, thickness: um}
+constants_mode: exact
+parameter_sets:
+  oxidation.thin: icf_massoud      # the pairing the O6 OED regressions use (decision D-15)
+conditions:
+  orientation: "100"
+  pressure_atm: 1.0
+  initial_oxide_um: 0.0
+  substrate: {species: boron, concentration_cm3: 1.0e+15}
+steps:
+  - {name: dry oxidation, kind: furnace, duration: 60, temp: 1000, ambient: dry}

@@ -1,13 +1,16 @@
 """Legacy adapter (milestone O1). The v1 module now lives in the package `oxidation_kinetics` (src/).
-`import deal_grove_oxidation as dg` keeps every v1 name; `python deal_grove_oxidation.py` still prints the report and
-writes the figures (now `figures/make_figures.py`)."""
+`import deal_grove_oxidation as dg` keeps every v1 name (with scripts/legacy on sys.path);
+`python scripts/legacy/deal_grove_oxidation.py` still prints the v1 report and writes the eleven v1 figures
+(code in `_legacy_figures.py`, output in build/legacy_figures/, D-17). The current figures are made by
+scripts/make_figures.py."""
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-for _p in (HERE / "src", HERE / "tests"):
+ROOT = HERE.parent.parent
+for _p in (ROOT / "src", HERE):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
@@ -18,7 +21,7 @@ from oxidation_kinetics.legacy import A_TO_UM  # noqa: E402,F401
 from oxidation_kinetics.recipe import Segment  # noqa: E402
 from oxidation_kinetics.recipe_io import load_recipe, recipe_segments, validate_recipe  # noqa: E402,F401
 
-EXAMPLE_RECIPE = HERE / "examples" / "example_wet_1000C.yaml"
+EXAMPLE_RECIPE = ROOT / "examples" / "example_wet_1000C.yaml"
 
 
 def default_recipe(soak_min=150.0, soak_temp_c=1000.0):
@@ -57,25 +60,23 @@ for _f in (presoak_oxide_um, presoak_ramp_sensitivity_um_per_min, recipe_monte_c
 
 
 def run_self_tests(verbose=True):
-    """The v1 inline self-tests, now in tests/_legacy_selftests.py."""
+    """The v1 inline self-tests, now in scripts/legacy/_legacy_selftests.py."""
     from _legacy_selftests import run_self_tests as _run
     return _run(verbose=verbose)
 
 
 def main(outdir=None):
-    sys.path.insert(0, str(HERE / "figures"))
-    import make_figures
-    return make_figures.main(outdir=str(HERE / "figures") if outdir is None else outdir)
+    import _legacy_figures
+    return _legacy_figures.main(outdir=str(ROOT / "build" / "legacy_figures") if outdir is None else outdir)
 
 
 def __getattr__(name):
-    """v1 plotting names (fig_*, helpers) live in figures/make_figures.py; loaded on first use (needs matplotlib)."""
+    """v1 plotting names (fig_*, helpers) live in _legacy_figures.py; loaded on first use (needs matplotlib)."""
     if name.startswith("__"):          # import machinery probes (__path__, ...) must not load the figures module
         raise AttributeError(name)
-    sys.path.insert(0, str(HERE / "figures"))
-    import make_figures
+    import _legacy_figures
     try:
-        return getattr(make_figures, name)
+        return getattr(_legacy_figures, name)
     except AttributeError:
         raise AttributeError(f"module 'deal_grove_oxidation' has no attribute {name!r}") from None
 

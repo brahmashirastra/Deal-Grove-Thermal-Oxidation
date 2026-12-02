@@ -1,5 +1,6 @@
-"""Figures and the text report of the v1 module (Sections 8-9 of `deal_grove_oxidation.py`), moved out of `src/` in O1.
-Run from the repo root: `python figures/make_figures.py` (writes figures/fig*.png). Needs matplotlib."""
+"""Figures and the text report of the v1 module (Sections 8-9 of `deal_grove_oxidation.py`), moved out of `src/` in O1
+and kept unchanged as the legacy report (D-17). Run `python scripts/legacy/deal_grove_oxidation.py` (writes the eleven
+v1 figures to build/legacy_figures/). Needs matplotlib. The current figures: scripts/make_figures.py."""
 from __future__ import annotations
 
 import os
@@ -12,8 +13,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import LogNorm  # noqa: E402
 
-HERE = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(HERE / "src"), str(HERE / "tests"), str(HERE)]
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path[:0] = [str(ROOT / "src"), str(HERE)]
 
 import numpy as np
 from _legacy_selftests import run_self_tests  # noqa: E402
@@ -879,4 +881,4 @@ def main(outdir="."):
     print(line)
 
 if __name__ == "__main__":
-    main(outdir=str(HERE / "figures"))
+    main(outdir=str(ROOT / "build" / "legacy_figures"))

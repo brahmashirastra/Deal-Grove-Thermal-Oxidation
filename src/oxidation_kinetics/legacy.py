@@ -1,5 +1,5 @@
 """The v1 public namespace of `deal_grove_oxidation`, assembled from the package (O1 legacy adapter).
-`import deal_grove_oxidation as dg` at the repo root re-exports this module, so v1 code keeps working."""
+`import deal_grove_oxidation as dg` (scripts/legacy/) re-exports this module, so v1 code keeps working."""
 from __future__ import annotations
 
 from .capability import *  # noqa: F401,F403

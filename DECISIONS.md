@@ -162,3 +162,15 @@ Options and choices:
 - The O2 test that pinned the recipe schema version moves from 1.0 to 1.1 with this entry.
 Consequence: `io.py`, `adapters.py`, `examples/example_dry_1000C_export.yaml`, CHANGELOG.md, CITATION.cff; 17 new tests (135 total, 3 need h5py).
 Register: C-09, C-11, C-22, C-24, C-31, C-35.
+
+## D-17 oxidation: repository layout and one-command install
+Context: the maintainer asked for a tidier tree and an install that needs no separate requirements file. The implant repo gets the same layout from the same written layout note, so the two process repos read alike.
+Options: A keep the flat root (v1 adapters, `figures/`, `requirements.txt` beside the package); B the shared layout: library in `src/`, tests in `tests/`, recipes in `examples/`, scripts in `scripts/` with the v1 scripts in `scripts/legacy/`, generated figures in `docs/figures/`, specs and the agent files where the plan's tools read them (none of these options has a source; layout is a design choice).
+Chosen: B.
+- Moved: `deal_grove_oxidation.py`, `oed.py` -> `scripts/legacy/` (same names); their helpers `tests/_legacy_selftests.py`, `tests/_legacy_oed_report.py` -> `scripts/legacy/`; `figures/make_figures.py` -> `scripts/legacy/_legacy_figures.py` (the v1 report and the eleven v1 figures, code unchanged); the PNGs -> `docs/figures/`; `tests/data/text_report_expected.txt` -> `tests/data/legacy_report_expected.txt`. Removed: `requirements.txt` (pyproject is the one dependency list) and the untracked root `__pycache__`.
+- The legacy commands print byte-identical text from the new paths (`python scripts/legacy/deal_grove_oxidation.py`, `python scripts/legacy/oed.py`, compared with `cmp` against the output captured before the move). One output change: the legacy script writes its eleven figures to `build/legacy_figures/` (git-ignored) instead of the root `figures/` folder, which no longer exists; the report text does not print the path.
+- Tests reach the v1 adapters through `scripts/legacy` on the test path (conftest); nothing in `src/` imports them. Ruff's isort is told the adapter names are first-party so import order did not change.
+- Extras: `plot`, `export`, `interactive` (matplotlib, ipywidgets), `all`, `dev` (= all + pytest + ruff). The example recipes ship inside the wheel as `src/oxidation_kinetics/data/examples/*.yaml`, reached with `oxidation_kinetics.examples.path(name)`; `examples/` stays the human-facing copy and a test keeps the two byte-identical.
+- No console entry point is added: the package must not print (O1 layout test), and the recipe runner is three lines of Python.
+Consequence: CI paths change (legacy step runs and diffs the v1 report; V5 step checks the figures folder). `.agent/config.json` now indexes `src/`, `scripts/`, `tests/` and `docs/` for ctx.py. 138 tests (3 need h5py).
+Register: none.

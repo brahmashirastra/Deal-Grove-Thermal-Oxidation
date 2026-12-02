@@ -9,18 +9,31 @@ description = "Extended Deal-Grove and Massoud thin-oxide thermal oxidation mode
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+]
 dependencies = ["numpy>=2.0", "scipy>=1.10", "pyyaml>=6.0", "jsonschema>=4.18"]
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.6"]
 export = ["h5py>=3.8"]
-dev = ["pytest>=7", "ruff>=0.5", "matplotlib>=3.6", "h5py>=3.8"]
+interactive = ["matplotlib>=3.6", "ipywidgets>=8"]
+all = ["oxidation-kinetics-sim[plot,export,interactive]"]
+dev = ["oxidation-kinetics-sim[all]", "pytest>=7", "ruff>=0.5"]
+
+[project.urls]
+Repository = "https://github.com/brahmashirastra/Deal-Grove-Thermal-Oxidation"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-oxidation_kinetics = ["schemas/*.json", "data/*.yaml"]
+oxidation_kinetics = ["schemas/*.json", "data/*.yaml", "data/examples/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -37,7 +50,9 @@ ignore = ["E731", "E741"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/test_selftests_converted.py" = ["F405", "E501"]
-"tests/_legacy_*.py" = ["F405", "E501"]
-"figures/make_figures.py" = ["F405", "E501", "E402"]
+"scripts/legacy/*.py" = ["F405", "E501", "E402"]
 "src/oxidation_kinetics/*.py" = ["F405", "E501"]
 "__init__.py" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["oxidation_kinetics", "deal_grove_oxidation", "oed"]

@@ -9,3 +9,7 @@ venv/
 # Working files, not part of the deliverable.
 AUDIT-TODO.md
 .ruff_cache/
+
+# Build output: wheels, the legacy script's figures (build/legacy_figures/).
+build/
+dist/
