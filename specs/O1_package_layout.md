@@ -1,5 +1,5 @@
 Milestone: O1
-Status: accepted
+Status: implemented
 # package layout: rename to `oxidation_kinetics`, src layout, ruff, CI, legacy adapter
 
 ## Purpose

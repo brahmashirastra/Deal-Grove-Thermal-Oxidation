@@ -79,7 +79,7 @@ Notes
 
 | milestone | file | status | open items |
 | --- | --- | --- | --- |
-| O1 | `O1_package_layout.md` | accepted | 0 (resolved 2026-12-02) |
+| O1 | `O1_package_layout.md` | implemented | 0 (resolved 2026-12-02) |
 | O2 | `O2_recipes_as_data.md` | accepted | 0 (resolved 2026-12-02) |
 | O3 | `O3_parameter_sets.md` | accepted | 0 (resolved 2026-12-02) |
 | O4 | `O4_thin_oxide.md` | accepted | 0 (resolved 2026-12-02) |

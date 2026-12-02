@@ -96,3 +96,10 @@ Options: none to choose; this entry records them.
 Chosen: sigma_T 1.5 C (A) and 3 C (B), sigma_t 0.5 min, sigma_P 1 % / 0.1 %, native oxide 15 +/- 5 A, ramp jitter 1 min, spec +/-2 % (A) and +/-2.5 % (B), N 20 000, seed 1, Cpk reference lines 1.33 / 1.67: all `design choice`.
 Consequence: labelled so in outputs and PROVENANCE.
 Register: C-24.
+
+## D-12 oxidation: O1 conversion notes (self-test count, lint scope)
+Context: implementing O1. The spec and README say 15 inline self-tests; the code has 14 blocks (each with one PASS line), counted 2026-12-02. Block 7 used B and A left over from block 4. ruff format would rewrite most of the physics code.
+Options: A invent a 15th test; B convert the 14 blocks one for one and record the count. For block 7: A re-derive B, A inside the test with block 4's own line; B share state between tests. For format: A apply ruff format; B lint only (ruff check), format later.
+Chosen: B; A (block 4's line, marked in a comment); B, so the O1 diff stays a move with no reformatting of numbers or physics.
+Consequence: `tests/test_selftests_converted.py` holds 14 tests plus a count test (14); README now says 14. CI runs `ruff check`, not `ruff format --check`. Report differences: none in the text report (lines 1-55 identical to v1 apart from the figure step) and `python oed.py` output identical.
+Register: none.

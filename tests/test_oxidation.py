@@ -19,7 +19,6 @@ import pytest
 import deal_grove_oxidation as dg
 import oed
 
-
 # --- the existing suites, as collectable tests -----------------------------
 
 def test_growth_self_tests_pass():
