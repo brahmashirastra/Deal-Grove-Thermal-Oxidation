@@ -22,6 +22,7 @@ All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; no relea
 - Constants mode `exact` (CODATA 2022 k_B, T + 273.15) is the default (D-5).
 - A recipe that names no thin set uses `massoud_1985` (D-4); v1 calls (`use_massoud=True`) keep `icf_massoud`, so the v1 text report and `python oed.py` output are unchanged.
 - Out-of-range inputs raise `RefusalError` (a `ValueError`).
+- Figures and demos in a paper style set in Computer Modern (LaTeX when installed), written as PDF and PNG through the shared `oxidation_kinetics.paperstyle`; captions and sources moved from inside the figures to the README; the V5 report has caption and source lines instead of titles (D-20).
 - README cites plummer2023icf (Cambridge University Press, 2023), not 2022 (C-09); every Cpk quote names its scenario (C-24).
 
 ### Removed
