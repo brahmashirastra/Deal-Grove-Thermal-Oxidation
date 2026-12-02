@@ -1,0 +1,26 @@
+# Example furnace recipe (Vol I ch01, "Example: the furnace recipe as a file").
+# The segment times are the repository's former default_recipe() (v1), illustrative only,
+# not a process-of-record. Run: python -c "from oxidation_kinetics import run_recipe; print(run_recipe('examples/example_wet_1000C.yaml')['final_um'])"
+recipe_version: "1.0"
+name: example_wet_1000C
+description: >
+  Atmospheric furnace, wet oxidation. Illustrative segment times from the
+  repository's former default_recipe(); not a process-of-record.
+units: {time: min, temperature: C, thickness: um}
+constants_mode: exact
+parameter_sets:
+  oxidation.dg.dry: icf
+  oxidation.dg.wet: icf
+  oxidation.thin:   icf_massoud      # legacy regression pairing (decision D-4); keeps 0.7406 um a regression
+  diffusivity.boron: icf
+conditions: {orientation: "100", pressure_atm: 1.0, initial_oxide_um: 0.0}
+steps:
+  - {name: push,      kind: furnace, duration: 10,  temp: 800,  ambient: inert}
+  - {name: ramp up,   kind: furnace, duration: 20,  temp_from: 800, temp_to: 1000,
+     ambient: dry}
+  - {name: wet soak,  kind: furnace, duration: 150, temp: 1000, ambient: wet}
+  - {name: N2 anneal, kind: furnace, duration: 10,  temp: 1000, ambient: inert}
+  - {name: ramp down, kind: furnace, duration: 40,  temp_from: 1000, temp_to: 800,
+     ambient: inert}
+  - {name: pull,      kind: furnace, duration: 10,  temp: 800,  ambient: inert}
+outputs: {arrays: [t, x, T], thermal_budget: boron, figure: recipe_profile}

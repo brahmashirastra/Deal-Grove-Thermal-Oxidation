@@ -1,0 +1,31 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        run: pytest -q
+      - name: Example recipe
+        run: python -c "from oxidation_kinetics import run_recipe; r = run_recipe('examples/example_wet_1000C.yaml'); assert round(r['final_um'], 4) == 0.7406"
+      - name: Legacy entry points
+        run: python oed.py
+      - name: Figures regenerate (V5)
+        run: |
+          python -c "import deal_grove_oxidation as dg; dg.main(outdir='/tmp/figs')" > /tmp/report.txt
+          diff tests/data/text_report_expected.txt /tmp/report.txt
+          for f in figures/fig*.png; do test -s "/tmp/figs/$(basename "$f")" || { echo "missing $f"; exit 1; }; done

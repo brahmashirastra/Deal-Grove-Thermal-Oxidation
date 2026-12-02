@@ -1,6 +1,5 @@
 Milestone: O4
-Status: draft
-
+Status: implemented
 # thin-oxide model: Massoud C2 thickness form (default form) and 1987 time form (selectable)
 
 ## Purpose
@@ -64,3 +63,19 @@ Provide the dry thin-regime growth correction as named, selectable forms: the C2
 - No tolerance is stated in Vol I for the regression rows (design choice needed).
 - `two_exponential`: L1 is printed only as a range over 800-1000 C, and the C1 values are unverified. How L1 depends on T is not specified, so this form cannot be implemented from Vol I alone.
 - Selector naming: ch02 uses `oxidation.thin_form: time_1987`; ch01 tab:suite:sets and ch02 text use `oxidation.thin_time: massoud_1987`. Maintainer to pick one.
+
+## Acceptance (2026-12-02)
+Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+
+- C-40 and C-26: settled (D-4): default thin set `massoud_1985` (Table III nodes + C2); `icf_massoud` named and labelled cross-source.
+- C-43: time form selectable, not the 800 C reference. C-28, C-02, C-23 as listed.
+- The 59.6 A, 49.1 A, 69.6 A and 59.2 A rows: own calculation, tcad-plan `figures/src/massoud_pairing.py` (2026-12-02, reproduces all four to the quoted digit); tolerance T2.
+- `two_exponential` (C1 term): out of scope for O4; not implemented, because L1(T) is not specified by the source beyond its range (Massoud Part I p.2689 allows dropping C1 with <5 % error).
+- Selector naming (D-9): `oxidation.thin_form: c2 | time_1987` and `oxidation.thin: massoud_1985 | massoud_1985_fit | icf_massoud`.
+
+## Implementation (2026-12-02)
+`thin.py` (`thin_set`, `thin_form`, `time_form_thickness`), `data/massoud.yaml`, recipe pairing in `recipe_io.py` (D-14).
+All rows pass in `tests/test_oxidation_massoud.py` at T2: 59.6, 69.6 / 59.2, 49.1 A; 4.915 / 2.475 nm; 4.501 / 1.878 nm;
+5.778 nm; tau1 12.5, tau2 183 min, K1 1440, K2 730; time form 7.206 nm; the F4 table at 800 / 900 / 1000 C (five columns,
+the ICF-literal column is not a registered set). `test_massoud_1985_nodes_regression` runs: the C-26 sub-item was
+settled for nodes by D-4. `two_exponential` is not implemented (open item above).

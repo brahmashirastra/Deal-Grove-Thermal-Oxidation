@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; no release has been tagged for 2.0 yet.
+
+## [Unreleased] — 2.0.0.dev0
+
+### Added
+- Package `oxidation_kinetics` in `src/` with ruff, pytest and CI; the v1 scripts `deal_grove_oxidation.py` and `oed.py` remain as thin adapters (O1).
+- Recipes as YAML data in `examples/`, validated by a JSON schema; `run_recipe` returns a provenance block with set names, sources, constants mode and recipe hash (O2). Recipe schema 1.1 adds the optional `conditions.substrate` (O8).
+- Named Deal-Grove parameter sets (`icf`, `pdg2000`, `pdg2000_h2o`, `pdg2000_wet_o2`) and thin-regime sets (`massoud_1985`, `massoud_1985_fit`, `icf_massoud`, `none`), with every value in `src/oxidation_kinetics/data/` beside its source (O3, O4).
+- Massoud-Plummer 1987 time form (`thin_form: time_1987`) for the isothermal API (O4).
+- Thin-regime benchmark against eye-read Massoud 1987 Fig. 5 points (O5).
+- OED takes a thin set; named f_I sets `am82` and `icf` (O6).
+- Monte Carlo samples and Cpk results carry their scenario (`A_whole_recipe`, `B_isothermal_soak`); samplers take a `numpy.random.Generator` (O7).
+- Suite export: `structure.h5` + `structure.json` sidecar and `thermal_history.json` (`oxidation_kinetics.io`), unit adapters (O8).
+- `CITATION.cff`, this changelog.
+
+### Changed
+- Constants mode `exact` (CODATA 2022 k_B, T + 273.15) is the default (D-5).
+- A recipe that names no thin set uses `massoud_1985` (D-4); v1 calls (`use_massoud=True`) keep `icf_massoud`, so the v1 text report and `python oed.py` output are unchanged.
+- Out-of-range inputs raise `RefusalError` (a `ValueError`).
+- README cites plummer2023icf (Cambridge University Press, 2023), not 2022 (C-09); every Cpk quote names its scenario (C-24).
+
+### Removed
+- The built-in recipe function in `src/`; the recipe lives in `examples/example_wet_1000C.yaml`.
+
+See `DECISIONS.md` (D-1 to D-16) for every choice and `PROVENANCE.md` for the source of every number.

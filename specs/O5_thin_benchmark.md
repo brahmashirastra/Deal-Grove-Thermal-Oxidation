@@ -1,6 +1,5 @@
 Milestone: O5
-Status: draft
-
+Status: implemented
 # thin-regime benchmark: withdraw 3.20 nm; regress against eye-read Massoud 1987 Fig. 5
 
 ## Purpose
@@ -49,3 +48,18 @@ Eye-read points, (100), dry O2, 1 atm (massoud1987 Fig. 5, p.3420; appB tab:b-fi
 - The "within about 3 %" and "5-19 % low" rows have no committed own-calculation script, only a markdown note. This blocks acceptance.
 - No model-versus-point tolerance is stated in Vol I. +/-5 A is the reading uncertainty, not a test tolerance. The start thickness X0 is not fixed by Vol I (own calc used 20 A).
 - Observed 2026-12-01: `grep` finds no "3.20" in the current repo code, tests or README, so the removal part may already hold. The hygiene test still guards it.
+
+## Acceptance (2026-12-02)
+Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+
+- C-01: settled as a decision: 3.20 nm stays withdrawn; the hygiene test guards it.
+- C-40: settled (D-4), `massoud_1985` default.
+- C-43: time form not used against the 800 C points.
+- C-26 sub-item: comparison uses the Table III nodes (the default set); `massoud_1985_fit` is not asserted against Fig 5.
+- The "within about 3 %" and "5-19 % low" rows: own calculation, tcad-plan `figures/src/massoud_pairing.py` (worst 3.2 %; icf 5.1-19.6 % low). Tolerances T5: each point within 4 %; icf pairing low by 4-25 % at every point. X0 = 20 A (as in the script).
+
+## Implementation (2026-12-02)
+`tests/data/massoud1987_fig5_eyeread.yaml` (eye-read, +/-5 A, X0 20 A) and `tests/test_oxidation_massoud_fig5.py`
+(`test_fig5_massoud_1985[800|900|1000]`, `test_fig5_icf_massoud_is_low`, marker `eyeread`), tolerance class T5: the
+`massoud_1985` default within 4 % of every point, `icf_massoud` low by 4-25 %. `tests/test_docs_hygiene.py`: no 3.20 nm
+benchmark anywhere; 3.20 nm is reached after 42.01 min (documented non-benchmark).

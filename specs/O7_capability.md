@@ -1,6 +1,5 @@
 Milestone: O7
-Status: draft
-
+Status: implemented
 # capability: Monte Carlo Cp/Cpk with two labelled scenarios
 
 ## Purpose
@@ -54,3 +53,18 @@ Keep the Monte Carlo and capability analysis, with each result labelled by its s
 - Only the baseline has a stated tolerance (0.03, seed 1). The other Cpk rows need tolerances and seeds (design choice).
 - 0.461 comes from the blueprint, which ch06 does not accept as a source. The benchmark is the own reimplementation (`F6_cpk.py`), a consistent-scenario match and not a verified identity.
 - Every sigma and spec is an assumption. A DECISIONS.md entry should record them as design choices.
+
+## Acceptance (2026-12-02)
+Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+
+- C-24: both scenarios kept and labelled.
+- Bias case: settled (D-2, register C-44): 0.279 belongs to scenario A (whole recipe); it is the seed-1 rerun of the repo's 0.29 (`F6_cpk.py` line 42). The isothermal scenario has no bias benchmark.
+- Tolerances: T4, absolute 0.03 on every Cpk row at N = 20 000 and seed 1; RSS vs MC sigma 3 % (stated).
+- 0.461: labelled `own calculation` (F6_cpk.py reimplementation), never cited to the blueprint.
+- Every sigma and spec limit recorded as a design choice (D-11).
+
+## Implementation (2026-12-02)
+`capability.py` (scenario labels, `rng` Generator, input checks; D-15). Rows pass in `tests/test_capability.py` with the
+F6_cpk.py seeds: A baseline 0.637, feed-forward 0.777, tight 1.896, +2 C bias 0.279 with Cp 0.646 unchanged; B nominal
+0.7381 um, B Cpk 0.467 (mean of seeds 7-16). Legacy `test_bias_separates_cp_and_cpk` and
+`test_recipe_monte_carlo_tracks_the_recipe` stay in `tests/test_oxidation.py`.

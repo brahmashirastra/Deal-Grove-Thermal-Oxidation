@@ -1,6 +1,6 @@
 # Provenance
 
-Traces every constant and equation in `deal_grove_oxidation.py` to its
+Traces every constant and equation in the package `src/oxidation_kinetics/` (v1: `deal_grove_oxidation.py`; module map in specs/O1) to its
 source. Where the model needs a value that no source supplies, that is said
 here and no code uses it.
 
@@ -198,3 +198,45 @@ leaving Cp at 0.64. That is the distinction the two numbers exist to carry:
 Cp measures spread against the spec, Cpk measures spread and centring
 together, so a difference between them diagnoses aim rather than
 variability.
+
+## Recipes as data (O2)
+
+The example recipe `examples/example_wet_1000C.yaml` carries the segment times of the
+former built-in recipe (v1 `default_recipe`; Vol I ch01 example, "illustrative, not a
+process-of-record"): a design choice, not a measured process. Its regression values
+(0.7406 um final, 10.80 / 729.77 nm per step, 326 / 415 nm consumed / above, boron
+(Dt) 1.436e-10 cm^2) are earlier runs of this code, quoted in Vol I ch02 and
+reproduced in `tests/test_recipe.py` at tolerance class T2 (D-3). The parameter-set
+registry (`src/oxidation_kinetics/parameter_sets.py`) names the source of every set
+a recipe can select, and every `run_recipe` result repeats the set names, their
+sources, the constants mode and the recipe hash in its provenance block.
+
+## Parameter sets and thin oxide (O3-O5)
+
+Every Deal-Grove and Massoud number the engine uses is in `src/oxidation_kinetics/data/`, one named set per source,
+each with its source key and locator, its tcad-plan registry row and a status word: ICF Table 6-1 (plummer2023icf,
+PDF p.264), PDG Table 6.2 (plummer2000vlsi, PDF p.300, per hour), Massoud Part I Table III and the p.1751 fits
+(massoud1985a_kinetics), Massoud Part I Table I C2 and L2 (massoud1985b_part1), and the 1987 time-form constants
+(massoud1987 Table I). The orientation ratios 1.68 / 1.4 are ICF eq. 6.20; the dry pressure exponent 0.75 is a design
+choice inside ICF's 0.7-0.8 (D-7). The O4 thickness rows (59.6 / 69.6 / 59.2 / 49.1 A, 4.915 / 2.475 nm and the F4 table)
+are own calculations of tcad-plan `figures/src/massoud_pairing.py` and `F4_massoud.py`, labelled regression. The O5
+points are eye-read from massoud1987 Fig. 5 (p.3420), +/-5 A, in `tests/data/massoud1987_fig5_eyeread.yaml`.
+
+## OED and capability (O6-O7)
+
+OED constants are in `src/oxidation_kinetics/data/oed.yaml`: AM82 (antoniadis1982) K_I/C_I* 301.1 / 56.3 / 45.8 (eq 5a,
+p.6790, verified in print), f_I (Table III, p.6793, verified in print), tau_V 9.0e3 / 3.0e3 / 2.0e3 s (second-hand, via Vol I
+ch02), growth-rate exponent 0.5 (Appendix A, second-hand); ICF Table 7.4 f_I as the comparison set `icf`. The legacy
+Table I rows (worst 13 % supersaturation, 28 % diffusivity) are regressions under `icf_massoud`. Rerun under the
+`massoud_1985` thin set (reported, not asserted; D-15): phosphorus 1000 C supersaturation column -3.9 / -8.5 / -9.8 /
+-8.1 / -1.9 % at 5 / 10 / 20 / 30 / 60 min; 1090 and 1100 C are outside the Massoud range and refused. Capability numbers
+are own calculations of tcad-plan `figures/src/F6_cpk.py` reproduced with its seeds; every sigma and spec limit is a
+design choice (D-11).
+
+## Export files (O8)
+
+`structure.h5` follows Vol I ch01 tab:suite:h5 (schema 1.0, a design choice of the plan). The silicon consumed
+fraction 0.44 is the ratio of molecular densities 2.2e22 / 5.0e22 that ICF chapter 6 states as a 2.2-times expansion
+(plummer2023icf; second-hand in the constants registry). The substrate concentration and the export mesh are inputs and
+design choices (D-16). The `oed_supersaturation` value uses the AM82 constants listed under O6. The example
+`examples/example_dry_1000C_export.yaml` is illustrative, not a process-of-record.

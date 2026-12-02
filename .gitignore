@@ -8,3 +8,4 @@ venv/
 
 # Working files, not part of the deliverable.
 AUDIT-TODO.md
+.ruff_cache/

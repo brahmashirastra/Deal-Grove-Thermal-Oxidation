@@ -1,0 +1,36 @@
+# Massoud thin-regime data (milestones O3, O4). Units as printed: Angstrom and minutes; converted on load.
+# Valid 800-1000 C, 1 atm, lightly doped, dry O2 (massoud1985a_kinetics, massoud1985b_part1, massoud1987).
+range_c: [800.0, 1000.0]
+table_III:
+  # massoud_1985: B (A^2/min) and B/A (A/min) at the Table III nodes; ln B, ln(B/A) linear in 1/T between nodes.
+  source: massoud1985a_kinetics Table III, p.1750
+  status: verified in print
+  registry: ox.massoud.III.<orientation>.<T>C.B / .BA (VR#10, VP1201, VP1201b, VP1201c)
+  nodes:
+    "100": {800: [660, 0.43], 850: [1890, 0.93], 900: [5590, 2.08], 950: [12100, 4.01], 1000: [28600, 8.65]}
+    "111": {800: [1350, 0.90], 850: [2980, 2.09], 900: [6500, 4.60], 950: [10800, 9.91], 1000: [26600, 16.4]}
+    "110": {800: [855, 0.72], 850: [1840, 1.75], 900: [4000, 4.61], 950: [6590, 10.4], 1000: [14300, 25.4]}
+fit_1985:
+  # massoud_1985_fit: printed Arrhenius fits with the 1000 C break; (100) only (the (111) fits are not in the registry)
+  source: massoud1985a_kinetics p.1751
+  status: verified in print
+  registry: ox.massoud.fit.100.lt1000C.*, ox.massoud.fit.100.gt1000C.* (VR#11)
+  "100":
+    lt1000: {B0: 1.70e13, EaB: 2.22, BA0: 7.35e7, EaBA: 1.76}
+    gt1000: {B0: 1.31e7, EaB: 0.68, BA0: 3.53e13, EaBA: 3.20}
+table_I_C2:
+  # C2 thickness form: dX/dt = B/(2X+A) + C2(0) exp(-dE/kT) exp(-X/L2); C2(0) in A/min, L2 in A
+  source: massoud1985b_part1 Table I p.2689 (L2 p.2688)
+  status: verified in print
+  registry: ox.massoud.I.<orientation>.C2_pre / C2_Ea / L2 (VP1201, VP1201b)
+  "100": {C2_0: 6.57e10, EaC2: 2.37, L2: 69.0}
+  "111": {C2_0: 5.87e10, EaC2: 2.32, L2: 78.0}
+  "110": {C2_0: 5.37e8, EaC2: 1.80, L2: 60.0}
+time_1987:
+  # Time form: K = K(0) exp(-dE/kT) (A^2/min), tau = tau(0) exp(+dE/kT) (min) (massoud1987 p.3418; C-28)
+  source: massoud1987 Table I p.3418
+  status: verified in print
+  registry: ox.mp87.<orientation>.* (VR#8)
+  "100": {K1_0: 2.49e13, EaK1: 2.18, K2_0: 3.72e13, EaK2: 2.28, tau1_0: 4.14e-6, Etau1: 1.38, tau2_0: 2.71e-7, Etau2: 1.88}
+  "111": {K1_0: 2.70e11, EaK1: 1.74, K2_0: 1.33e11, EaK2: 1.76, tau1_0: 1.72e-6, Etau1: 1.45, tau2_0: 1.56e-7, Etau2: 1.90}
+  "110": {K1_0: 4.07e10, EaK1: 1.54, K2_0: 1.20e10, EaK2: 1.56, tau1_0: 5.38e-9, Etau1: 2.02, tau2_0: 1.63e-8, Etau2: 2.12}

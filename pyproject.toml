@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oxidation-kinetics-sim"
+version = "2.0.0.dev0"
+description = "Extended Deal-Grove and Massoud thin-oxide thermal oxidation model for silicon, with OED and process capability"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=2.0", "scipy>=1.10", "pyyaml>=6.0", "jsonschema>=4.18"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6"]
+export = ["h5py>=3.8"]
+dev = ["pytest>=7", "ruff>=0.5", "matplotlib>=3.6", "h5py>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+oxidation_kinetics = ["schemas/*.json", "data/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["eyeread: compares a model with points read by eye from a printed plot (tolerance class T5)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = [".agent"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_selftests_converted.py" = ["F405", "E501"]
+"tests/_legacy_*.py" = ["F405", "E501"]
+"figures/make_figures.py" = ["F405", "E501", "E402"]
+"src/oxidation_kinetics/*.py" = ["F405", "E501"]
+"__init__.py" = ["E402"]

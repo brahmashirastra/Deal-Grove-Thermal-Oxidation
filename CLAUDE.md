@@ -1,5 +1,5 @@
 # Agent guide: oxidation repo
-Today: extended Deal-Grove thermal oxidation model (flat layout, 24 pytest tests). Future: `oxidation-kinetics-sim`, package `oxidation_kinetics` (Vol I, Table of the suite). Do not rename or restructure until milestone O1 is tasked.
+Today: extended Deal-Grove thermal oxidation model, package `oxidation_kinetics` in `src/` since O1 (legacy adapters `deal_grove_oxidation.py`, `oed.py` at the root); recipes are YAML files in `examples/` since O2. Future: `oxidation-kinetics-sim`, package `oxidation_kinetics` (Vol I, Table of the suite). The GitHub repo name stays as is (maintainer, 2026-12-01).
 
 Scope boundary
 - No imports between suite repos (oxidation, implant, device); each runs standalone.
@@ -17,4 +17,4 @@ Work rules
 - `DECISIONS.md` is append-only (D-n entries); `PROVENANCE.md` traces every number.
 - Public repo: nothing personal in any file or commit.
 
-Run tests: `pip install -r requirements.txt && pytest -q` (24 tests); also `python oed.py`. Find code: `python3 .agent/tools/ctx.py "<task>"`.
+Run tests: `pip install -e ".[dev]" && ruff check . && pytest -q` (24 legacy + 14 converted self-tests + layout + O2 recipe tests); also `python oed.py`. Find code: `python3 .agent/tools/ctx.py "<task>"`.
