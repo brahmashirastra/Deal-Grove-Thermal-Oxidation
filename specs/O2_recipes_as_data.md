@@ -1,6 +1,5 @@
 Milestone: O2
-Status: draft
-
+Status: accepted
 # recipe engine: recipes as YAML data, schema, validator; `default_recipe()` removed
 
 ## Purpose
@@ -58,3 +57,11 @@ Move the furnace recipe out of code: `default_recipe()` becomes `recipes/example
 - C-21 (settled): boron set is ICF Table 7.2 in both process repos.
 - C-40 (open, decision): the example recipe pins `oxidation.thin: icf_massoud` so 0.7406 um stays a regression whatever the thin default becomes.
 - Which grep patterns count as "recipe literals" for `test_no_recipe_literals_in_src` is not defined (design choice).
+
+## Acceptance (2026-12-02)
+Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+
+- Tolerances for the segment, consumption, budget and targeting rows: class T2 (quoted digits) against the repo values they quote; they are `regression` rows.
+- C-04, C-23, C-21: defaults as listed above, unchanged.
+- C-40: settled (D-4): thin default becomes `massoud_1985`; the example recipe pins `oxidation.thin: icf_massoud`, so 0.7406 um stays a regression of the legacy pairing.
+- Recipe literals for `test_no_recipe_literals_in_src` (D-10): the function name `default_recipe`, and any segment tuple of the example file (temperature with its duration on one line, e.g. `1000` next to `150`) found by a regex built from the example YAML at test time, so the test follows the file.

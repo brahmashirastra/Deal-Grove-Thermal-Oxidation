@@ -1,6 +1,5 @@
 Milestone: O3
-Status: draft
-
+Status: accepted
 # parameter sets: Deal-Grove B, B/A as named registry selectors
 
 ## Purpose
@@ -66,3 +65,14 @@ Replace the hard-coded `ARRHENIUS` dict with a registry of named, sourced parame
 - Massoud-set behaviour outside 800-1000 C is not specified.
 - Tolerances are not stated in Vol I for the per-hour, ratio and 1000 C rows (design choice needed).
 - n = 0.75 is the repo's choice inside ICF's 0.7-0.8 range; it needs a DECISIONS.md entry.
+
+## Acceptance (2026-12-02)
+Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+
+- C-03: `icf` default; PDG rows are alternates with the delta shown.
+- C-26 and C-40: settled (D-4). `massoud_1985` = Massoud Table III nodes, log-linear in 1/T between nodes (registry rows ox.massoud.III.*, verified-image); `massoud_1985_fit` = the Arrhenius fit (p.1751) as a separate named set.
+- Set names (D-8): ch02's `pdg2000` (dry), `pdg2000_h2o`, `pdg2000_wet_o2`.
+- Massoud (111) nodes: all five temperatures are now registry rows (VP1201c and VR#10, verified-image); the (111) set uses them.
+- Outside 800-1000 C every `massoud_1985*` set raises `ValueError` (refusal, no extrapolation; skill rule 5).
+- Tolerances for the per-hour, ratio and 1000 C rows: T2.
+- n = 0.75: kept, design choice inside ICF eq 6.19's 0.7-0.8 range (D-7).

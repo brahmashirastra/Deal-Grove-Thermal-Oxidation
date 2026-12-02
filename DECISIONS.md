@@ -26,3 +26,73 @@ Chosen: pending: maintainer decides. O7 keeps the case as an open item and skips
 Consequence: O7 benchmark row for the bias case stays skipped until settled.
 Register: new, proposed C-yy: Cpk 0.279 scenario label differs between ch05/appB and ch02/VERIFY_REPORT.
 
+
+## D-2 oxidation: Cpk 0.279 (2 C bias) belongs to the whole recipe (supersedes D-1)
+Context: D-1 left the scenario of the bias case open. The maintainer delegated the choice (2026-12-01: "whichever you deem best").
+Options: A isothermal scenario (ch05, appB wording); B whole recipe (ch02, VERIFY_REPORT row 28, tcad-plan `figures/src/F6_cpk.py`).
+Chosen: B. The only computation that produced 0.279 is `F6_cpk.py` line 42, which applies `bias_temp_c=2` through `recipe_monte_carlo` (whole recipe); it is the seed-1 rerun of the repo's 0.29. Decided by Claude under the maintainer's delegation, 2026-12-02.
+Consequence: O7 bias row asserted on scenario A_whole_recipe (Cpk 0.279, T4); no bias row for scenario B. tcad-plan ch05 and appB wording corrected.
+Register: C-44 (settled).
+
+## D-3 oxidation: tolerance classes for rows Vol I leaves open
+Context: most benchmark rows in O1-O7 say TBD or "not stated"; specs cannot be accepted without a tolerance.
+Options: A ask per row (blocks everything); B one class table applied by row type (design choice).
+Chosen: B, the classes T1-T8 of `specs/README.md` (copied from tcad-plan `notes/TOLERANCES.md`). A tolerance Vol I or a legacy test states always wins. Design choice by Claude under the maintainer's delegation, 2026-12-02.
+Consequence: every TBD row in O1-O7 gets a class in the spec's Acceptance section.
+Register: none.
+
+## D-4 oxidation: thin-regime default set is massoud_1985 (Table III nodes)
+Context: O3-O5 need a thin default. Massoud fitted C2 together with his own B, B/A (C-26); the repo pairs C2 with ICF B, B/A.
+Options: A `icf_massoud` (current repo); B `massoud_1985` with Table III nodes; C `massoud_1985_fit` (Arrhenius fit, p.1751).
+Chosen: B. Own calculation (tcad-plan `figures/src/massoud_pairing.py`, 2026-12-02): B is within 3.2 % of every eye-read point of Massoud 1987 Fig 5 at 800/900/1000 C; A is 5.1-19.6 % low. C stays a named set. Decided by Claude under the maintainer's delegation.
+Consequence: new default changes thin-oxide outputs; `icf_massoud` stays selectable and labelled; the O2 example pins `icf_massoud` so 0.7406 um is unchanged. Outside 800-1000 C the Massoud sets refuse.
+Register: C-40, C-26 (settled 2026-12-02).
+
+## D-5 oxidation: constants module with an exact default, introduced in O1
+Context: C-10 and the O1 spec; ch05 does not say which milestone adds `constants.py`.
+Options: A keep 8.617333e-5 in place; B `constants.py` with `exact` (8.617333262e-5 eV/K, T + 273.15; CODATA 2022 card, codata2022 p1) and `book_examples` modes, added in O1.
+Chosen: B. The change is 3e-8 relative; the 24 legacy tests must still pass unchanged.
+Consequence: every output prints the constants mode.
+Register: C-10 (settled 2026-12-02).
+
+## D-6 oxidation: CI matrix
+Context: O1 needs a CI Python matrix; Vol I gives none.
+Options: A one version; B 3.10-3.13.
+Chosen: B (numpy >= 2.0 supports 3.10+). Design choice.
+Consequence: `.github/workflows/ci.yml` runs ruff and pytest on four versions.
+Register: none.
+
+## D-7 oxidation: dry pressure exponent n = 0.75
+Context: O3 parameter table; ICF eq 6.19 gives a range 0.7-0.8 for dry B/A.
+Options: A 0.7 (lie1982, unverified); B 0.75 (repo, middle of ICF range); C 0.8.
+Chosen: B, the repo's existing value, kept as a design choice so legacy outputs do not move.
+Consequence: none (no change); labelled design choice in PROVENANCE.
+Register: none.
+
+## D-8 oxidation: PDG set names
+Context: ch05 says `pdg2000`; ch01/ch02 split dry and the two wet rows.
+Options: A one name; B `pdg2000` (dry), `pdg2000_h2o`, `pdg2000_wet_o2`.
+Chosen: B (ch02), so the two wet rows of PDG Table 6.2 can never be mixed.
+Consequence: O3 selector names.
+Register: C-03 (default `icf` unchanged).
+
+## D-9 oxidation: thin-form selector names
+Context: ch02 uses `oxidation.thin_form: time_1987`, ch01 `oxidation.thin_time: massoud_1987`.
+Options: A ch02; B ch01.
+Chosen: A: `oxidation.thin_form: c2 | time_1987` plus `oxidation.thin: massoud_1985 | massoud_1985_fit | icf_massoud`.
+Consequence: O2 schema and O4 interface.
+Register: none.
+
+## D-10 oxidation: what counts as a recipe literal in src/
+Context: O2 `test_no_recipe_literals_in_src` has no definition of a literal.
+Options: A a fixed list of numbers; B patterns built from `examples/` at test time.
+Chosen: B: the name `default_recipe` anywhere in `src/`, and any example segment's temperature and duration appearing together on one source line.
+Consequence: the guard follows the example file.
+Register: none.
+
+## D-11 oxidation: Monte Carlo sigmas and spec limits are design choices
+Context: O7 parameter table; none of these numbers is sourced physics.
+Options: none to choose; this entry records them.
+Chosen: sigma_T 1.5 C (A) and 3 C (B), sigma_t 0.5 min, sigma_P 1 % / 0.1 %, native oxide 15 +/- 5 A, ramp jitter 1 min, spec +/-2 % (A) and +/-2.5 % (B), N 20 000, seed 1, Cpk reference lines 1.33 / 1.67: all `design choice`.
+Consequence: labelled so in outputs and PROVENANCE.
+Register: C-24.

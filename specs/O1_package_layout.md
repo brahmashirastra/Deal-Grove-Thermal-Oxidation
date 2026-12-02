@@ -1,6 +1,5 @@
 Milestone: O1
-Status: draft
-
+Status: accepted
 # package layout: rename to `oxidation_kinetics`, src layout, ruff, CI, legacy adapter
 
 ## Purpose
@@ -42,3 +41,10 @@ None. O1 moves code; every equation keeps the citation it has in `PROVENANCE.md`
 - C-10 (open, decision): constants convention. Default used: `exact` (ch01 tab:suite:modes, recommended in appA). The repo's 8.617333e-5 stays bit-for-bit in O1; whether O1 or a later milestone switches it to 8.617333262e-5 is not assigned in ch05.
 - ch05 does not say which milestone introduces `constants.py` with modes (ch02 tab:ox:findings lists it). Maintainer to assign.
 - The CI Python version matrix is unset (design choice, needs a DECISIONS.md entry).
+
+## Acceptance (2026-12-02)
+Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+
+- C-10: settled, `exact` (D-5). O1 adds `constants.py` with modes `exact` (default, kB 8.617333262e-5 eV/K, T + 273.15; codata2022 p1, read 2026-12-02) and `book_examples`; the legacy 8.617333e-5 differs by 3e-8 relative and the 24 legacy tests must pass unchanged with the exact value.
+- Which milestone introduces `constants.py`: O1 (D-5).
+- CI matrix: Python 3.10, 3.11, 3.12, 3.13 on ubuntu-latest (design choice, D-6).

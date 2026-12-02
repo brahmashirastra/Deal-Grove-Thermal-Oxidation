@@ -1,6 +1,5 @@
 Milestone: O6
-Status: draft
-
+Status: accepted
 # OED: Antoniadis-Moskowitz interstitial supersaturation and diffusivity enhancement
 
 ## Purpose
@@ -55,3 +54,11 @@ Turn an oxide growth rate into an interstitial supersaturation C_I/C_I* and a do
 - C-40 (open, decision): ch02 asks that Table I be rerun under `massoud_1985` and the new bound recorded. Until then the 13 % / rel 0.15 row is a legacy regression under `icf_massoud`. The new row has no expected value and blocks acceptance.
 - tau_V values are not in the constants registry (second-hand, from ch02 and repo).
 - The 9.27 value does not name which thin set produced the growth history. The tolerance for the 10.5 / 31.1 / 9.27 rows is not stated.
+
+## Acceptance (2026-12-02)
+Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+
+- C-35, C-20: defaults as listed.
+- C-40: the legacy 13 % / rel 0.15 row stays a `regression` under `icf_massoud` (the pairing that produced it). The rerun under `massoud_1985` is reported by the module and in PROVENANCE, not asserted (notes/TOLERANCES.md: no second script yet).
+- tau_V: second-hand values, labelled second-hand in PROVENANCE; not used as benchmark rows.
+- The 10.5 / 31.1 / 9.27 rows: `regression` under `icf_massoud`, tolerance T2.
