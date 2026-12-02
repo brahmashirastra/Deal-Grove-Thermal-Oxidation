@@ -6,7 +6,11 @@
   "DECISIONS.md",
   "specs/*.md",
   ".agent/*.md",
-  "*.py"
+  "docs/*.md",
+  "src/**/*.py",
+  "scripts/**/*.py",
+  "tests/*.py",
+  "examples/*.py"
  ],
  "skip": [],
  "rule_files": [

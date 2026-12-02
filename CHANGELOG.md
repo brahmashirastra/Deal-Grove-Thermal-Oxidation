@@ -14,8 +14,11 @@ All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; no relea
 - Monte Carlo samples and Cpk results carry their scenario (`A_whole_recipe`, `B_isothermal_soak`); samplers take a `numpy.random.Generator` (O7).
 - Suite export: `structure.h5` + `structure.json` sidecar and `thermal_history.json` (`oxidation_kinetics.io`), unit adapters (O8).
 - `CITATION.cff`, this changelog.
+- `oxidation_kinetics.interactive` (plot functions that return a Figure), the slider notebook `examples/notebooks/explore_oxidation.ipynb`, Colab and Binder setup; README rewritten, longer notes in `docs/models.md` and `docs/parameter_sets.md` (D-19).
+- One regenerated figure set (`scripts/make_figures.py`, twelve figures in `docs/figures/`, shared style with the implant repo, V5 text report) and three animated demos (`scripts/make_demos.py`, GIF) (D-18).
 
 ### Changed
+- Layout (D-17): v1 adapters and the v1 report code in `scripts/legacy/` (same printed output; legacy figures go to `build/legacy_figures/`), figures in `docs/figures/`; `requirements.txt` removed, `pyproject.toml` is the one dependency list with extras `plot`, `export`, `interactive`, `all`, `dev`; example recipes ship in the wheel (`oxidation_kinetics.examples`).
 - Constants mode `exact` (CODATA 2022 k_B, T + 273.15) is the default (D-5).
 - A recipe that names no thin set uses `massoud_1985` (D-4); v1 calls (`use_massoud=True`) keep `icf_massoud`, so the v1 text report and `python oed.py` output are unchanged.
 - Out-of-range inputs raise `RefusalError` (a `ValueError`).
@@ -24,4 +27,4 @@ All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; no relea
 ### Removed
 - The built-in recipe function in `src/`; the recipe lives in `examples/example_wet_1000C.yaml`.
 
-See `DECISIONS.md` (D-1 to D-16) for every choice and `PROVENANCE.md` for the source of every number.
+See `DECISIONS.md` (D-1 to D-19) for every choice and `PROVENANCE.md` for the source of every number.
