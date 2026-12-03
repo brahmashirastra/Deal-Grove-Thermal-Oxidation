@@ -29,13 +29,26 @@ ONEHALF = 5.0
 DOUBLE = 7.0
 GOLDEN = 0.618
 
-# Colour-blind-safe palette (blue, red, teal, amber, purple, grey). Lines
-# also differ in dash pattern, so a figure still reads in greyscale.
-PALETTE = ["#1f5fa8", "#c0392b", "#16877a", "#d68910", "#6c4f9e", "#555555"]
+# Okabe-Ito palette (Okabe and Ito 2008; Wong, Nature Methods 8, 441, 2011): blue,
+# vermillion, bluish green, orange, reddish purple, grey. Colour-blind safe and
+# vivid. Lines also differ in dash pattern, so a figure still reads in greyscale.
+PALETTE = ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#CC79A7", "#555555"]
+SKY = "#56B4E9"                    # seventh Okabe-Ito colour, for a 7th series
+CMAP = "viridis"                   # sequential maps (perceptually uniform)
 DASHES = ["-", "--", "-.", ":", (0, (5, 1, 1, 1, 1, 1)), (0, (1, 1))]
 MARKERS = ["o", "s", "^", "D", "v", "x"]
-DATA_MARKER = dict(linestyle="none", markerfacecolor="white", markeredgewidth=0.8,
-                   markersize=3.5)
+DATA_MARKER = dict(linestyle="none", markerfacecolor="white", markeredgewidth=0.6,
+                   markersize=3.0)
+LW = 0.8                           # data lines; reference lines use LW_THIN
+LW_THIN = 0.5
+
+
+def tint(color: str, f: float) -> str:
+    """``color`` mixed with white: f = 1 keeps the colour, f = 0 gives white."""
+    c = color.lstrip("#")
+    rgb = [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+    return "#" + "".join(f"{round(255 - f * (255 - v)):02x}" for v in rgb)
+
 
 BASE = {
     "figure.dpi": 100,
@@ -50,33 +63,35 @@ BASE = {
     "legend.fontsize": 8,
     "xtick.labelsize": 8,
     "ytick.labelsize": 8,
-    "axes.linewidth": 0.6,
+    "axes.linewidth": 0.45,
     "axes.spines.top": True,
     "axes.spines.right": True,
     "axes.grid": False,
-    "lines.linewidth": 1.1,
-    "lines.markersize": 3.5,
-    "patch.linewidth": 0.5,
+    "lines.linewidth": LW,
+    "lines.markersize": 3.0,
+    "patch.linewidth": 0.45,
     "xtick.direction": "in",
     "ytick.direction": "in",
     "xtick.top": True,
     "ytick.right": True,
     "xtick.minor.visible": True,
     "ytick.minor.visible": True,
-    "xtick.major.size": 3.5,
-    "ytick.major.size": 3.5,
-    "xtick.minor.size": 2.0,
-    "ytick.minor.size": 2.0,
-    "xtick.major.width": 0.6,
-    "ytick.major.width": 0.6,
-    "xtick.minor.width": 0.4,
-    "ytick.minor.width": 0.4,
-    "legend.frameon": True,
+    "xtick.major.size": 3.0,
+    "ytick.major.size": 3.0,
+    "xtick.minor.size": 1.6,
+    "ytick.minor.size": 1.6,
+    "xtick.major.width": 0.45,
+    "ytick.major.width": 0.45,
+    "xtick.minor.width": 0.32,
+    "ytick.minor.width": 0.32,
+    "legend.frameon": False,
     "legend.fancybox": False,
     "legend.framealpha": 1.0,
     "legend.edgecolor": "black",
     "legend.borderpad": 0.4,
     "legend.handlelength": 2.2,
+    "hatch.linewidth": 0.4,
+    "image.cmap": CMAP,
     "axes.formatter.use_mathtext": True,
     "axes.formatter.limits": (-3, 4),
     "pdf.fonttype": 42,
