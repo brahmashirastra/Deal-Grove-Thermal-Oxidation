@@ -30,7 +30,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import yaml  # noqa: E402
-from matplotlib.colors import LogNorm  # noqa: E402
+from matplotlib import patheffects  # noqa: E402
+from matplotlib.colors import BoundaryNorm  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 from scipy.stats import norm  # noqa: E402
@@ -55,7 +56,7 @@ from oxidation_kinetics.thin import simulate_isothermal, time_form_thickness  # 
 # ---------------------------------------------------------------------------------------------------------------
 # Style: src/oxidation_kinetics/paperstyle.py (identical in both process repositories) plus the names used here
 # ---------------------------------------------------------------------------------------------------------------
-BLUE, RED, TEAL, AMBER, PURPLE, GREY = ps.PALETTE
+BLUE, MAGENTA, GREEN, VIOLET, SKY, GREY = ps.PALETTE
 SOLID, DASHED, DASHDOT, DOTTED = ps.DASHES[:4]
 PANEL_H = 2.6                          # height of a two-panel (DOUBLE wide) figure, inches
 
@@ -65,11 +66,11 @@ UM = r"$\mu$m"
 ANG = r"$\mathrm{\AA}$"
 
 # One colour per named parameter set, the same in every figure and demo.
-SET_COLOR = {"icf": BLUE, "pdg2000": RED, "pdg2000_h2o": AMBER, "pdg2000_wet_o2": PURPLE,
-             "massoud_1985": TEAL, "massoud_1985_fit": ps.SKY, "icf_massoud": BLUE, "none": GREY,
-             "time_1987": AMBER}
+SET_COLOR = {"icf": BLUE, "pdg2000": MAGENTA, "pdg2000_h2o": VIOLET, "pdg2000_wet_o2": SKY,
+             "massoud_1985": GREEN, "massoud_1985_fit": "#7CAE00", "icf_massoud": BLUE, "none": GREY,
+             "time_1987": VIOLET}
 # Ambient tints for recipe plots (also used by scripts/make_demos.py).
-AMBIENT_TINT = {"inert": "#e6e6e6", "dry": ps.tint(AMBER, 0.28), "wet": ps.tint(BLUE, 0.2)}
+AMBIENT_TINT = {"inert": "#e6e6e6", "dry": ps.tint(MAGENTA, 0.2), "wet": ps.tint(BLUE, 0.2)}
 AMBIENT_LABEL = {"inert": "inert (N$_2$)", "dry": "dry O$_2$", "wet": "wet (H$_2$O)"}
 AMBIENT_SHORT = {"inert": "N$_2$", "dry": "O$_2$", "wet": "wet"}
 EXTRAP = dict(color=ps.tint(GREY, 0.25), alpha=0.5, lw=0)   # wet below the icf wet table range (C-04)
@@ -249,7 +250,7 @@ def fig02(outdir):
     fig, (axl, axr) = plt.subplots(1, 2, figsize=(ps.DOUBLE, PANEL_H))
     t_line = np.linspace(0.0, 240.0, 300)
     err = 0.0
-    for env, c in (("wet", RED), ("dry", BLUE)):
+    for env, c in (("wet", MAGENTA), ("dry", BLUE)):
         B, _, A = rate_constants(temp, env)
         axl.plot(t_line, dg_thickness_analytic(t_line, B, A), color=c, label=f"{env}, closed form")
         t_ode, x_ode = simulate_isothermal(240.0, temp, env, thin_set="none", n_pts=13)
@@ -334,7 +335,7 @@ def fig04(outdir):
     nums = {}
     fig, (axl, axr) = plt.subplots(1, 2, figsize=(ps.DOUBLE, PANEL_H))
     t = np.linspace(0.0, 300.0, 300)
-    for (orient, c), ls in zip((("111", BLUE), ("110", PURPLE), ("100", RED)), (SOLID, DASHED, DASHDOT)):
+    for (orient, c), ls in zip((("111", BLUE), ("110", SKY), ("100", MAGENTA)), (SOLID, DASHED, DASHDOT)):
         B, BA, A = rate_constants(1000.0, "dry", orientation=orient)
         axl.plot(t, dg_thickness_analytic(t, B, A) / A_TO_UM, color=c, ls=ls, label=f"({orient})")
         nums[f"x(300 min) ({orient}) A"] = dg_thickness_analytic(300.0, B, A) / A_TO_UM
@@ -450,7 +451,7 @@ def fig06(outdir):
                                    gridspec_kw={"height_ratios": [1, 2]})
     for ax in (ax1, ax2):
         draw_ambient_bands(ax, res["segments"], label_names=False)
-    ax1.plot(arr["t_min"], arr["temp_c"], color=RED, lw=ps.LW)
+    ax1.plot(arr["t_min"], arr["temp_c"], color=MAGENTA, lw=ps.LW)
     lo, hi = float(np.min(arr["temp_c"])), float(np.max(arr["temp_c"]))
     ax1.set_ylim(lo - 0.08 * (hi - lo), hi + 0.45 * (hi - lo))
     ax1.set_ylabel("Temperature (" + DEGC + ")")
@@ -489,7 +490,7 @@ def fig07(outdir):
     caption = "Design chart: oxide thickness against time, dry and wet"
     source = "Sets: icf (ICF Table 6-1) wet; icf_massoud (ICF B, B/A + Massoud 1985 C2) dry. (100), 1 atm, bare start."
     temps = [800.0, 900.0, 1000.0, 1100.0, 1200.0]
-    colors = [plt.get_cmap("plasma")(v) for v in np.linspace(0.0, 0.8, len(temps))]
+    colors = [ps.ramp_cmap()(v) for v in np.linspace(0.3, 1.0, len(temps))]
     t_wet = np.logspace(0.0, 3.0, 200)
     t_dry = np.logspace(0.0, 3.0, 25)
     nums = {}
@@ -551,26 +552,36 @@ def fig08(outdir):
         x0 = presoak_oxide_at(segs, float(T), thin)
         B, _, A = rate_constants(T, "wet")
         Z[i] = dg_thickness_analytic(t_soak, B, A, x_init_um=x0)
-    fig, ax = plt.subplots(figsize=ps.figsize(ps.ONEHALF, 0.68))
-    pm = ax.pcolormesh(t_soak, T_soak, Z, cmap=ps.CMAP, shading="auto", norm=LogNorm(vmin=Z.min(), vmax=Z.max()),
-                       rasterized=True)
-    levels = [0.01, 0.05, 0.2, 0.5, 1.0, 2.0]
-    cs = ax.contour(t_soak, T_soak, Z, colors="white", linewidths=ps.LW_THIN, levels=levels)
-    ax.clabel(cs, fmt=lambda v: f"{v * 1e3:.0f} nm" if v < 1 else f"{v:g} " + UM, fontsize=7)
-    ax.axhspan(800.0, WET_TABLE_VALID_MIN_C, facecolor="none", edgecolor="white", hatch="////", lw=0, alpha=0.5)
-    ax.text(560.0, 0.5 * (800.0 + WET_TABLE_VALID_MIN_C), "wet table extrapolated", color="white", fontsize=7,
-            ha="right", va="center")
+    fig, ax = plt.subplots(figsize=ps.figsize(ps.ONEHALF, 0.66))
+    # Discrete thickness bands on a light-to-vivid ramp of the palette (sky, blue, violet, magenta).
+    levels = [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0]
+    ramp = ps.ramp_cmap()
+    bands = ax.contourf(t_soak, T_soak, Z, levels=levels, cmap=ramp, norm=BoundaryNorm(levels, ramp.N),
+                        extend="neither")
+    cs = ax.contour(t_soak, T_soak, Z, levels=levels[1:-1], colors="#222222", linewidths=ps.LW_THIN)
+    labels = ax.clabel(cs, fmt=lambda v: f"{v * 1e3:.0f} nm" if v < 1 else f"{v:g} " + UM, fontsize=7,
+                       inline_spacing=3)
+    for lab in labels:
+        lab.set_path_effects([patheffects.withStroke(linewidth=2.0, foreground="white")])
+    # Below the wet table's valid range: greyed out, with its boundary drawn.
+    ax.axhspan(800.0, WET_TABLE_VALID_MIN_C, facecolor="white", alpha=0.55, lw=0)
+    ax.axhline(WET_TABLE_VALID_MIN_C, color=GREY, lw=ps.LW_THIN, ls=DASHED)
+    ax.text(0.98, (WET_TABLE_VALID_MIN_C - 800.0) / 400.0 - 0.02, "wet table extrapolated", transform=ax.transAxes,
+            color=GREY, fontsize=7, ha="right", va="top")
     ax.set_xscale("log")
-    cb = fig.colorbar(pm, ax=ax, pad=0.02)
-    cb.set_label(r"Final oxide thickness $x_\mathrm{ox}$ (" + UM + ")")
-    cb.ax.tick_params(which="both", direction="in")
+    cb = fig.colorbar(bands, ax=ax, pad=0.02, ticks=levels)
+    cb.ax.set_yticklabels([f"{v * 1e3:g} nm" if v < 1 else f"{v:g} " + UM for v in levels])
+    cb.set_label(r"Final oxide thickness $x_\mathrm{ox}$")
+    cb.ax.tick_params(which="both", direction="in", length=0)
+    cb.ax.minorticks_off()
+    cb.outline.set_linewidth(0.45)
     wet = next(s for s in segs if s.ambient == "wet")
     T0, t0 = wet.temp_start_c, wet.duration_min
     x_nom = run_recipe(EXAMPLE)["final_um"]
-    ax.plot(t0, T0, "o", ms=5, mfc="white", mec="black", mew=0.7)
-    ax.annotate("example recipe", (t0, T0), xytext=(6, -6), textcoords="offset points", ha="left", va="top",
-                color="white", fontsize=8)
-    ax.tick_params(which="both", color="white")
+    ax.plot(t0, T0, "o", ms=4.5, mfc="white", mec="#222222", mew=0.7)
+    txt = ax.annotate(f"example recipe, {x_nom * 1e3:.0f} nm", (t0, T0), xytext=(-6, -6), textcoords="offset points",
+                      ha="right", va="top", color="#222222", fontsize=7)
+    txt.set_path_effects([patheffects.withStroke(linewidth=2.0, foreground="white")])
     ax.set_xlabel(r"Wet soak time (min)")
     ax.set_ylabel("Soak temperature (" + DEGC + ")")
     fig.tight_layout()
@@ -609,7 +620,7 @@ def fig09(outdir):
     bins = np.linspace(lo, hi, 70)
     nums = {"target um": target}
     fig, axes = plt.subplots(3, 1, figsize=(ps.ONEHALF, 3.6), sharex=True)
-    for k, (ax, (name, plot_label, s, cap), c) in enumerate(zip(axes, runs, (RED, AMBER, TEAL))):
+    for k, (ax, (name, plot_label, s, cap), c) in enumerate(zip(axes, runs, (MAGENTA, VIOLET, GREEN))):
         ax.hist(s, bins=bins, color=ps.tint(c, 0.28), lw=0)
         ax.hist(s, bins=bins, histtype="step", color=c, lw=ps.LW_THIN)
         xs = np.linspace(lo, hi, 400)
@@ -672,7 +683,7 @@ def fig10(outdir):
     fig, ax = plt.subplots(figsize=ps.figsize(ps.ONEHALF, 0.62))
     ends = []
     for (scen, sig_p), cpk in res.items():
-        c = BLUE if scen == "A" else RED
+        c = BLUE if scen == "A" else MAGENTA
         ax.plot(CPK_SIGMAS, cpk, color=c, ls=SOLID if sig_p == 0.01 else DASHED, lw=ps.LW)
         ends.append((cpk[-1], scen + r", $\sigma_P = " + f"{100 * sig_p:g}" + r"\,\%$", c))
     for y in (1.33, 1.67):
@@ -730,8 +741,8 @@ def fig11(outdir):
 # Oxidation-enhanced diffusion
 # ---------------------------------------------------------------------------------------------------------------
 
-OED_SPECIES = [("phosphorus", 1000.0, BLUE, SOLID, "P"), ("boron", 1000.0, RED, DASHED, "B"),
-               ("arsenic", 1090.0, PURPLE, DASHDOT, "As"), ("antimony", 1100.0, TEAL, DOTTED, "Sb")]
+OED_SPECIES = [("phosphorus", 1000.0, BLUE, SOLID, "P"), ("boron", 1000.0, MAGENTA, DASHED, "B"),
+               ("arsenic", 1090.0, SKY, DASHDOT, "As"), ("antimony", 1100.0, GREEN, DOTTED, "Sb")]
 
 
 def fig12(outdir):

@@ -64,7 +64,7 @@ def demo_recipe_growth(outdir, n_frames=80):
         ax.set_xlim(0.0, t[-1])
     axT.plot(t, temp, color=ps.tint(mf.GREY, 0.3), lw=ps.LW)
     axX.plot(t, x * 1e3, color=ps.tint(mf.GREY, 0.3), lw=ps.LW)
-    lT, = axT.plot([], [], color=mf.RED)
+    lT, = axT.plot([], [], color=mf.MAGENTA)
     lX, = axX.plot([], [], color=mf.BLUE)
     lo, hi = float(temp.min()), float(temp.max())
     axT.set_ylim(lo - 0.6 * (hi - lo), hi + 0.15 * (hi - lo))
@@ -146,9 +146,9 @@ def demo_cpk_vs_sigma(outdir, n_frames=60):
     axA.tick_params(labelbottom=False)
     axB.set_xlabel(r"Deviation from target ($\%$)")
     axC.plot(sigmas, cpk_a, color=mf.BLUE, lw=ps.LW, alpha=0.4)
-    axC.plot(sigmas, cpk_b, color=mf.RED, lw=ps.LW, ls=mf.DASHED, alpha=0.4)
+    axC.plot(sigmas, cpk_b, color=mf.MAGENTA, lw=ps.LW, ls=mf.DASHED, alpha=0.4)
     mA, = axC.plot([], [], "o", ms=4, color=mf.BLUE, label=ps.setname("A_whole_recipe"))
-    mB, = axC.plot([], [], "s", ms=4, color=mf.RED, label=ps.setname("B_isothermal_soak"))
+    mB, = axC.plot([], [], "s", ms=4, color=mf.MAGENTA, label=ps.setname("B_isothermal_soak"))
     axC.axhline(1.33, color=mf.GREY, ls=mf.DOTTED, lw=ps.LW)
     axC.set_xlim(0.0, 3.1)
     axC.set_ylim(0.0, 1.6)
@@ -160,7 +160,7 @@ def demo_cpk_vs_sigma(outdir, n_frames=60):
     hists = {}
 
     def update(k):
-        for ax, d, c in ((axA, dev_a[k], mf.BLUE), (axB, dev_b[k], mf.RED)):
+        for ax, d, c in ((axA, dev_a[k], mf.BLUE), (axB, dev_b[k], mf.MAGENTA)):
             if ax in hists:
                 for p in hists[ax]:
                     p.remove()
@@ -200,7 +200,7 @@ def demo_massoud_switch(outdir, n_frames=72):
     mf.frame_legend(axl, loc="upper left", fontsize=6.5)
     clock = axl.text(0.95, 0.06, "", transform=axl.transAxes, ha="right", va="bottom", fontsize=7)
     axr.semilogy(xs / A_TO_UM, r_dg, color=mf.GREY, ls=mf.DASHED, label=r"$B/(2x + A)$")
-    axr.semilogy(xs / A_TO_UM, r_c2, color=mf.PURPLE, ls=mf.DOTTED, label=r"$C_2\,e^{-x/L_2}$")
+    axr.semilogy(xs / A_TO_UM, r_c2, color=mf.SKY, ls=mf.DOTTED, label=r"$C_2\,e^{-x/L_2}$")
     axr.semilogy(xs / A_TO_UM, r_dg + r_c2, color=mf.BLUE, label="total")
     axr.axvline(MASSOUD["100"]["L2_um"] / A_TO_UM, color=mf.GREY, lw=ps.LW_THIN, ls=mf.DASHDOT)
     vline = axr.axvline(0.0, color="black", lw=ps.LW)

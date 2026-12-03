@@ -29,12 +29,12 @@ from .recipe_io import load_recipe, recipe_segments, run_recipe
 from .thin import THIN_SETS, dry_dg_set_for, massoud_delta_rate, simulate_isothermal
 
 PALETTE = ps.PALETTE
-SET_COLOR = {"icf": PALETTE[0], "pdg2000": PALETTE[1], "pdg2000_h2o": PALETTE[1], "pdg2000_wet_o2": PALETTE[3],
-             "massoud_1985": PALETTE[2], "massoud_1985_fit": PALETTE[4], "icf_massoud": PALETTE[0], "none": PALETTE[5]}
+SET_COLOR = {"icf": PALETTE[0], "pdg2000": PALETTE[1], "pdg2000_h2o": PALETTE[3], "pdg2000_wet_o2": PALETTE[4],
+             "massoud_1985": PALETTE[2], "massoud_1985_fit": "#7CAE00", "icf_massoud": PALETTE[0], "none": PALETTE[5]}
 DASHED, DOTTED = ps.DASHES[1], ps.DASHES[3]
 DEGC, UM, ANG = r"$^\circ$C", r"$\mu$m", r"$\mathrm{\AA}$"
 EXAMPLE_RECIPE = "example_wet_1000C.yaml"
-AMBIENT_TINT = {"inert": "#ececec", "dry": "#fbe7c6", "wet": "#d6e4f2"}
+AMBIENT_TINT = {"inert": "#e6e6e6", "dry": ps.tint(PALETTE[1], 0.2), "wet": ps.tint(PALETTE[0], 0.2)}
 REFUSED = (RefusalError, ValueError)
 
 
