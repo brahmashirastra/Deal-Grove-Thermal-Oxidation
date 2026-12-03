@@ -13,3 +13,7 @@ AUDIT-TODO.md
 # Build output: wheels, the legacy script's figures (build/legacy_figures/).
 build/
 dist/
+
+# Built by .github/workflows/pages.yml (scripts/make_site.py).
+site/wheels/
+site/panels.json

@@ -85,7 +85,7 @@ Celsius at interfaces / Kelvin internally, energies in eV.
 """
 from __future__ import annotations
 
-__version__ = "2.0.0.dev0"
+__version__ = "2.0.0"
 
 from . import paramdata  # noqa: F401,E402
 from .constants import DEFAULT_MODE, MODES, get_mode  # noqa: F401,E402
