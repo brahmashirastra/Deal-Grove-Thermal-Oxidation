@@ -489,7 +489,7 @@ def fig07(outdir):
     caption = "Design chart: oxide thickness against time, dry and wet"
     source = "Sets: icf (ICF Table 6-1) wet; icf_massoud (ICF B, B/A + Massoud 1985 C2) dry. (100), 1 atm, bare start."
     temps = [800.0, 900.0, 1000.0, 1100.0, 1200.0]
-    colors = [plt.get_cmap(ps.CMAP)(v) for v in np.linspace(0.0, 0.88, len(temps))]
+    colors = [plt.get_cmap("plasma")(v) for v in np.linspace(0.0, 0.8, len(temps))]
     t_wet = np.logspace(0.0, 3.0, 200)
     t_dry = np.logspace(0.0, 3.0, 25)
     nums = {}
