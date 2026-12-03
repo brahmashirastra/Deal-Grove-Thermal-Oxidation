@@ -7,7 +7,9 @@ Demos of the Vol I figure-and-demo plan for this repository:
   demo_recipe_growth.gif   oxide growing through examples/example_wet_1000C.yaml, with the ambient of each step
   demo_cpk_vs_sigma.gif    Cpk of both Monte Carlo scenarios as the furnace temperature sigma grows
   demo_massoud_switch.gif  dry 900 C growth with and without the Massoud C2 term as the film thickens
-Every number comes from the package (same named sets and style as scripts/make_figures.py); seeds are fixed.
+Every number comes from the package (same named sets as scripts/make_figures.py); seeds are fixed. The style is the
+shared paper style (src/oxidation_kinetics/paperstyle.py): Computer Modern, no titles, no footnotes; the README
+caption names the recipe, the sets and the assumptions.
 """
 from __future__ import annotations
 
@@ -18,12 +20,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-import make_figures as mf  # noqa: E402  (style, palette, set colours, shared helpers; also puts src/ on the path)
+import make_figures as mf  # noqa: E402  (palette, set colours, shared helpers; also puts src/ on the path)
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.animation import FuncAnimation, PillowWriter  # noqa: E402
 from matplotlib.patches import Patch, Rectangle  # noqa: E402
 
+from oxidation_kinetics import paperstyle as ps  # noqa: E402
 from oxidation_kinetics import run_recipe  # noqa: E402
 from oxidation_kinetics.capability import VariationModel, capability, monte_carlo, recipe_monte_carlo  # noqa: E402
 from oxidation_kinetics.kinetics import (  # noqa: E402
@@ -35,7 +38,7 @@ from oxidation_kinetics.kinetics import (  # noqa: E402
 )
 from oxidation_kinetics.thin import massoud_delta_rate, simulate_isothermal  # noqa: E402
 
-FPS, DPI, SIZE = 12, 85, (7.2, 3.7)
+FPS, DPI, SIZE = 12, 120, ps.figsize(ps.ONEHALF, 0.5)    # README display; each GIF stays under 1 MB
 N_MC = 20000
 
 
@@ -53,43 +56,41 @@ def demo_recipe_growth(outdir, n_frames=80):
     ends = np.cumsum([s["duration_min"] for s in segs])
     frames = np.linspace(0.0, t[-1], n_frames)
 
-    fig = plt.figure(figsize=SIZE)
+    fig = plt.figure(figsize=ps.figsize(ps.ONEHALF, 0.6))
     gs = fig.add_gridspec(2, 2, width_ratios=[3.2, 1], height_ratios=[1, 1.2])
     axT, axX, axW = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[:, 1])
     for ax in (axT, axX):
         mf.draw_ambient_bands(ax, segs, label_names=False)
         ax.set_xlim(0.0, t[-1])
-    axT.plot(t, temp, color="#bbbbbb", lw=1.2)
-    axX.plot(t, x * 1e3, color="#bbbbbb", lw=1.2)
+    axT.plot(t, temp, color="#bbbbbb", lw=0.8)
+    axX.plot(t, x * 1e3, color="#bbbbbb", lw=0.8)
     lT, = axT.plot([], [], color="black")
     lX, = axX.plot([], [], color=mf.BLUE)
-    axT.set_ylabel("T (°C)")
-    axX.set_ylabel("Oxide (nm)")
-    axX.set_xlabel("Time (min)")
+    lo, hi = float(temp.min()), float(temp.max())
+    axT.set_ylim(lo - 0.6 * (hi - lo), hi + 0.15 * (hi - lo))
+    axX.set_ylim(0.0, 1.1e3 * float(x.max()))
+    axT.set_ylabel(r"$T$ (" + mf.DEGC + ")")
+    axX.set_ylabel(r"$x_\mathrm{ox}$ (nm)")
+    axX.set_xlabel(r"Time $t$ (min)")
     axT.tick_params(labelbottom=False)
-    banner = axT.text(0.01, 1.08, "", transform=axT.transAxes, fontsize=10, fontweight="semibold", va="bottom",
-                      bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="none"))
-    axX.legend(handles=[Patch(color=mf.AMBIENT_TINT[a], label=mf.AMBIENT_LABEL[a]) for a in ("inert", "dry", "wet")],
-               loc="upper left", fontsize=7.5)
+    banner = axT.text(0.02, 0.06, "", transform=axT.transAxes, fontsize=7, va="bottom")
+    mf.frame_legend(axX, handles=[Patch(facecolor=mf.AMBIENT_TINT[a], edgecolor="none", label=mf.AMBIENT_LABEL[a])
+                                  for a in ("inert", "dry", "wet")], loc="upper left", fontsize=6.5)
 
     eaten_f, above_f = silicon_consumed_um(res["final_um"])
     lim = 1.15e3 * max(eaten_f, above_f)
     axW.set_xlim(0, 1)
     axW.set_ylim(-lim, lim)
     axW.set_xticks([])
-    axW.grid(False)
-    axW.axhline(0.0, color="black", lw=0.8, ls="--")
-    axW.text(0.5, 6, "original surface", ha="center", fontsize=7, color="black", zorder=5,
-             bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.8))
+    axW.tick_params(axis="x", which="both", bottom=False, top=False)
+    axW.axhline(0.0, color="black", lw=0.6, ls=mf.DASHED, zorder=4)
+    axW.text(0.5, 8, "original surface", ha="center", va="bottom", fontsize=6.5, zorder=5)
     axW.set_ylabel("Position (nm)")
-    axW.set_title("Cross-section", loc="left", fontsize=10)
-    si = axW.add_patch(Rectangle((0.15, -lim), 0.7, lim, color="#cfcfcf"))
-    ox = axW.add_patch(Rectangle((0.15, 0.0), 0.7, 0.0, color=mf.BLUE, alpha=0.55))
-    lab = axW.text(0.5, -lim * 0.9, "", ha="center", fontsize=8)
-    axW.text(0.5, -lim * 0.55, "Si", ha="center", fontsize=9, color=mf.GREY)
-    fig.text(0.01, 0.005, "Recipe examples/example_wet_1000C.yaml; sets dry icf, wet icf, thin icf_massoud. "
-             "44 % of the oxide lies below the original surface (ICF ch. 6).", **mf.FOOT)
-    fig.tight_layout(rect=(0, 0.04, 1, 0.97))
+    si = axW.add_patch(Rectangle((0.15, -lim), 0.7, lim, color="#cfcfcf", lw=0))
+    ox = axW.add_patch(Rectangle((0.15, 0.0), 0.7, 0.0, color=mf.BLUE, alpha=0.45, lw=0))
+    lab = axW.text(0.5, -lim * 0.9, "", ha="center", fontsize=7)
+    axW.text(0.5, -lim * 0.55, "Si", ha="center", fontsize=8)
+    fig.tight_layout(pad=0.3, h_pad=0.3, w_pad=0.6)
 
     def update(k):
         tk = frames[k]
@@ -98,8 +99,8 @@ def demo_recipe_growth(outdir, n_frames=80):
         lX.set_data(t[m], x[m] * 1e3)
         i = min(int(np.searchsorted(ends, tk, side="right")), len(segs) - 1)
         s = segs[i]
-        banner.set_text(f"{s['name']}: {mf.AMBIENT_LABEL[s['ambient']]}, {np.interp(tk, t, temp):.0f} °C")
-        banner.get_bbox_patch().set_facecolor(mf.AMBIENT_TINT[s["ambient"]])
+        banner.set_text(ps.text(s["name"]) + ": " + mf.AMBIENT_LABEL[s["ambient"]] + ", "
+                        + f"{np.interp(tk, t, temp):.0f} " + mf.DEGC)
         xk = float(np.interp(tk, t, x))
         e, a = (float(v) * 1e3 for v in silicon_consumed_um(xk))
         si.set_height(lim - e)
@@ -134,26 +135,28 @@ def demo_cpk_vs_sigma(outdir, n_frames=60):
     gs = fig.add_gridspec(2, 2, width_ratios=[1.3, 1])
     axA, axB, axC = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[:, 1])
     bins = np.linspace(-6.0, 6.0, 61)
-    for ax, tol, c, name in ((axA, 2.0, mf.BLUE, "A_whole_recipe"), (axB, 2.5, mf.RED, "B_isothermal_soak")):
+    for ax, tol, name in ((axA, 2.0, "A"), (axB, 2.5, "B")):
         for v in (-tol, tol):
-            ax.axvline(v, color="black", ls="--", lw=0.9)
+            ax.axvline(v, color="black", ls=mf.DASHED, lw=0.6)
         ax.set_xlim(bins[0], bins[-1])
+        ax.set_xticks([-4, -2, 0, 2, 4])
         ax.set_yticks([])
-        ax.set_title(f"{name}, spec ±{tol:g} %", loc="left", fontsize=9)
+        ax.tick_params(axis="y", which="both", left=False, right=False)
+        ax.text(0.03, 0.92, name, transform=ax.transAxes, ha="left", va="top")
     axA.tick_params(labelbottom=False)
-    axB.set_xlabel("Deviation from target (%)")
-    axC.plot(sigmas, cpk_a, color=mf.BLUE, alpha=0.3)
-    axC.plot(sigmas, cpk_b, color=mf.RED, alpha=0.3)
-    mA, = axC.plot([], [], "o", color=mf.BLUE, label="A_whole_recipe")
-    mB, = axC.plot([], [], "o", color=mf.RED, label="B_isothermal_soak")
-    axC.axhline(1.33, color=mf.GREY, ls=":", lw=1.0)
-    axC.set_xlabel("Temperature sigma (°C)")
-    axC.set_ylabel("Cpk")
-    axC.legend(loc="upper right", fontsize=8)
-    title = axC.set_title("", loc="left", fontsize=10)
-    fig.text(0.01, 0.005, f"Wet 1000 °C, 150 min, set icf, σP 1 %, N = {N_MC} per frame, fixed seeds; sigmas and "
-             "specs are assumptions (D-11).", **mf.FOOT)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    axB.set_xlabel(r"Deviation from target ($\%$)")
+    axC.plot(sigmas, cpk_a, color=mf.BLUE, lw=0.8, alpha=0.4)
+    axC.plot(sigmas, cpk_b, color=mf.RED, lw=0.8, ls=mf.DASHED, alpha=0.4)
+    mA, = axC.plot([], [], "o", ms=4, color=mf.BLUE, label=ps.setname("A_whole_recipe"))
+    mB, = axC.plot([], [], "s", ms=4, color=mf.RED, label=ps.setname("B_isothermal_soak"))
+    axC.axhline(1.33, color=mf.GREY, ls=mf.DOTTED, lw=0.8)
+    axC.set_xlim(0.0, 3.1)
+    axC.set_ylim(0.0, 1.6)
+    axC.set_xlabel(r"$\sigma_T$ (" + mf.DEGC + ")")
+    axC.set_ylabel(r"$C_\mathrm{pk}$")
+    mf.frame_legend(axC, loc="upper right", fontsize=6.5)
+    label = axC.text(0.05, 0.05, "", transform=axC.transAxes, ha="left", va="bottom", fontsize=7)
+    fig.tight_layout(pad=0.3, h_pad=0.2, w_pad=0.6)
     hists = {}
 
     def update(k):
@@ -165,8 +168,8 @@ def demo_cpk_vs_sigma(outdir, n_frames=60):
             ax.set_ylim(0, N_MC * 0.2)
         mA.set_data([sigmas[k]], [cpk_a[k]])
         mB.set_data([sigmas[k]], [cpk_b[k]])
-        title.set_text(f"σT = {sigmas[k]:.2f} °C: Cpk A {cpk_a[k]:.2f}, B {cpk_b[k]:.2f}")
-        return mA, mB, title
+        label.set_text(r"$\sigma_T = " + f"{sigmas[k]:.2f}$ " + mf.DEGC)
+        return mA, mB, label
 
     anim = FuncAnimation(fig, update, frames=n_frames, blit=False)
     return save(anim, fig, outdir, "demo_cpk_vs_sigma.gif"), {
@@ -186,26 +189,27 @@ def demo_massoud_switch(outdir, n_frames=72):
     frames = np.linspace(0.0, t_end, n_frames)
 
     fig, (axl, axr) = plt.subplots(1, 2, figsize=SIZE)
-    axl.plot(t, x_dg / A_TO_UM, color="#cccccc", lw=1.0)
-    axl.plot(t, x_c2 / A_TO_UM, color="#cccccc", lw=1.0)
-    lD, = axl.plot([], [], color=mf.SET_COLOR["none"], ls="--", label="none (Deal-Grove)")
-    lC, = axl.plot([], [], color=mf.SET_COLOR["icf_massoud"], label="icf_massoud (+ C2 term)")
-    axl.set_xlabel("Oxidation time (min)")
-    axl.set_ylabel("Oxide thickness (Å)")
-    axl.legend(loc="upper left", fontsize=8)
-    axl.set_title("Dry 900 °C, (100), bare start", loc="left", fontsize=10)
-    axr.semilogy(xs / A_TO_UM, r_dg, color=mf.GREY, ls="--", label="B/(2x + A)")
-    axr.semilogy(xs / A_TO_UM, r_c2, color=mf.PURPLE, ls=":", label="C2 exp(-x/L2)")
+    axl.plot(t, x_dg / A_TO_UM, color="#cccccc", lw=0.8)
+    axl.plot(t, x_c2 / A_TO_UM, color="#cccccc", lw=0.8)
+    lD, = axl.plot([], [], color=mf.SET_COLOR["none"], ls=mf.DASHED, label=ps.setname("none"))
+    lC, = axl.plot([], [], color=mf.SET_COLOR["icf_massoud"], label=ps.setname("icf_massoud"))
+    axl.set_xlim(0.0, t_end)
+    axl.set_ylim(0.0, 1.1 * x_c2[-1] / A_TO_UM)
+    axl.set_xlabel(r"Time $t$ (min)")
+    axl.set_ylabel(r"$x_\mathrm{ox}$ (" + mf.ANG + ")")
+    mf.frame_legend(axl, loc="upper left", fontsize=6.5)
+    clock = axl.text(0.95, 0.06, "", transform=axl.transAxes, ha="right", va="bottom", fontsize=7)
+    axr.semilogy(xs / A_TO_UM, r_dg, color=mf.GREY, ls=mf.DASHED, label=r"$B/(2x + A)$")
+    axr.semilogy(xs / A_TO_UM, r_c2, color=mf.PURPLE, ls=mf.DOTTED, label=r"$C_2\,e^{-x/L_2}$")
     axr.semilogy(xs / A_TO_UM, r_dg + r_c2, color=mf.BLUE, label="total")
-    axr.axvline(MASSOUD["100"]["L2_um"] / A_TO_UM, color=mf.GREY, lw=0.8, ls="-.")
-    vline = axr.axvline(0.0, color="black", lw=1.0)
-    share = axr.set_title("", loc="left", fontsize=10)
-    axr.set_xlabel("Current oxide thickness (Å)")
-    axr.set_ylabel("Growth rate (Å/min)")
-    axr.legend(loc="upper right", fontsize=8)
-    fig.text(0.01, 0.005, "Sets: none and icf_massoud share ICF Table 6-1 B, B/A; C2, L2 from Massoud 1985 Part I "
-             "Table I. Dash-dot line: L2.", **mf.FOOT)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    axr.axvline(MASSOUD["100"]["L2_um"] / A_TO_UM, color=mf.GREY, lw=0.6, ls=mf.DASHDOT)
+    vline = axr.axvline(0.0, color="black", lw=0.8)
+    axr.set_xlim(0.0, xs[-1] / A_TO_UM)
+    axr.set_ylim(min(r_c2) * 0.05, max(r_dg + r_c2) * 1.5)
+    axr.set_xlabel(r"Oxide thickness $x$ (" + mf.ANG + ")")
+    axr.set_ylabel(r"$dx/dt$ (" + mf.ANG + "/min)")
+    mf.frame_legend(axr, loc="lower center", bbox_to_anchor=(0.62, 0.0), fontsize=6.5)
+    fig.tight_layout(pad=0.3, w_pad=0.8)
 
     def update(k):
         m = t <= frames[k]
@@ -215,8 +219,9 @@ def demo_massoud_switch(outdir, n_frames=72):
         rd = float(B / (2.0 * xk + A))
         rc = float(massoud_delta_rate(xk, temp, "100"))
         vline.set_xdata([xk / A_TO_UM, xk / A_TO_UM])
-        share.set_text(f"t = {frames[k]:.0f} min: C2 term {100.0 * rc / (rd + rc):.0f} % of the rate")
-        return lD, lC, vline, share
+        clock.set_text(f"$t = {frames[k]:.0f}$ min\n" + r"$C_2$ term: " + f"{100.0 * rc / (rd + rc):.0f}"
+                       + r"$\,\%$ of rate")
+        return lD, lC, vline, clock
 
     anim = FuncAnimation(fig, update, frames=n_frames, blit=False)
     return save(anim, fig, outdir, "demo_massoud_switch.gif"), {

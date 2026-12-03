@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from oxidation_kinetics import interactive as ix
+from oxidation_kinetics import paperstyle
 
 pytest.importorskip("matplotlib")
 from matplotlib.figure import Figure  # noqa: E402
@@ -58,7 +59,7 @@ def test_refusals_become_figures(call):
 def test_compare_sets_lists_refused_sets():
     fig = ix.compare_sets(temp_c=1100.0, ambient="dry")
     assert any(r.startswith("thin massoud_1985") for r in fig.refused)
-    assert any("icf_massoud" in line.get_label() for line in fig.axes[0].lines)
+    assert any(paperstyle.setname("icf_massoud") in line.get_label() for line in fig.axes[0].lines)
 
 
 def test_wet_extrapolation_is_flagged():
@@ -66,10 +67,15 @@ def test_wet_extrapolation_is_flagged():
     assert any("C-04" in t.get_text() for t in fig.axes[1].texts)
 
 
-def test_style_matches_make_figures():
+def test_style_is_the_shared_paper_style():
+    # the notebook figures use paperstyle without LaTeX, with the same palette as scripts/make_figures.py
+    import matplotlib
     sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent / "scripts"))
     import make_figures
-    assert ix.STYLE == make_figures.STYLE and ix.PALETTE == make_figures.PALETTE
+    ix.growth_curve()
+    assert not matplotlib.rcParams["text.usetex"] and matplotlib.rcParams["mathtext.fontset"] == "cm"
+    assert ix.PALETTE == paperstyle.PALETTE and make_figures.SET_COLOR["icf"] == ix.SET_COLOR["icf"]
+    assert not hasattr(make_figures, "STYLE")
 
 
 def test_import_does_not_load_matplotlib():

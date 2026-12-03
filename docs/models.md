@@ -1,69 +1,71 @@
 # Model notes
 
-Longer notes behind the README. Every number here traces to `PROVENANCE.md`, a spec in `specs/`, a test, or the
-report printed by `scripts/make_figures.py` (V5) or `scripts/legacy/deal_grove_oxidation.py` (v1 report). Unqualified
+These notes go deeper than the README. Every number here traces to `PROVENANCE.md`, a spec in `specs/`, a test, or
+the report printed by `scripts/make_figures.py` (V5) or `scripts/legacy/deal_grove_oxidation.py` (v1 report). Unqualified
 equation and table numbers cite Plummer and Griffin, *Integrated Circuit Fabrication* (ICF), Cambridge University
 Press 2023.
 
 ## What the model does
 
-1. **Deal-Grove kinetics.** Linear-parabolic growth from ICF eqs 6.9 to 6.11 with the Table 6-1 Arrhenius rate
-   constants for wet and dry ambients (set `icf`), or the PDG Table 6.2 rows (`pdg2000`, `pdg2000_h2o`,
-   `pdg2000_wet_o2`). Orientation follows eq 6.20, the full (111):(110):(100) chain; pressure follows eqs 6.18 and
-   6.19, linear in both constants for wet and sublinear in the dry linear constant. Closed form x(t) and exact inverse
-   t(x) for recipe targeting.
-2. **Thin-oxide (Massoud) term.** Deal-Grove underpredicts dry growth in the first few tens of nanometres. The
-   dominant Massoud term C2 exp(-x/L2) is integrated with `scipy.integrate.solve_ivp`. Targeting 150 Å of dry oxide at
-   900 °C, pure Deal-Grove needs 98.0 min against 50.4 min with the term (thin set `icf_massoud`), a factor of 1.9
-   (v1 report item 3). ICF prints the same model as eqs 6.15 and 6.16 with coefficients that agree with Massoud's
-   Table I to about 1 percent. Four thin sets exist (`docs/parameter_sets.md`); the 1987 time form is available in the
-   isothermal API.
-3. **Furnace recipes.** Growth integrated through YAML recipe steps (push, dry ramp, wet soak, N₂ anneal, ramp-down,
-   pull in the example), with piecewise-linear T(t) and a per-step ambient. Oxide thickness is the ODE state, so it
-   carries across ambient changes.
-4. **Substrate consumption.** 44 percent of the final film sits below the original surface and 56 percent above,
-   from the 2.2× volume ratio of ICF chapter 6.
-5. **Thermal budget.** Boron intrinsic diffusivity (ICF Table 7.2) integrated over the recipe. In the example recipe
-   the ramps and the anneal add about 12 percent to the budget while growing almost no oxide (v1 report item 4).
-6. **Monte Carlo and capability.** Tool variation in furnace temperature, soak time, barometric pressure, native oxide
-   and ramp duration, propagated through 20 000 runs. Two scenarios, always labelled: scenario A (whole recipe,
-   ±2 percent of 0.7406 µm) gives a baseline Cpk of 0.64, 0.78 with pressure feed-forward and 1.90 with a 0.5 °C
-   temperature sigma as well; scenario B (isothermal soak, ±2.5 percent of 0.7381 µm) gives 0.47 at a 3 °C
-   temperature sigma. Every sigma and spec limit is an assumption (DECISIONS D-11).
-7. **Oxidation-enhanced diffusion.** A growing oxide injects silicon interstitials (Antoniadis and Moskowitz 1982,
-   AM82). Phosphorus, boron and arsenic speed up; antimony slows down, because the excess interstitials consume the
-   vacancies it diffuses by.
+The Deal-Grove part gives linear-parabolic growth from ICF eqs 6.9 to 6.11, with the Table 6-1 Arrhenius rate
+constants for wet and dry ambients (set `icf`) or the PDG Table 6.2 rows (`pdg2000`, `pdg2000_h2o`,
+`pdg2000_wet_o2`). Orientation follows eq 6.20, the full (111):(110):(100) chain. Pressure follows eqs 6.18 and 6.19:
+both constants scale linearly with pressure in wet oxidation, and the dry linear constant scales sublinearly. The
+package has the closed form x(t) and its exact inverse t(x), which recipe targeting uses.
+
+Deal-Grove underpredicts dry growth in the first few tens of nanometres. The package adds the dominant Massoud term,
+C2 exp(-x/L2), and integrates the rate with `scipy.integrate.solve_ivp`. To grow 150 Å of dry oxide at 900 °C, pure
+Deal-Grove needs 98.0 min and the model with the term (thin set `icf_massoud`) needs 50.4 min, a factor of 1.9 (v1
+report item 3). ICF prints the same model as eqs 6.15 and 6.16, with coefficients that agree with Massoud's Table I
+to about 1 percent. There are four thin sets (`docs/parameter_sets.md`), and the isothermal API also has the 1987
+time form.
+
+A furnace recipe is a list of YAML steps; the example has a push, a dry ramp, a wet soak, an N₂ anneal, a ramp-down
+and a pull. T(t) is piecewise linear and each step has its own ambient. The oxide thickness is the state of the ODE,
+so it carries across changes of ambient.
+
+Of the final film, 44 percent sits below the original surface and 56 percent above, from the 2.2× volume ratio of ICF
+chapter 6. The thermal budget integrates the intrinsic boron diffusivity (ICF Table 7.2) over the recipe. In the
+example recipe the ramps and the anneal add about 12 percent to the budget while they grow almost no oxide (v1 report
+item 4).
+
+The Monte Carlo varies furnace temperature, soak time, barometric pressure, native oxide and ramp duration over
+20 000 runs. It has two scenarios, and every result names its scenario. Scenario A (whole recipe, ±2 percent of
+0.7406 µm) gives a baseline Cpk of 0.64, 0.78 with pressure feed-forward and 1.90 when the temperature sigma is also
+cut to 0.5 °C. Scenario B (isothermal soak, ±2.5 percent of 0.7381 µm) gives 0.47 at a 3 °C temperature sigma.
+Every sigma and spec limit is an assumption (DECISIONS D-11).
+
+A growing oxide injects silicon interstitials (Antoniadis and Moskowitz 1982, AM82). Phosphorus, boron and arsenic
+diffuse faster as a result. Antimony diffuses more slowly, because the excess interstitials consume the vacancies it
+moves by.
 
 ## Validation
 
-The 14 v1 self-test blocks run in pytest (`tests/test_selftests_converted.py`) and in the v1 report. Three checks
-hold independent parts of the model against each other:
+The 14 v1 self-test blocks run in pytest (`tests/test_selftests_converted.py`) and in the v1 report. Three further
+checks hold independent parts of the model against each other. The root-sum-square of the one-at-a-time
+sensitivities equals the Monte Carlo sigma to better than 1 percent (test tolerance 3 percent), so the tornado reads
+as a variance budget. The vectorised recipe sampler tracks the fully integrated recipe to about 3 Å. And the OED
+model reproduces AM82 Table I within 13 percent with the thin term (`icf_massoud`) and within 40 percent without it.
 
-- **Tornado against Monte Carlo.** The root-sum-square of the one-at-a-time sensitivities equals the Monte Carlo
-  sigma to better than 1 percent (test tolerance 3 percent), so the tornado reads as a variance budget.
-- **Recipe Monte Carlo against the recipe.** The vectorised sampler tracks the fully integrated recipe to about 3 Å.
-- **Massoud against OED.** Reproducing AM82 Table I lands within 13 percent with the thin term (`icf_massoud`) and
-  40 percent without it.
-
-The thin-regime benchmark compares `massoud_1985` with eye-read points of Massoud and Plummer 1987 Fig. 5 (±5 Å
-reading): within 4 percent at every point (worst 3.2 percent at 900 °C; figure report).
+The thin-regime benchmark compares `massoud_1985` with points read by eye from Massoud and Plummer 1987 Fig. 5 (±5 Å
+reading). The model is within 4 percent at every point, with the worst case 3.2 percent at 900 °C (figure report).
 
 ## Scope
 
-The model covers oxide growth: how thick a film gets, how fast, under what conditions, with what variability, and
-what it does to the dopants underneath. Outside that boundary by choice: interface and oxide charge (ICF section 6.9),
-interface characterisation (6.10), and oxide flow and stress in two dimensions (6.8).
+The model covers oxide growth: how thick a film gets and how fast, under which conditions, with what variability,
+and what the growth does to the dopants underneath. Interface and oxide charge (ICF section 6.9), interface
+characterisation (6.10), and oxide flow and stress in two dimensions (6.8) are left out by choice.
 
-Outside it for want of a source:
+Three effects are left out for want of a source:
 
-- **Substrate doping effects.** ICF eq 6.21 prints the correction, but the vacancy energy levels it needs appear only
-  as an unlabelled schematic in ICF figure 3.11.
-- **Wet oxidation below 900 °C.** ICF chapter 6 notes a break in the Table 6-1 slopes there and ignores it; Razouk et
+- Substrate doping. ICF eq 6.21 prints the correction, but the vacancy energy levels it needs appear only as an
+  unlabelled schematic in ICF figure 3.11.
+- Wet oxidation below 900 °C. ICF chapter 6 notes a break in the Table 6-1 slopes there and ignores it. Razouk et
   al. give the direction of the break but no low-temperature pre-exponentials (register C-04). The package runs it,
   warns once per recipe (`ExtrapolationWarning`), and the figures shade it.
-- **Thin-oxide growth away from 1 atm.** Massoud's coefficients are 1 atm measurements; the package refuses.
+- Thin-oxide growth away from 1 atm. Massoud's coefficients are 1 atm measurements, so the package refuses.
 
-Also not modelled: chlorine chemistry, LOCOS geometry, deposited oxides.
+Chlorine chemistry, LOCOS geometry and deposited oxides are not modelled either.
 
 ## References
 

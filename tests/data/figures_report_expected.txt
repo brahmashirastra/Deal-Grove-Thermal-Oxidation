@@ -1,7 +1,8 @@
-oxidation_kinetics figure report (V5): file, title, key numbers (6 significant digits)
+oxidation_kinetics figure report (V5): file, caption, source, key numbers (6 significant digits)
 
 fig01_arrhenius_rate_constants.png
-  Rate constants against temperature for every named Deal-Grove set
+  caption: Rate constants B and B/A against 1000/T for every named Deal-Grove set
+  source: Sets: icf = ICF Table 6-1; pdg2000* = PDG Table 6.2 (web draft); massoud_1985 = Massoud 1985 Table III nodes; massoud_1985_fit = its Arrhenius fits (800-1000 °C only). (100), 1 atm.
   B dry icf at 1000 C: 0.000174024
   B dry pdg2000 at 1000 C: 0.000173979
   B wet icf at 1000 C: 0.00572084
@@ -18,7 +19,8 @@ fig01_arrhenius_rate_constants.png
   B/A dry massoud_1985_fit at 1000 C: 0.000793064
 
 fig02_kinetics_and_validation.png
-  Closed-form Deal-Grove against the ODE integrator at 1000 °C
+  caption: Closed-form Deal-Grove against the ODE integrator at 1000 °C
+  source: Model: icf (ICF Table 6-1), thin set none, (100), 1 atm, bare start. RK45 rtol 1e-8.
   x(240 min) wet um: 0.978563
   x(240 min) dry um: 0.118937
   max |ODE - closed form| below 1e-6 um: True
@@ -26,7 +28,8 @@ fig02_kinetics_and_validation.png
   dry A^2/4B min: 77.4722
 
 fig03_parameter_set_deltas.png
-  Oxide after 60 min: PDG sets against the default icf set
+  caption: Oxide after 60 min: PDG sets against the default icf set
+  source: Sets: icf = ICF Table 6-1; pdg2000, pdg2000_h2o, pdg2000_wet_o2 = PDG Table 6.2 (web draft). Closed-form Deal-Grove, (100), 1 atm, bare start, no thin term.
   pdg2000 dry delta % at 800 C: -0.159744
   pdg2000 dry delta % at 1000 C: -0.123589
   pdg2000 dry delta % at 1200 C: -0.0425334
@@ -38,7 +41,8 @@ fig03_parameter_set_deltas.png
   pdg2000_wet_o2 wet delta % at 1200 C: -9.63165
 
 fig04_orientation_and_consumption.png
-  Orientation and substrate consumption
+  caption: Orientation and substrate consumption
+  source: Model: icf (ICF Table 6-1, eq 6.20 orientation chain), 1 atm. Consumption: ICF ch. 6 volume ratio (0.44 below, 0.56 above).
   x(300 min) (111) A: 1695.99
   x(300 min) (110) A: 1513.73
   x(300 min) (100) A: 1401.87
@@ -46,7 +50,8 @@ fig04_orientation_and_consumption.png
   silicon consumed fraction: 0.44
 
 fig05_thin_oxide_massoud.png
-  Thin dry oxide at 800-1000 °C: the thin-regime sets against Massoud 1987 Fig. 5
+  caption: Thin dry oxide at 800-1000 °C: the thin-regime sets against Massoud 1987 Fig. 5
+  source: Data: Massoud & Plummer 1987 Fig. 5 (eye-read, ±5 Å). Models: thin sets none, icf_massoud, massoud_1985, massoud_1985_fit (C2 form) and the 1987 time form; dry (100), 1 atm, 20 Å start.
   start thickness A: 20
   none 800 C at 1250 min A: 321.446
   icf_massoud 800 C at 1250 min A: 380.633
@@ -68,7 +73,8 @@ fig05_thin_oxide_massoud.png
   massoud_1985 1000 C worst deviation from Fig. 5 %: -2.04836
 
 fig06_furnace_recipe.png
-  Example furnace recipe: temperature and oxide thickness
+  caption: Example furnace recipe: temperature and oxide thickness
+  source: Recipe: examples/example_wet_1000C.yaml (illustrative). Sets: dry icf, wet icf, thin icf_massoud (cross-source, D-4). (100), 1 atm.
   final thickness um: 0.740569
   silicon consumed um: 0.32585
   boron Dt total cm2: 1.43603e-10
@@ -80,7 +86,8 @@ fig06_furnace_recipe.png
   growth pull nm: 0
 
 fig07_design_chart.png
-  Design chart: oxide thickness against time, dry and wet
+  caption: Design chart: oxide thickness against time, dry and wet
+  source: Sets: icf (ICF Table 6-1) wet; icf_massoud (ICF B, B/A + Massoud 1985 C2) dry. (100), 1 atm, bare start.
   wet 800 C at 60 min um: 0.0246857
   dry 800 C at 60 min um: 0.00372276
   wet 900 C at 60 min um: 0.145774
@@ -93,14 +100,16 @@ fig07_design_chart.png
   dry 1200 C at 60 min um: 0.182294
 
 fig08_recipe_design_map.png
-  Recipe design map: final oxide against wet-soak time and temperature
+  caption: Recipe design map: final oxide against wet-soak time and temperature
+  source: Recipe: examples/example_wet_1000C.yaml with the soak time and temperature varied. Sets: wet icf, thin icf_massoud in the dry ramp. (100), 1 atm.
   example recipe final um: 0.740569
   map min um: 0.00344958
   map max um: 2.95897
   pre-soak oxide at 1000 C um: 0.0107986
 
 fig09_monte_carlo_cpk.png
-  Scenario A (whole recipe): thickness distributions against a ±2 % spec
+  caption: Scenario A (whole recipe): thickness distributions against a ±2 % spec
+  source: Scenario A_whole_recipe: examples/example_wet_1000C.yaml, N = 20 000, seeds 1-3. Sigmas and spec are assumptions (D-11). Wet set icf.
   target um: 0.740569
   baseline tool Cpk: 0.636762
   baseline tool sigma A: 76.3756
@@ -110,7 +119,8 @@ fig09_monte_carlo_cpk.png
   + temperature sigma 0.5 °C sigma A: 25.3946
 
 fig10_cpk_vs_temperature_sigma.png
-  Cpk against furnace temperature sigma, both Monte Carlo scenarios
+  caption: Cpk against furnace temperature sigma, both Monte Carlo scenarios
+  source: Wet 1000 °C, 150 min, (100), set icf; N = 20 000 per point, fixed seeds. All sigmas and specs are assumptions (D-11); 1.33 and 1.67 are common industry thresholds.
   Cpk A sigmaP 1%: [1.00782, 0.99018, 0.95947, 0.917503, 0.869967, 0.823132, 0.770427, 0.72528, 0.675029, 0.637591, 0.592456, 0.568946, 0.533729, 0.504376, 0.473874, 0.459791, 0.426712, 0.405324, 0.388516, 0.370369]
   Cpk B sigmaP 1%: [1.25997, 1.24294, 1.19339, 1.14505, 1.0894, 1.0278, 0.958075, 0.903254, 0.847134, 0.801972, 0.741764, 0.708823, 0.66672, 0.626294, 0.592964, 0.562604, 0.539379, 0.508835, 0.489739, 0.473629]
   Cpk A sigmaP 0.1%: [2.95547, 2.57851, 2.13342, 1.78325, 1.49079, 1.26544, 1.09935, 0.974191, 0.869378, 0.799138, 0.715661, 0.660659, 0.610361, 0.559915, 0.52714, 0.498642, 0.460283, 0.4432, 0.420168, 0.39968]
@@ -118,7 +128,8 @@ fig10_cpk_vs_temperature_sigma.png
   sigma_T grid C: [0.1, 0.252632, 0.405263, 0.557895, 0.710526, 0.863158, 1.01579, 1.16842, 1.32105, 1.47368, 1.62632, 1.77895, 1.93158, 2.08421, 2.23684, 2.38947, 2.54211, 2.69474, 2.84737, 3]
 
 fig11_sensitivity_tornado.png
-  Sensitivity of the final thickness to a +1 sigma move of each input
+  caption: Sensitivity of the final thickness to a +1 sigma move of each input
+  source: Wet 1000 °C, 150 min soak, set icf; sigmas from the default VariationModel (assumptions, D-11).
   delta Temperature +1.5 degC A: 60.1702
   delta Soak time +0.5 min A: 15.032
   delta Pressure +1 % A: 45.0249
@@ -126,7 +137,8 @@ fig11_sensitivity_tornado.png
   delta Ramp duration +1 min A: 0.807327
 
 fig12_oxidation_enhanced_diffusion.png
-  Oxidation-enhanced and retarded diffusion under a growing dry oxide
+  caption: Oxidation-enhanced and retarded diffusion under a growing dry oxide
+  source: Data: Antoniadis & Moskowitz 1982 Table I. Model: AM82 eqs 5a, 14, 15, 17 with f_I set am82; thin sets named per curve (massoud_1985 refuses above 1000 °C, so As and Sb use icf_massoud).
   <CI/CI*> 1000 C 60 min massoud_1985: 9.86541
   <CI/CI*> 1000 C 60 min icf_massoud: 9.26642
   <CI/CI*> 1000 C 60 min none: 8.62668
