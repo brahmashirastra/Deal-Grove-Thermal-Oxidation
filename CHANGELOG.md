@@ -1,10 +1,13 @@
 # Changelog
 
-All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; no release has been tagged for 2.0 yet.
+All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; 2.0.0 is the first tagged release.
 
-## [Unreleased] — 2.0.0.dev0
+## [Unreleased]
+
+## [2.0.0] - 2026-12-03
 
 ### Added
+- A live slider page on GitHub Pages (https://brahmashirastra.github.io/deal-grove-thermal-oxidation/): `site/` runs the package in the browser with Pyodide, built by `scripts/make_site.py` and `.github/workflows/pages.yml`; README links to it in place of the Colab and Binder buttons.
 - Package `oxidation_kinetics` in `src/` with ruff, pytest and CI; the v1 scripts `deal_grove_oxidation.py` and `oed.py` remain as thin adapters (O1).
 - Recipes as YAML data in `examples/`, validated by a JSON schema; `run_recipe` returns a provenance block with set names, sources, constants mode and recipe hash (O2). Recipe schema 1.1 adds the optional `conditions.substrate` (O8).
 - Named Deal-Grove parameter sets (`icf`, `pdg2000`, `pdg2000_h2o`, `pdg2000_wet_o2`) and thin-regime sets (`massoud_1985`, `massoud_1985_fit`, `icf_massoud`, `none`), with every value in `src/oxidation_kinetics/data/` beside its source (O3, O4).

@@ -14,34 +14,26 @@ The example recipe `examples/example_wet_1000C.yaml`, step by step: furnace temp
 cross-section of the wafer, with each step shaded by its ambient (sets: dry `icf`, wet `icf`, thin `icf_massoud`). By
 the end, 44 % of the oxide lies below the original silicon surface (ICF ch. 6).
 
+## Try it in your browser
+
+**[Open the live demo](https://brahmashirastra.github.io/deal-grove-thermal-oxidation/)** and move the sliders. The page runs this package itself in your browser, so there is
+nothing to install. The first visit takes a moment while Python loads; after that it comes from the cache. The
+[ion implantation and TED simulator](https://github.com/brahmashirastra/ion-implantation-ted-simulator) has [its own live page](https://brahmashirastra.github.io/ion-implantation-ted-simulator/).
+
 ## Install
 
 ```bash
-pip install "git+https://github.com/brahmashirastra/Deal-Grove-Thermal-Oxidation.git"
+pip install git+https://github.com/brahmashirastra/deal-grove-thermal-oxidation
 ```
 
-The install pulls in numpy, scipy, PyYAML and jsonschema and needs nothing else. Figures need the `plot` extra, the
-slider notebooks need `interactive`, and writing `structure.h5` needs `export`
-(`pip install "oxidation-kinetics-sim[plot,interactive] @ git+https://github.com/brahmashirastra/Deal-Grove-Thermal-Oxidation.git"`).
-From a checkout, run `pip install -e .`, or `pip install -e ".[dev]"` to add every extra plus pytest and ruff. The
-package supports Python 3.10 to 3.13.
-
-## Try it without installing
-
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/brahmashirastra/Deal-Grove-Thermal-Oxidation/blob/main/examples/notebooks/explore_oxidation.ipynb)
-[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/brahmashirastra/Deal-Grove-Thermal-Oxidation/main?labpath=examples%2Fnotebooks%2Fexplore_oxidation.ipynb)
-
-The notebook `examples/notebooks/explore_oxidation.ipynb` has sliders for growth at one temperature, for every
-parameter set side by side, for the thin-regime term, for the example recipe and for process capability. The links
-work once this branch is merged to `main`.
+That installs the library with numpy, scipy, PyYAML and jsonschema. Figures also need `matplotlib`, the slider
+notebook in `examples/notebooks/` needs `matplotlib` and `ipywidgets`, and writing `structure.h5` needs `h5py`. From a
+checkout, `pip install -e ".[dev]"` installs all of them plus pytest and ruff. The package supports Python 3.10 to
+3.13.
 
 ## Quick start
 
-```bash
-pip install "git+https://github.com/brahmashirastra/Deal-Grove-Thermal-Oxidation.git"
-```
-
-The package ships an example recipe. Run it like this:
+The package ships an example recipe. Once installed, run it like this:
 
 ```python
 from oxidation_kinetics import examples, run_recipe
@@ -274,6 +266,8 @@ src/oxidation_kinetics/paperstyle.py    figure style shared with the implant rep
 examples/                    YAML recipes; notebooks/explore_oxidation.ipynb
 scripts/make_figures.py      every figure in docs/figures/ (PDF and PNG) and the V5 text report
 scripts/make_demos.py        the three GIFs in docs/figures/
+scripts/make_site.py         settings of the live slider page (site/panels.json)
+site/                        the live slider page, published to GitHub Pages by .github/workflows/pages.yml
 scripts/legacy/              the v1 scripts deal_grove_oxidation.py and oed.py, same output as before
 docs/                        models.md, parameter_sets.md, figures/
 tests/                       pytest suite; tests/data/ holds the Fig. 5 points and the expected reports
@@ -303,7 +297,7 @@ the same either way. The three HDF5 tests skip when h5py is missing.
 [`DECISIONS.md`](DECISIONS.md) records, append-only, every choice a source left open, and [`specs/`](specs/) holds
 the milestone specs that the code implements.
 
-The suite has three repositories: this one, one for ion implantation and diffusion, and one for devices, all planned
+The suite has three repositories: this one, [one for ion implantation and diffusion](https://github.com/brahmashirastra/ion-implantation-ted-simulator), and one for devices, all planned
 in the suite's plan (Vol I). They never import each other. This repository hands over `thermal_history.json` (oxide
 growth rate and OED supersaturation) and `structure.h5` with its JSON sidecar, which the device repository reads.
 

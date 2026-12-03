@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oxidation-kinetics-sim"
-version = "2.0.0.dev0"
+version = "2.0.0"
 description = "Extended Deal-Grove and Massoud thin-oxide thermal oxidation model for silicon, with OED and process capability"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -27,7 +27,7 @@ all = ["oxidation-kinetics-sim[plot,export,interactive]"]
 dev = ["oxidation-kinetics-sim[all]", "pytest>=7", "ruff>=0.5"]
 
 [project.urls]
-Repository = "https://github.com/brahmashirastra/Deal-Grove-Thermal-Oxidation"
+Repository = "https://github.com/brahmashirastra/deal-grove-thermal-oxidation"
 
 [tool.setuptools.packages.find]
 where = ["src"]

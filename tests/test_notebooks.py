@@ -39,7 +39,7 @@ def test_colab_cell_installs_this_repo_with_interactive_extra():
     nb = json.loads(NOTEBOOKS[0].read_text(encoding="utf-8"))
     first = "".join(nb["cells"][1]["source"])
     assert "google.colab" in first and "[interactive]" in first
-    assert "github.com/brahmashirastra/Deal-Grove-Thermal-Oxidation" in first
+    assert "github.com/brahmashirastra/deal-grove-thermal-oxidation" in first
 
 
 def test_binder_installs_interactive_extra():
