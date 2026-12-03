@@ -119,7 +119,7 @@ fig09_monte_carlo_cpk.png
   + temperature sigma 0.5 °C sigma A: 25.3946
 
 fig10_cpk_vs_temperature_sigma.png
-  caption: Cpk against furnace temperature sigma, both Monte Carlo scenarios
+  caption: Cpk against furnace temperature sigma; A = whole recipe, B = isothermal soak
   source: Wet 1000 °C, 150 min, (100), set icf; N = 20 000 per point, fixed seeds. All sigmas and specs are assumptions (D-11); 1.33 and 1.67 are common industry thresholds.
   Cpk A sigmaP 1%: [1.00782, 0.99018, 0.95947, 0.917503, 0.869967, 0.823132, 0.770427, 0.72528, 0.675029, 0.637591, 0.592456, 0.568946, 0.533729, 0.504376, 0.473874, 0.459791, 0.426712, 0.405324, 0.388516, 0.370369]
   Cpk B sigmaP 1%: [1.25997, 1.24294, 1.19339, 1.14505, 1.0894, 1.0278, 0.958075, 0.903254, 0.847134, 0.801972, 0.741764, 0.708823, 0.66672, 0.626294, 0.592964, 0.562604, 0.539379, 0.508835, 0.489739, 0.473629]
