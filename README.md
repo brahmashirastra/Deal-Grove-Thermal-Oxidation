@@ -198,8 +198,8 @@ temperature is written at the end of its line. Wet growth at 800 °C is an extra
 ![Recipe design map](docs/figures/fig08_recipe_design_map.png)
 
 **Figure 8.** Final oxide of `examples/example_wet_1000C.yaml` with the wet-soak time and temperature varied, wet set
-`icf` and thin set `icf_massoud` in the dry ramp, (100), 1 atm. White lines are contours of equal thickness, the open
-circle is the recipe as written, and hatching marks the wet extrapolation below 900 °C.
+`icf` and thin set `icf_massoud` in the dry ramp, (100), 1 atm. Dark lines are contours of equal thickness, the open
+circle is the recipe as written, and the faded band below 900 °C marks the wet extrapolation.
 [PDF](docs/figures/fig08_recipe_design_map.pdf)
 
 ### Monte Carlo and process capability

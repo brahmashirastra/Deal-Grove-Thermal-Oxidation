@@ -29,12 +29,20 @@ ONEHALF = 5.0
 DOUBLE = 7.0
 GOLDEN = 0.618
 
-# Okabe-Ito palette (Okabe and Ito 2008; Wong, Nature Methods 8, 441, 2011): blue,
-# vermillion, bluish green, orange, reddish purple, grey. Colour-blind safe and
-# vivid. Lines also differ in dash pattern, so a figure still reads in greyscale.
-PALETTE = ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#CC79A7", "#555555"]
-SKY = "#56B4E9"                    # seventh Okabe-Ito colour, for a 7th series
-CMAP = "viridis"                   # sequential maps (perceptually uniform)
+# Vivid colour-blind-aware palette without orange: blue and green from Okabe-Ito
+# (Wong, Nature Methods 8, 441, 2011), magenta and violet from the IBM design
+# palette, sky blue, grey. Lines also differ in dash pattern, so a figure still
+# reads in greyscale. Names: BLUE, MAGENTA, GREEN, VIOLET, SKY, GREY.
+PALETTE = ["#0072B2", "#D81B60", "#009E73", "#785EF0", "#56B4E9", "#555555"]
+SKY = PALETTE[4]
+CMAP = "viridis"                   # perceptually uniform fallback map
+RAMP = ["#f2f8fc", PALETTE[4], PALETTE[0], PALETTE[3], PALETTE[1]]   # white, sky, blue, violet, magenta
+
+
+def ramp_cmap(name: str = "paper_ramp"):
+    """Sequential colour map through the palette (light sky to magenta), for maps and temperature series."""
+    from matplotlib.colors import LinearSegmentedColormap
+    return LinearSegmentedColormap.from_list(name, RAMP)
 DASHES = ["-", "--", "-.", ":", (0, (5, 1, 1, 1, 1, 1)), (0, (1, 1))]
 MARKERS = ["o", "s", "^", "D", "v", "x"]
 DATA_MARKER = dict(linestyle="none", markerfacecolor="white", markeredgewidth=0.6,
