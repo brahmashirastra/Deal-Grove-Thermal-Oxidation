@@ -114,14 +114,14 @@ eq 6.20 and pressure by eqs 6.18 and 6.19. The package has the closed form x(t) 
 (100) silicon at 1 atm. The sets are `icf` (ICF Table 6-1), the `pdg2000` rows (PDG Table 6.2, web draft),
 `massoud_1985` (Massoud 1985 Table III nodes) and `massoud_1985_fit` (its Arrhenius fits), the last two over 800 to
 1000 °C only. Each set has its own colour; solid lines are dry and dashed lines wet. The dry ICF and PDG rows
-coincide and the PDG wet rows lie below ICF; the grey band marks where the wet table is an extrapolation. [PDF](docs/figures/fig01_arrhenius_rate_constants.pdf)
+coincide and the PDG wet rows lie below ICF; the grey band marks where the wet table is an extrapolation. [PDF](docs/figures/pdf/fig01_arrhenius_rate_constants.pdf)
 
 ![ODE against closed form](docs/figures/fig02_kinetics_and_validation.png)
 
 **Figure 2.** (a) Oxide thickness at 1000 °C from the ODE integrator (RK45, rtol 1e-8, crosses) and from the closed
 form (lines), wet and dry, with set `icf` (ICF Table 6-1), thin set `none`, (100), 1 atm and a bare start. (b) The dry
 curve on log axes with its linear (slope 1) and parabolic (slope 1/2) limits, which cross at A²/4B = 77 min.
-[PDF](docs/figures/fig02_kinetics_and_validation.pdf)
+[PDF](docs/figures/pdf/fig02_kinetics_and_validation.pdf)
 
 ![Parameter-set deltas](docs/figures/fig03_parameter_set_deltas.png)
 
@@ -129,14 +129,14 @@ curve on log axes with its linear (slope 1) and parabolic (slope 1/2) limits, wh
 `pdg2000`, `pdg2000_h2o` and `pdg2000_wet_o2` (PDG Table 6.2, web draft), from the closed form with no thin term,
 (100), 1 atm and a bare start. (b) Each PDG set's difference from `icf`. Colour marks the set, solid lines are dry and dashed lines wet. The dry sets agree to 0.16 % or better,
 `pdg2000_h2o` is 4 to 8 % thinner, and `pdg2000_wet_o2` (95 °C bubbler) is 10 to 49 % thinner, most at low
-temperature. [PDF](docs/figures/fig03_parameter_set_deltas.pdf)
+temperature. [PDF](docs/figures/pdf/fig03_parameter_set_deltas.pdf)
 
 ![Orientation and consumption](docs/figures/fig04_orientation_and_consumption.png)
 
 **Figure 4.** (a) Dry oxide at 1000 °C on (111), (110) and (100) silicon, set `icf` with the eq 6.20 orientation
 chain, 1 atm. Only B/A depends on orientation, and (B/A)₁₁₁/(B/A)₁₀₀ = 1.68. (b) Where the film sits relative to the
 original surface: from the ICF ch. 6 volume ratio, 44 % of the oxide lies below it and 56 % above.
-[PDF](docs/figures/fig04_orientation_and_consumption.pdf)
+[PDF](docs/figures/pdf/fig04_orientation_and_consumption.pdf)
 
 ### Thin-oxide regime (Massoud)
 
@@ -157,7 +157,7 @@ The isothermal functions also offer the 1987 time form (`thin_form="time_1987"`,
 **Figure 5.** Dry growth on (100) silicon at 1 atm from a 20 Å start at (a) 800, (b) 900 and (c) 1000 °C, for the
 thin sets `none`, `icf_massoud`, `massoud_1985` and `massoud_1985_fit` (C2 form) and for the 1987 time form. The
 circles are points read by eye from Massoud and Plummer 1987 Fig. 5 (±5 Å). `massoud_1985` stays within 3.2 % of
-every point, and Deal-Grove alone (`none`) falls well below them. [PDF](docs/figures/fig05_thin_oxide_massoud.pdf)
+every point, and Deal-Grove alone (`none`) falls well below them. [PDF](docs/figures/pdf/fig05_thin_oxide_massoud.pdf)
 
 ![The thin-regime term fading](docs/figures/demo_massoud_switch.gif)
 
@@ -178,21 +178,21 @@ the parameter sets. `run_recipe` validates the file, integrates the growth step 
 **Figure 6.** (a) Temperature and (b) oxide thickness through `examples/example_wet_1000C.yaml`, an illustrative
 recipe, with each step shaded by its ambient and named at the top of its band. The sets are dry `icf`, wet `icf` and thin `icf_massoud` (cross-source,
 D-4), on (100) silicon at 1 atm. The dry ramp grows 10.8 nm and the wet soak 729.8 nm, for 740.6 nm in total.
-[PDF](docs/figures/fig06_furnace_recipe.pdf)
+[PDF](docs/figures/pdf/fig06_furnace_recipe.pdf)
 
 ![Design chart](docs/figures/fig07_design_chart.png)
 
 **Figure 7.** Oxide thickness against time from 800 to 1200 °C on (100) silicon at 1 atm from a bare start, (a) dry
 with `icf_massoud` (ICF B and B/A with the Massoud 1985 C2 term) and (b) wet with `icf` (ICF Table 6-1). Each
 temperature is written at the end of its line. Wet growth at 800 °C is an extrapolation and is drawn dotted.
-[PDF](docs/figures/fig07_design_chart.pdf)
+[PDF](docs/figures/pdf/fig07_design_chart.pdf)
 
 ![Recipe design map](docs/figures/fig08_recipe_design_map.png)
 
 **Figure 8.** Final oxide of `examples/example_wet_1000C.yaml` with the wet-soak time and temperature varied, wet set
 `icf` and thin set `icf_massoud` in the dry ramp, (100), 1 atm. Dark lines are contours of equal thickness, the open
 circle is the recipe as written, and the faded band below 900 °C marks the wet extrapolation.
-[PDF](docs/figures/fig08_recipe_design_map.pdf)
+[PDF](docs/figures/pdf/fig08_recipe_design_map.pdf)
 
 ### Monte Carlo and process capability
 
@@ -207,7 +207,7 @@ assumptions (DECISIONS D-11).
 `icf`, 20 000 runs per panel with seeds 1 to 3, against spec limits of ±2 %. The thin vertical lines are the spec limits (LSL, USL), the curves are fitted normal distributions, and each
 panel gives its Cpk. Panel (a) is the baseline tool (Cpk
 0.64), (b) adds pressure feed-forward (0.78) and (c) also tightens the temperature sigma to 0.5 °C (1.90). The
-sigmas and the spec are assumptions (D-11). [PDF](docs/figures/fig09_monte_carlo_cpk.pdf)
+sigmas and the spec are assumptions (D-11). [PDF](docs/figures/pdf/fig09_monte_carlo_cpk.pdf)
 
 ![Cpk against temperature sigma](docs/figures/fig10_cpk_vs_temperature_sigma.png)
 
@@ -215,7 +215,7 @@ sigmas and the spec are assumptions (D-11). [PDF](docs/figures/fig09_monte_carlo
 temperature sigma, at 1 % (solid) and 0.1 % (dashed) pressure sigma, for a wet 150 min soak at 1000 °C on (100) silicon with set `icf`; 20 000 runs per point with fixed
 seeds. The dotted lines mark 1.33 and 1.67, common industry thresholds. Without feed-forward neither scenario reaches
 1.33, and scenario B gives 0.47 at 3 °C. All sigmas and specs are assumptions (D-11).
-[PDF](docs/figures/fig10_cpk_vs_temperature_sigma.pdf)
+[PDF](docs/figures/pdf/fig10_cpk_vs_temperature_sigma.pdf)
 
 ![Cpk demo](docs/figures/demo_cpk_vs_sigma.gif)
 
@@ -227,7 +227,7 @@ right (wet 1000 °C, 150 min, set `icf`, 1 % pressure sigma, fixed seeds; sigmas
 **Figure 11.** Shift in final thickness for a +1 sigma move of each input during the wet soak (1000 °C, 150 min, set
 `icf`, sigmas from the default `VariationModel`, which are assumptions, D-11). Temperature (60 Å) and pressure (45 Å)
 dominate; native oxide and ramp duration move the result by about 1 Å.
-[PDF](docs/figures/fig11_sensitivity_tornado.pdf)
+[PDF](docs/figures/pdf/fig11_sensitivity_tornado.pdf)
 
 ### Oxidation-enhanced diffusion
 
@@ -241,7 +241,7 @@ package uses them at those temperatures alone.
 the values of AM82 Table I (phosphorus, 1000 °C). (b) Mean diffusivity ratio of P and B at 1000 °C with
 `massoud_1985`, and of As at 1090 °C and Sb at 1100 °C with `icf_massoud`, since `massoud_1985` refuses above
 1000 °C; circles are the measured ratios of AM82 Table I, and antimony is the one dopant retarded (ratio below 1).
-The model uses AM82 eqs 5a, 14, 15 and 17 with f_I set `am82`. [PDF](docs/figures/fig12_oxidation_enhanced_diffusion.pdf)
+The model uses AM82 eqs 5a, 14, 15 and 17 with f_I set `am82`. [PDF](docs/figures/pdf/fig12_oxidation_enhanced_diffusion.pdf)
 
 ## Refusals and limits
 
@@ -262,17 +262,16 @@ The model uses AM82 eqs 5a, 14, 15 and 17 with f_I set `am82`. [PDF](docs/figure
 ```text
 src/oxidation_kinetics/      the library (no printing, no plotting at import); data/ holds every parameter and the example recipes
 src/oxidation_kinetics/interactive.py   plot functions for the notebooks (matplotlib imported inside them)
-src/oxidation_kinetics/paperstyle.py    figure style shared with the implant repository (Computer Modern)
+src/oxidation_kinetics/paperstyle.py    figure settings (sizes, fonts, colours) shared with the implant package
 examples/                    YAML recipes; notebooks/explore_oxidation.ipynb
-scripts/make_figures.py      every figure in docs/figures/ (PDF and PNG) and the V5 text report
+scripts/make_figures.py      every figure in docs/figures/ (PNG, with the PDFs in docs/figures/pdf/) and the V5 text report
 scripts/make_demos.py        the three GIFs in docs/figures/
 scripts/make_site.py         settings of the live slider page (site/panels.json)
 site/                        the live slider page, published to GitHub Pages by .github/workflows/pages.yml
-scripts/legacy/              the v1 scripts deal_grove_oxidation.py and oed.py, same output as before
-docs/                        models.md, parameter_sets.md, figures/
+scripts/legacy/              the standalone scripts deal_grove_oxidation.py and oed.py
+docs/                        models.md, parameter_sets.md, figures/ (PNG and GIF; PDFs in figures/pdf/)
 tests/                       pytest suite; tests/data/ holds the Fig. 5 points and the expected reports
 specs/                       one spec per milestone (O1-O8)
-.binder/                     Binder setup (installs the interactive extra)
 .agent/                      notes and tools for coding agents
 PROVENANCE.md, DECISIONS.md, CHANGELOG.md, CITATION.cff, LICENSE
 ```
@@ -288,8 +287,8 @@ pytest -q
 CI runs ruff and pytest on Python 3.10 to 3.13 and runs the example recipe. It also runs the v1 scripts and diffs
 their report (`python scripts/legacy/deal_grove_oxidation.py`, `python scripts/legacy/oed.py`). It regenerates every
 figure and diffs the figure report against `tests/data/figures_report_expected.txt` (gate V5; pixels are not
-compared), and it rebuilds the demos. CI has no LaTeX, so its figures use matplotlib's Computer Modern; the report is
-the same either way. The three HDF5 tests skip when h5py is missing.
+compared), and it rebuilds the demos. Figures use LaTeX when it is installed (`PAPERSTYLE_USETEX=0` turns it off); the
+report is the same either way. The three HDF5 tests skip when h5py is missing.
 
 ## Provenance, decisions and the suite
 

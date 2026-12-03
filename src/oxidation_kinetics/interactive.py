@@ -6,8 +6,8 @@ Every number drawn comes from the package with the named parameter set shown in 
 refuses (for example a Massoud set above 1000 C) returns a figure that states the refusal instead of raising, so a
 slider can be dragged anywhere.
 
-Each function applies the shared paper style (paperstyle.py) without LaTeX, so a notebook on Colab or Binder gets the
-look of the figures in docs/ with matplotlib's own Computer Modern and stays fast while a slider moves.
+Each function applies paperstyle.py without LaTeX, so it matches the figures in docs/ and stays fast while a slider
+moves.
 
     from oxidation_kinetics import interactive
     interactive.growth_curve(temp_c=900.0, ambient="dry", thin_set="massoud_1985").savefig("growth.png")
@@ -48,7 +48,7 @@ def _figure(nrows=1, ncols=1, figsize=None):
 
 
 def _styled(fn):
-    """Apply the paper style without LaTeX (notebooks, Colab and Binder have none), then run the plot function."""
+    """Apply paperstyle without LaTeX, then run the plot function."""
     def wrapper(*args, **kwargs):
         ps.apply(usetex=False)
         return fn(*args, **kwargs)

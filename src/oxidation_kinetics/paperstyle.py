@@ -1,4 +1,4 @@
-"""Journal-style figure settings shared by the suite's process repos.
+"""Figure settings shared by the suite's process repos.
 
 The same file sits in the oxidation and the implant package (as
 ``paperstyle.py``), so the two repos' figures match. Keep the copies
@@ -6,7 +6,7 @@ identical. Importing this module does not import matplotlib.
 
 Text is set in Computer Modern. When a LaTeX installation with cm-super is
 on the machine, matplotlib's ``text.usetex`` mode is used, so labels are
-typeset by LaTeX exactly as in a paper. Otherwise the figures fall back to
+typeset by LaTeX. Otherwise the figures fall back to
 matplotlib's own Computer Modern fonts (``mathtext.fontset = "cm"``), which
 needs nothing installed; CI uses this fallback. Label strings are written
 so they render in both modes: math goes between dollar signs, and plain
@@ -23,13 +23,13 @@ import os
 import shutil
 import subprocess
 
-# Figure widths in inches: one journal column and the full page width.
+# Figure widths in inches: one column and the full page width.
 SINGLE = 3.4
 ONEHALF = 5.0
 DOUBLE = 7.0
 GOLDEN = 0.618
 
-# Vivid colour-blind-aware palette without orange: blue and green from Okabe-Ito
+# Colour-blind-aware palette: blue and green from Okabe-Ito
 # (Wong, Nature Methods 8, 441, 2011), magenta and violet from the IBM design
 # palette, sky blue, grey. Lines also differ in dash pattern, so a figure still
 # reads in greyscale. Names: BLUE, MAGENTA, GREEN, VIOLET, SKY, GREY.
@@ -199,7 +199,7 @@ def panel_label(ax, letter: str, x: float = 0.03, y: float = 0.95) -> None:
 
 
 def save(fig, stem: str, outdir) -> list:
-    """Write ``<stem>.pdf`` (vector) and ``<stem>.png`` (300 dpi) to outdir.
+    """Write ``<stem>.png`` (300 dpi) to outdir and ``<stem>.pdf`` (vector) to outdir/pdf/.
 
     The PDF carries no creation date. With LaTeX on, the embedded font
     subsets get new random tags on each run, so the PDF bytes still change;
@@ -213,7 +213,8 @@ def save(fig, stem: str, outdir) -> list:
 
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
-    paths = [outdir / f"{stem}.pdf", outdir / f"{stem}.png"]
+    (outdir / "pdf").mkdir(exist_ok=True)
+    paths = [outdir / "pdf" / f"{stem}.pdf", outdir / f"{stem}.png"]
     fig.savefig(paths[0], metadata={"CreationDate": None, "ModDate": None,
                                     "Producer": None, "Creator": None})
     fig.savefig(paths[1], metadata={"Software": None})
