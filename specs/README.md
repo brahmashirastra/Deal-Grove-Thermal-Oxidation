@@ -25,7 +25,7 @@ Status: draft|accepted|implemented|verified
 
 ## Lifecycle
 
-- draft: written by the maintainer or by the assistant on request.
+- draft: written, not yet reviewed.
 - accepted: every benchmark row has a source. The assistant implements only accepted specs.
 - implemented: code and tests exist and pass.
 - verified: the milestone gate has passed.

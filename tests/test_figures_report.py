@@ -30,7 +30,7 @@ def test_generator_writes_the_reported_files():
 
 def test_every_figure_has_a_pdf():
     pngs = sorted(p.stem for p in FIGS.glob("fig*.png"))
-    pdfs = sorted(p.stem for p in FIGS.glob("fig*.pdf"))
+    pdfs = sorted(p.stem for p in (FIGS / "pdf").glob("fig*.pdf"))
     assert pngs and pdfs == pngs
 
 
@@ -41,7 +41,7 @@ def test_figures_numbered_consecutively():
 
 def test_readme_references_existing_figures():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    refs = set(re.findall(r"docs/figures/[\w.-]+", text))
+    refs = set(re.findall(r"docs/figures/[\w./-]+", text))
     assert refs
     missing = sorted(r for r in refs if not (ROOT / r).exists())
     assert not missing, missing

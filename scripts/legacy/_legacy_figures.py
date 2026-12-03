@@ -90,7 +90,7 @@ def _fmt_um(x_um):
     return f"{x_um:.3g} \u00b5m"
 
 def _panel_tag(ax, text):
-    """Bold (a)/(b) tag just outside the top-left corner, journal style."""
+    """Bold (a)/(b) tag just outside the top-left corner."""
     ax.annotate(text, xy=(0.0, 1.0), xycoords="axes fraction",
                 xytext=(2, 6), textcoords="offset points",
                 ha="left", va="bottom", fontsize=11, fontweight="normal",

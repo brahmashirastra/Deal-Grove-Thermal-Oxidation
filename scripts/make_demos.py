@@ -3,13 +3,11 @@
     python scripts/make_demos.py                  # writes docs/figures/demo_*.gif
     python scripts/make_demos.py --outdir /tmp/d  # anywhere else (CI)
 
-Demos of the Vol I figure-and-demo plan for this repository:
   demo_recipe_growth.gif   oxide growing through examples/example_wet_1000C.yaml, with the ambient of each step
   demo_cpk_vs_sigma.gif    Cpk of both Monte Carlo scenarios as the furnace temperature sigma grows
   demo_massoud_switch.gif  dry 900 C growth with and without the Massoud C2 term as the film thickens
-Every number comes from the package (same named sets as scripts/make_figures.py); seeds are fixed. The style is the
-shared paper style (src/oxidation_kinetics/paperstyle.py): Computer Modern, no titles, no footnotes; the README
-caption names the recipe, the sets and the assumptions.
+Every number comes from the package (same named sets as scripts/make_figures.py); seeds are fixed. Figure settings
+come from src/oxidation_kinetics/paperstyle.py; the README caption names the recipe, the sets and the assumptions.
 """
 from __future__ import annotations
 
@@ -20,7 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-import make_figures as mf  # noqa: E402  (palette, set colours, shared helpers; also puts src/ on the path)
+import make_figures as mf  # noqa: E402  (set colours and shared helpers; also puts src/ on the path)
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.animation import FuncAnimation, PillowWriter  # noqa: E402

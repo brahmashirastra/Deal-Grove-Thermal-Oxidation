@@ -1,6 +1,6 @@
 """Make every figure in docs/figures/ and print the text report that CI diffs (gate V5).
 
-    python scripts/make_figures.py                 # writes docs/figures/figNN_*.pdf and .png, prints the report
+    python scripts/make_figures.py                 # writes the PNGs and pdf/ PDFs, prints the report
     python scripts/make_figures.py --outdir /tmp/f # anywhere else (CI)
     python scripts/make_figures.py --only fig05    # one figure
 
@@ -9,11 +9,9 @@ sourced data file in the repository (tests/data/massoud1987_fig5_eyeread.yaml, t
 data). Nothing is typed in from a paper. A combination the package refuses is not plotted. The Monte Carlo figures
 use fixed seeds and the report rounds every number to 6 significant digits, so the report is stable (V5).
 
-The figures follow journal conventions with the style in src/oxidation_kinetics/paperstyle.py, which the implant
-repository shares: Computer Modern text (LaTeX when it is installed, matplotlib's own Computer Modern otherwise),
-inward ticks on a full box, no titles and no footnotes inside a figure. Each figure's short caption and its source
-line are printed in the report; README.md carries the full caption under the figure. The report is the same with
-and without LaTeX.
+Figure settings come from src/oxidation_kinetics/paperstyle.py. Text uses LaTeX when it is installed and
+matplotlib's mathtext otherwise; the report is the same either way. Each figure's short caption and its source line
+are printed in the report; README.md carries the full caption under the figure.
 """
 from __future__ import annotations
 
@@ -81,7 +79,7 @@ FIG5 = ROOT / "tests" / "data" / "massoud1987_fig5_eyeread.yaml"
 
 
 def apply_style():
-    """The shared paper style; LaTeX text when it is installed (PAPERSTYLE_USETEX=0 forces the fallback)."""
+    """Apply paperstyle; LaTeX text when it is installed (PAPERSTYLE_USETEX=0 turns it off)."""
     ps.apply()
 
 
@@ -110,7 +108,7 @@ def shade_wet_extrapolation(ax, x_from, x_to, label=True):
 
 
 def frame_legend(ax_or_fig, **kw):
-    """A legend in the thin black frame of the paper style."""
+    """A legend in a thin black frame."""
     return ax_or_fig.legend(**kw)
 
 
