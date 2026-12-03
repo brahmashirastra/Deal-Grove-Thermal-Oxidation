@@ -65,13 +65,14 @@ UM = r"$\mu$m"
 ANG = r"$\mathrm{\AA}$"
 
 # One colour per named parameter set, the same in every figure and demo.
-SET_COLOR = {"icf": BLUE, "pdg2000": RED, "pdg2000_h2o": RED, "pdg2000_wet_o2": AMBER,
-             "massoud_1985": TEAL, "massoud_1985_fit": PURPLE, "icf_massoud": BLUE, "none": GREY,
+SET_COLOR = {"icf": BLUE, "pdg2000": RED, "pdg2000_h2o": AMBER, "pdg2000_wet_o2": PURPLE,
+             "massoud_1985": TEAL, "massoud_1985_fit": ps.SKY, "icf_massoud": BLUE, "none": GREY,
              "time_1987": AMBER}
 # Ambient tints for recipe plots (also used by scripts/make_demos.py).
-AMBIENT_TINT = {"inert": "#ececec", "dry": "#fbe7c6", "wet": "#d6e4f2"}
+AMBIENT_TINT = {"inert": "#e6e6e6", "dry": ps.tint(AMBER, 0.28), "wet": ps.tint(BLUE, 0.2)}
 AMBIENT_LABEL = {"inert": "inert (N$_2$)", "dry": "dry O$_2$", "wet": "wet (H$_2$O)"}
-EXTRAP = dict(color=GREY, alpha=0.12, lw=0)            # wet below the valid range of the icf wet table (C-04)
+AMBIENT_SHORT = {"inert": "N$_2$", "dry": "O$_2$", "wet": "wet"}
+EXTRAP = dict(color=ps.tint(GREY, 0.25), alpha=0.5, lw=0)   # wet below the icf wet table range (C-04)
 EXTRAP_LABEL = f"wet table extrapolated ($T < {WET_TABLE_VALID_MIN_C:g}$" + DEGC + ")"
 
 EXAMPLE = examples.path("example_wet_1000C.yaml")
@@ -112,6 +113,86 @@ def frame_legend(ax_or_fig, **kw):
     return ax_or_fig.legend(**kw)
 
 
+def line_points(ax):
+    """Display-space points, dense along each visible line of ax (also used by scripts/check_figure_overlap.py)."""
+    pts = []
+    for ln in ax.get_lines():
+        x, y = ln.get_xdata(orig=False), ln.get_ydata(orig=False)
+        if len(x) < 2 or not ln.get_visible():
+            continue
+        xy = ax.transData.transform(np.column_stack([np.asarray(x, float), np.asarray(y, float)]))
+        xy = xy[np.isfinite(xy).all(axis=1)]
+        if len(xy) < 2:
+            continue
+        seg = np.hypot(*np.diff(xy, axis=0).T)
+        d = np.concatenate([[0.0], np.cumsum(seg)])
+        if d[-1] == 0:
+            continue
+        u = np.linspace(0.0, d[-1], max(int(d[-1] / 1.5), 2))
+        pts.append(np.column_stack([np.interp(u, d, xy[:, 0]), np.interp(u, d, xy[:, 1])]))
+    return np.vstack(pts) if pts else np.empty((0, 2))
+
+
+def box_hits(bb, pts):
+    if not len(pts):
+        return 0
+    return int(((pts[:, 0] > bb.x0) & (pts[:, 0] < bb.x1) & (pts[:, 1] > bb.y0) & (pts[:, 1] < bb.y1)).sum())
+
+
+def clear_legend(ax, handles, candidates=("upper right", "upper left", "lower left", "lower right", "center right",
+                                          "center left", "upper center", "lower center"), **kw):
+    """A legend at the first candidate corner that no plotted line passes under (the least covered otherwise)."""
+    fig = ax.figure
+    fig.canvas.draw()
+    pts = line_points(ax)
+    rend = fig.canvas.get_renderer()
+    texts = [t.get_window_extent(rend) for t in ax.texts if t.get_text()]
+    best = None
+    for loc in candidates:
+        leg = ax.legend(handles=handles, loc=loc, **kw)
+        bb = leg.get_window_extent(rend)
+        n = box_hits(bb, pts) + sum(1000 for t in texts if t.overlaps(bb))
+        leg.remove()
+        if best is None or n < best[0]:
+            best = (n, loc)
+        if n == 0:
+            break
+    return ax.legend(handles=handles, loc=best[1], **kw)
+
+
+def end_labels(ax, x, items, dx=4.0, gap=8.0, fontsize=7, leader=False):
+    """Write a label at the right end (x, y) of each line, pushed apart vertically so that none touch.
+    items = [(y, text, colour)]; call after the layout is final."""
+    fig = ax.figure
+    fig.canvas.draw()
+    ys = [ax.transData.transform((x, y))[1] * 72.0 / fig.dpi for y, _, _ in items]
+    placed, last = {}, -1e9
+    for i in np.argsort(ys):
+        placed[i] = max(ys[i], last + gap)
+        last = placed[i]
+    for i, (y, text, c) in enumerate(items):
+        ax.annotate(text, (x, y), xytext=(dx, placed[i] - ys[i]), textcoords="offset points", ha="left",
+                    va="center", fontsize=fontsize, color=c, annotation_clip=False,
+                    arrowprops=dict(arrowstyle="-", color=c, lw=ps.LW_THIN, shrinkA=0, shrinkB=0)
+                    if leader and abs(placed[i] - ys[i]) > 1.0 else None)
+
+
+def set_and_style_legends(ax_sets, ax_style, sets, styles, fontsize=7, ncol_sets=1):
+    """Two compact legends: parameter sets by colour (solid sample), ambient and shading by line style."""
+    h = [Line2D([], [], color=SET_COLOR[k], ls=SOLID, lw=ps.LW, label=ps.setname(k)) for k in sets]
+    kw = dict(fontsize=fontsize, handlelength=1.6, labelspacing=0.25)
+    clear_legend(ax_sets, h, ncol=ncol_sets, **kw)
+    clear_legend(ax_style, styles, **kw)
+
+
+def style_handles(extrap=True):
+    h = [Line2D([], [], color="black", ls=SOLID, lw=ps.LW, label="dry O$_2$"),
+         Line2D([], [], color="black", ls=DASHED, lw=ps.LW, label="wet")]
+    if extrap:
+        h.append(Patch(facecolor=EXTRAP["color"], alpha=EXTRAP["alpha"], edgecolor="none", label=EXTRAP_LABEL))
+    return h
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # Deal-Grove kinetics and parameter sets
 # ---------------------------------------------------------------------------------------------------------------
@@ -124,20 +205,20 @@ def fig01(outdir):
     tc = np.linspace(800.0, 1200.0, 241)
     tm = np.linspace(800.0, 1000.0, 121)                 # Massoud sets: 800-1000 C only (refused outside)
     inv = lambda t: 1000.0 / (t + C_TO_K)
-    curves = [("dry", "icf", SOLID), ("dry", "pdg2000", DASHED), ("wet", "icf", SOLID),
-              ("wet", "pdg2000_h2o", DASHED), ("wet", "pdg2000_wet_o2", DASHDOT)]
+    curves = [("dry", "icf", SOLID), ("dry", "pdg2000", SOLID), ("wet", "icf", DASHED),
+              ("wet", "pdg2000_h2o", DASHED), ("wet", "pdg2000_wet_o2", DASHED)]
     nums = {}
-    fig, axes = plt.subplots(1, 2, figsize=(ps.DOUBLE, PANEL_H + 0.5))
+    fig, axes = plt.subplots(1, 2, figsize=(ps.DOUBLE, PANEL_H + 0.3))
     for k, (ax, what) in enumerate(zip(axes, ("B", "B/A"))):
         for env, s, ls in curves:
             v = rate_constants(tc, env, dg_set=s)[k]
-            ax.semilogy(inv(tc), v, color=SET_COLOR[s], ls=ls, label=f"{ps.setname(s)} ({env})")
+            ax.semilogy(inv(tc), v, color=SET_COLOR[s], ls=ls, lw=ps.LW)
             nums[f"{what} {env} {s} at 1000 C"] = rate_constants(1000.0, env, dg_set=s)[k]
-        for s, ls in (("massoud_1985", SOLID), ("massoud_1985_fit", DASHED)):
+        for s, ls in (("massoud_1985", SOLID), ("massoud_1985_fit", SOLID)):
             v = rate_constants(tm, "dry", dg_set=s)[k]
-            ax.semilogy(inv(tm), v, color=SET_COLOR[s], ls=ls, label=f"{ps.setname(s)} (dry)")
+            ax.semilogy(inv(tm), v, color=SET_COLOR[s], ls=ls, lw=ps.LW)
             nums[f"{what} dry {s} at 1000 C"] = rate_constants(1000.0, "dry", dg_set=s)[k]
-        shade_wet_extrapolation(ax, inv(WET_TABLE_VALID_MIN_C), inv(800.0), label=(k == 0))
+        shade_wet_extrapolation(ax, inv(WET_TABLE_VALID_MIN_C), inv(800.0), label=False)
         ax.set_xlim(inv(1200.0), inv(800.0))
         ax.set_xlabel(r"Inverse temperature $1000/T$ (K$^{-1}$)")
         ax.tick_params(axis="x", which="both", top=False)
@@ -148,13 +229,13 @@ def fig01(outdir):
         for env in ("wet", "dry"):
             ax.annotate(env, (inv(1150.0), rate_constants(1150.0, env)[k]), xytext=(0, 4),
                         textcoords="offset points", ha="center", va="bottom")
-        ax.set_ylim(top=ax.get_ylim()[1] * 3.0)
+        ax.set_ylim(ax.get_ylim()[0] / 8.0, ax.get_ylim()[1] * 3.0)
         ps.panel_label(ax, "ab"[k], x=0.88)
     axes[0].set_ylabel(r"Parabolic constant $B$ (" + UM + r"$^2$/min)")
     axes[1].set_ylabel(r"Linear constant $B/A$ (" + UM + "/min)")
-    handles, _ = axes[0].get_legend_handles_labels()
-    fig.tight_layout(rect=(0, 0.11, 1, 1))
-    frame_legend(fig, handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout()
+    set_and_style_legends(axes[0], axes[1], ["icf", "pdg2000", "pdg2000_h2o", "pdg2000_wet_o2", "massoud_1985",
+                                             "massoud_1985_fit"], style_handles(), ncol_sets=2)
     finish(fig, outdir, stem)
     return stem, caption, source, nums
 
@@ -172,7 +253,7 @@ def fig02(outdir):
         B, _, A = rate_constants(temp, env)
         axl.plot(t_line, dg_thickness_analytic(t_line, B, A), color=c, label=f"{env}, closed form")
         t_ode, x_ode = simulate_isothermal(240.0, temp, env, thin_set="none", n_pts=13)
-        axl.plot(t_ode, x_ode, "+", color=c, ms=6, mew=1.0, label=f"{env}, RK45")
+        axl.plot(t_ode, x_ode, "+", color=c, ms=5, mew=0.8, label=f"{env}, RK45")
         err = max(err, float(np.max(np.abs(x_ode - dg_thickness_analytic(t_ode, B, A)))))
         nums[f"x(240 min) {env} um"] = dg_thickness_analytic(240.0, B, A)
     nums["max |ODE - closed form| below 1e-6 um"] = err < 1e-6
@@ -190,7 +271,7 @@ def fig02(outdir):
     axr.loglog(t_log, dg_thickness_analytic(t_log, B, A), color=BLUE, label="dry, closed form")
     axr.loglog(t_log, BA * t_log, color=GREY, ls=DASHED, label=r"$x = (B/A)\,t$")
     axr.loglog(t_log, np.sqrt(B * t_log), color=GREY, ls=DOTTED, label=r"$x = \sqrt{Bt}$")
-    axr.axvline(t_char, color=GREY, lw=0.6, ls=DASHDOT)
+    axr.axvline(t_char, color=GREY, lw=ps.LW_THIN, ls=DASHDOT)
     axr.text(t_char * 1.2, 1.5e-3, r"$A^2/4B$", color="black")
     axr.set_xlim(1.0, 1.0e4)
     axr.set_ylim(6e-4, 3.0)
@@ -214,34 +295,33 @@ def fig03(outdir):
     nums = {}
     fig, (axl, axr) = plt.subplots(1, 2, figsize=(ps.DOUBLE, PANEL_H))
     ref = {}
-    for env, s, ls in (("dry", "icf", SOLID), ("dry", "pdg2000", DASHED), ("wet", "icf", SOLID),
-                       ("wet", "pdg2000_h2o", DASHED), ("wet", "pdg2000_wet_o2", DASHDOT)):
+    for env, s, ls in (("dry", "icf", SOLID), ("dry", "pdg2000", SOLID), ("wet", "icf", DASHED),
+                       ("wet", "pdg2000_h2o", DASHED), ("wet", "pdg2000_wet_o2", DASHED)):
         B, _, A = rate_constants(tc, env, dg_set=s)
         x = dg_thickness_analytic(t, B, A)
-        axl.semilogy(tc, x, color=SET_COLOR[s], ls=ls, label=f"{ps.setname(s)} ({env})")
+        axl.semilogy(tc, x, color=SET_COLOR[s], ls=ls, lw=ps.LW)
         if s == "icf":
             ref[env] = x
         else:
             d = 100.0 * (x / ref[env] - 1.0)
-            axr.plot(tc, d, color=SET_COLOR[s], ls=ls, label=f"{ps.setname(s)} ({env})")
+            axr.plot(tc, d, color=SET_COLOR[s], ls=ls, lw=ps.LW)
             for T in (800.0, 1000.0, 1200.0):
                 i = int(np.argmin(np.abs(tc - T)))
                 nums[f"{s} {env} delta % at {T:g} C"] = d[i]
     for ax in (axl, axr):
-        shade_wet_extrapolation(ax, 800.0, WET_TABLE_VALID_MIN_C, label=(ax is axr))
+        shade_wet_extrapolation(ax, 800.0, WET_TABLE_VALID_MIN_C, label=False)
         ax.set_xlim(800.0, 1200.0)
         ax.set_xlabel("Temperature (" + DEGC + ")")
-    axr.axhline(0.0, color="black", lw=0.5)
-    axr.set_ylim(-55.0, 12.0)
+    axr.axhline(0.0, color="black", lw=ps.LW_THIN)
+    axr.set_ylim(-75.0, 12.0)
+    axl.set_ylim(axl.get_ylim()[0] / 3.0, axl.get_ylim()[1] * 2.0)
     axl.set_ylabel(r"Oxide thickness at 60 min (" + UM + ")")
     axr.set_ylabel(r"Difference from \texttt{icf} (\%)" if ps.usetex() else
                    r"Difference from $\mathtt{icf}$ ($\%$)")
     ps.panel_label(axl, "a")
     ps.panel_label(axr, "b")
-    handles, _ = axl.get_legend_handles_labels()
-    handles += [h for h, lab in zip(*axr.get_legend_handles_labels()) if lab == EXTRAP_LABEL]
-    fig.tight_layout(rect=(0, 0.13, 1, 1))
-    frame_legend(fig, handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout()
+    set_and_style_legends(axl, axr, ["icf", "pdg2000", "pdg2000_h2o", "pdg2000_wet_o2"], style_handles())
     finish(fig, outdir, stem)
     return stem, caption, source, nums
 
@@ -268,12 +348,12 @@ def fig04(outdir):
 
     x_ox = np.linspace(0.0, 1.0, 200)
     eaten, above = silicon_consumed_um(x_ox)
-    axr.fill_between(x_ox * 1e3, 0.0, above * 1e3, color=AMBIENT_TINT["wet"], lw=0,
+    axr.fill_between(x_ox * 1e3, 0.0, above * 1e3, color=ps.tint(BLUE, 0.25), lw=0,
                      label="oxide above the original surface")
-    axr.fill_between(x_ox * 1e3, 0.0, -eaten * 1e3, color="#d9d9d9", lw=0, label="silicon consumed")
+    axr.fill_between(x_ox * 1e3, 0.0, -eaten * 1e3, color=ps.tint(GREY, 0.25), lw=0, label="silicon consumed")
     axr.plot(x_ox * 1e3, above * 1e3, color=BLUE)
     axr.plot(x_ox * 1e3, -eaten * 1e3, color=GREY, ls=DASHED)
-    axr.axhline(0.0, color="black", lw=0.6)
+    axr.axhline(0.0, color="black", lw=ps.LW_THIN)
     axr.set_xlim(0.0, 1000.0)
     axr.set_ylim(-600.0, 700.0)
     axr.set_xlabel(r"Oxide grown $x_\mathrm{ox}$ (nm)")
@@ -366,24 +446,34 @@ def fig06(outdir):
     source = (f"Recipe: examples/example_wet_1000C.yaml (illustrative). Sets: dry {sets['oxidation.dg.dry']['name']}, "
               f"wet {sets['oxidation.dg.wet']['name']}, thin {sets['oxidation.thin']['name']} (cross-source, D-4). "
               "(100), 1 atm.")
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(ps.ONEHALF, 3.7), sharex=True,
-                                   gridspec_kw={"height_ratios": [1, 1.3]})
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(ps.ONEHALF, 3.0), sharex=True,
+                                   gridspec_kw={"height_ratios": [1, 2]})
     for ax in (ax1, ax2):
         draw_ambient_bands(ax, res["segments"], label_names=False)
-    ax1.plot(arr["t_min"], arr["temp_c"], color="black")
+    ax1.plot(arr["t_min"], arr["temp_c"], color=RED, lw=ps.LW)
     lo, hi = float(np.min(arr["temp_c"])), float(np.max(arr["temp_c"]))
-    ax1.set_ylim(lo - 0.15 * (hi - lo), hi + 0.25 * (hi - lo))
+    ax1.set_ylim(lo - 0.08 * (hi - lo), hi + 0.45 * (hi - lo))
     ax1.set_ylabel("Temperature (" + DEGC + ")")
-    ax2.plot(arr["t_min"], arr["x_um"] * 1e3, color=BLUE)
+    # ambient names inside the bands, at the top of the temperature panel (adjacent steps in one ambient merge)
+    bands = []
+    t0 = 0.0
+    for sg in res["segments"]:
+        if bands and bands[-1][2] == sg["ambient"]:
+            bands[-1][1] = t0 + sg["duration_min"]
+        else:
+            bands.append([t0, t0 + sg["duration_min"], sg["ambient"]])
+        t0 += sg["duration_min"]
+    for b0, b1, amb in bands:
+        name = AMBIENT_LABEL[amb] if b1 - b0 > 25.0 else AMBIENT_SHORT[amb]
+        ax1.text(0.5 * (b0 + b1), 0.95, name, transform=ax1.get_xaxis_transform(), ha="center", va="top", fontsize=7)
+    ax2.plot(arr["t_min"], arr["x_um"] * 1e3, color=BLUE, lw=ps.LW)
     ax2.set_ylabel(r"Oxide thickness $x_\mathrm{ox}$ (nm)")
     ax2.set_xlabel(r"Time $t$ (min)")
     ax2.set_xlim(0.0, float(arr["t_min"][-1]))
-    ax2.set_ylim(0.0, res["final_um"] * 1e3 * 1.15)
-    ax2.annotate(f"{res['final_um'] * 1e3:.1f} nm", (arr["t_min"][-1], res["final_um"] * 1e3), xytext=(-4, 4),
-                 textcoords="offset points", ha="right", va="bottom", color=BLUE)
-    frame_legend(ax2, handles=[Patch(facecolor=AMBIENT_TINT[a], edgecolor="none", label=AMBIENT_LABEL[a])
-                               for a in ("inert", "dry", "wet")], loc="upper left", bbox_to_anchor=(0.07, 1.0))
-    ps.panel_label(ax1, "a")
+    ax2.set_ylim(0.0, res["final_um"] * 1e3 * 1.18)
+    ax2.annotate(f"{res['final_um'] * 1e3:.1f} nm", (0.88 * float(arr["t_min"][-1]), res["final_um"] * 1e3),
+                 xytext=(0, 5), textcoords="offset points", ha="center", va="bottom", color=BLUE)
+    ps.panel_label(ax1, "a", y=0.78)
     ps.panel_label(ax2, "b")
     fig.tight_layout(h_pad=0.4)
     finish(fig, outdir, stem)
@@ -399,30 +489,38 @@ def fig07(outdir):
     caption = "Design chart: oxide thickness against time, dry and wet"
     source = "Sets: icf (ICF Table 6-1) wet; icf_massoud (ICF B, B/A + Massoud 1985 C2) dry. (100), 1 atm, bare start."
     temps = [800.0, 900.0, 1000.0, 1100.0, 1200.0]
-    colors = [PURPLE, BLUE, TEAL, AMBER, RED]
+    colors = [plt.get_cmap("plasma")(v) for v in np.linspace(0.0, 0.8, len(temps))]
     t_wet = np.logspace(0.0, 3.0, 200)
     t_dry = np.logspace(0.0, 3.0, 25)
     nums = {}
-    fig, ax = plt.subplots(figsize=ps.figsize(ps.ONEHALF, 0.72))
+    fig, (axd, axw) = plt.subplots(1, 2, figsize=(ps.DOUBLE, 3.0), sharey=True)
+    ends = {axd: [], axw: []}
     for c, T in zip(colors, temps):
         B, _, A = rate_constants(T, "wet")
         cold = T < WET_TABLE_VALID_MIN_C
-        ax.loglog(t_wet, dg_thickness_analytic(t_wet, B, A), color=c, ls=DOTTED if cold else DASHED)
+        x_wet = dg_thickness_analytic(t_wet, B, A)
+        axw.loglog(t_wet, x_wet, color=c, ls=DOTTED if cold else SOLID, lw=ps.LW)
         x_dry = np.array([simulate_isothermal(tt, T, "dry", thin_set="icf_massoud", n_pts=2)[1][-1] for tt in t_dry])
-        ax.loglog(t_dry, x_dry, color=c)
+        axd.loglog(t_dry, x_dry, color=c, lw=ps.LW)
+        ends[axw].append((x_wet[-1], c, T))
+        ends[axd].append((x_dry[-1], c, T))
         nums[f"wet {T:g} C at 60 min um"] = dg_thickness_analytic(60.0, B, A)
         nums[f"dry {T:g} C at 60 min um"] = simulate_isothermal(60.0, T, "dry", thin_set="icf_massoud", n_pts=2)[1][-1]
-    leg1 = frame_legend(ax, handles=[Line2D([], [], color=c, label=f"{T:.0f} " + DEGC) for c, T in zip(colors, temps)],
-                        loc="upper left")
-    ax.add_artist(leg1)
-    frame_legend(ax, handles=[Line2D([], [], color="black", label="dry O$_2$, " + ps.setname("icf_massoud")),
-                              Line2D([], [], color="black", ls=DASHED, label="wet, " + ps.setname("icf")),
-                              Line2D([], [], color="black", ls=DOTTED, label=EXTRAP_LABEL)], loc="lower right")
-    ax.set_xlim(1.0, 1.0e3)
-    ax.set_ylim(1.2e-4, 10.0)
-    ax.set_xlabel(r"Oxidation time $t$ (min)")
-    ax.set_ylabel(r"Oxide thickness $x_\mathrm{ox}$ (" + UM + ")")
-    fig.tight_layout()
+    for ax in (axd, axw):
+        ax.set_xlim(1.0, 10.0 ** 3.9)
+        ax.set_ylim(1.2e-4, 10.0)
+        ax.set_xlabel(r"Oxidation time $t$ (min)")
+    axd.set_ylabel(r"Oxide thickness $x_\mathrm{ox}$ (" + UM + ")")
+    ps.panel_label(axd, "a")
+    ps.panel_label(axw, "b")
+    axd.text(0.03, 0.88, "dry O$_2$, " + ps.setname("icf_massoud"), transform=axd.transAxes, fontsize=7, va="top")
+    axw.text(0.03, 0.88, "wet, " + ps.setname("icf"), transform=axw.transAxes, fontsize=7, va="top")
+    axw.plot([], [], color="black", ls=DOTTED, lw=ps.LW)
+    axw.text(0.97, 0.05, "dotted: " + EXTRAP_LABEL, transform=axw.transAxes, fontsize=7, ha="right", va="bottom")
+    fig.tight_layout(w_pad=0.6)
+    fig.canvas.draw()
+    for ax, pts_ in ends.items():              # temperature written at the right end of each line
+        end_labels(ax, 1000.0, [(y, f"{T:.0f} " + DEGC, c) for y, c, T in pts_])
     finish(fig, outdir, stem)
     return stem, caption, source, nums
 
@@ -454,10 +552,10 @@ def fig08(outdir):
         B, _, A = rate_constants(T, "wet")
         Z[i] = dg_thickness_analytic(t_soak, B, A, x_init_um=x0)
     fig, ax = plt.subplots(figsize=ps.figsize(ps.ONEHALF, 0.68))
-    pm = ax.pcolormesh(t_soak, T_soak, Z, cmap="viridis", shading="auto", norm=LogNorm(vmin=Z.min(), vmax=Z.max()),
+    pm = ax.pcolormesh(t_soak, T_soak, Z, cmap=ps.CMAP, shading="auto", norm=LogNorm(vmin=Z.min(), vmax=Z.max()),
                        rasterized=True)
     levels = [0.01, 0.05, 0.2, 0.5, 1.0, 2.0]
-    cs = ax.contour(t_soak, T_soak, Z, colors="white", linewidths=0.6, levels=levels)
+    cs = ax.contour(t_soak, T_soak, Z, colors="white", linewidths=ps.LW_THIN, levels=levels)
     ax.clabel(cs, fmt=lambda v: f"{v * 1e3:.0f} nm" if v < 1 else f"{v:g} " + UM, fontsize=7)
     ax.axhspan(800.0, WET_TABLE_VALID_MIN_C, facecolor="none", edgecolor="white", hatch="////", lw=0, alpha=0.5)
     ax.text(560.0, 0.5 * (800.0 + WET_TABLE_VALID_MIN_C), "wet table extrapolated", color="white", fontsize=7,
@@ -469,7 +567,7 @@ def fig08(outdir):
     wet = next(s for s in segs if s.ambient == "wet")
     T0, t0 = wet.temp_start_c, wet.duration_min
     x_nom = run_recipe(EXAMPLE)["final_um"]
-    ax.plot(t0, T0, "o", ms=5, mfc="white", mec="black", mew=0.9)
+    ax.plot(t0, T0, "o", ms=5, mfc="white", mec="black", mew=0.7)
     ax.annotate("example recipe", (t0, T0), xytext=(6, -6), textcoords="offset points", ha="left", va="top",
                 color="white", fontsize=8)
     ax.tick_params(which="both", color="white")
@@ -507,23 +605,28 @@ def fig09(outdir):
                                segments=segs, rng=np.random.default_rng(seed))
         runs.append((name, plot_label, np.asarray(s) / A_TO_UM, capability(s, target, 0.02)))
     lsl, usl = runs[0][3]["lsl"] / A_TO_UM, runs[0][3]["usl"] / A_TO_UM
-    lo, hi = lsl - 0.35 * (usl - lsl), usl + 0.35 * (usl - lsl)
+    lo, hi = lsl - 0.35 * (usl - lsl), usl + 0.7 * (usl - lsl)
     bins = np.linspace(lo, hi, 70)
     nums = {"target um": target}
-    fig, axes = plt.subplots(3, 1, figsize=(ps.ONEHALF, 4.4), sharex=True)
+    fig, axes = plt.subplots(3, 1, figsize=(ps.ONEHALF, 3.6), sharex=True)
     for k, (ax, (name, plot_label, s, cap), c) in enumerate(zip(axes, runs, (RED, AMBER, TEAL))):
-        ax.hist(s, bins=bins, color=c, alpha=0.35, ec="white", lw=0.2)
+        ax.hist(s, bins=bins, color=ps.tint(c, 0.28), lw=0)
+        ax.hist(s, bins=bins, histtype="step", color=c, lw=ps.LW_THIN)
         xs = np.linspace(lo, hi, 400)
         mu, sd = cap["mean"] / A_TO_UM, cap["sigma"] / A_TO_UM
-        fit, = ax.plot(xs, s.size * (bins[1] - bins[0]) * norm.pdf(xs, mu, sd), color=c,
-                       label=plot_label + r", $C_\mathrm{pk} = " + f"{cap['cpk']:.2f}$")
-        lim = None
+        ax.plot(xs, s.size * (bins[1] - bins[0]) * norm.pdf(xs, mu, sd), color=c, lw=ps.LW)
         for v in (lsl, usl):
-            lim = ax.axvline(v, color="black", ls=DASHED, lw=0.8, label=r"spec limits, $\pm 2\,\%$")
+            ax.axvline(v, color="black", ls=DASHED, lw=ps.LW_THIN)
         ax.set_xlim(lo, hi)
-        ax.set_ylim(0.0, ax.get_ylim()[1] * 1.6)
+        ax.set_ylim(0.0, ax.get_ylim()[1] * 1.3)
         ax.set_ylabel("Count")
-        frame_legend(ax, handles=[fit, lim] if k == 0 else [fit], loc="upper center")
+        ax.text(0.97, 0.9, ps.text(plot_label) if k else ps.text(plot_label), transform=ax.transAxes, ha="right",
+                va="top", fontsize=7.5)
+        ax.text(0.97, 0.72, r"$C_\mathrm{pk} = " + f"{cap['cpk']:.2f}$", transform=ax.transAxes, ha="right",
+                va="top", color=c)
+        if k == 0:                                   # spec limits labelled once
+            ax.text(lsl, 0.5, "LSL", transform=ax.get_xaxis_transform(), ha="right", va="center", fontsize=7)
+            ax.text(usl, 0.5, "USL", transform=ax.get_xaxis_transform(), ha="left", va="center", fontsize=7)
         ps.panel_label(ax, "abc"[k])
         nums[f"{name} Cpk"] = cap["cpk"]
         nums[f"{name} sigma A"] = sd
@@ -562,26 +665,26 @@ def cpk_scenarios(sigmas=CPK_SIGMAS, n=20000):
 
 def fig10(outdir):
     stem = "fig10_cpk_vs_temperature_sigma"
-    caption = "Cpk against furnace temperature sigma, both Monte Carlo scenarios"
+    caption = "Cpk against furnace temperature sigma; A = whole recipe, B = isothermal soak"
     source = ("Wet 1000 °C, 150 min, (100), set icf; N = 20 000 per point, fixed seeds. All sigmas and specs are "
               "assumptions (D-11); 1.33 and 1.67 are common industry thresholds.")
     res, nom_a, nom_b = cpk_scenarios()
     fig, ax = plt.subplots(figsize=ps.figsize(ps.ONEHALF, 0.62))
+    ends = []
     for (scen, sig_p), cpk in res.items():
         c = BLUE if scen == "A" else RED
-        name = "A_whole_recipe" if scen == "A" else "B_isothermal_soak"
-        lab = ps.setname(name) + r", $\sigma_P = " + f"{100 * sig_p:g}" + r"\,\%$"
-        ax.plot(CPK_SIGMAS, cpk, color=c, ls=SOLID if sig_p == 0.01 else DASHED, label=lab)
+        ax.plot(CPK_SIGMAS, cpk, color=c, ls=SOLID if sig_p == 0.01 else DASHED, lw=ps.LW)
+        ends.append((cpk[-1], scen + r", $\sigma_P = " + f"{100 * sig_p:g}" + r"\,\%$", c))
     for y in (1.33, 1.67):
-        ax.axhline(y, color=GREY, ls=DOTTED, lw=0.8)
+        ax.axhline(y, color=GREY, ls=DOTTED, lw=ps.LW_THIN)
         ax.text(2.97, y + 0.03, f"{y}", ha="right", va="bottom", fontsize=7)
-    ax.set_xlim(0.0, 3.05)
+    ax.set_xlim(0.0, 4.1)
     ax.set_xticks(np.arange(0.5, 3.01, 0.5))
     ax.set_ylim(0.0, None)
     ax.set_xlabel(r"Furnace temperature sigma $\sigma_T$ (" + DEGC + ")")
     ax.set_ylabel(r"Process capability $C_\mathrm{pk}$")
-    frame_legend(ax, loc="upper right", bbox_to_anchor=(1.0, 0.92))
     fig.tight_layout()
+    end_labels(ax, CPK_SIGMAS[-1], ends, dx=5.0, gap=10.0, fontsize=7.5)
     finish(fig, outdir, stem)
     nums = {f"Cpk {s} sigmaP {100 * p:g}%": v for (s, p), v in res.items()}
     nums["sigma_T grid C"] = CPK_SIGMAS
@@ -609,12 +712,12 @@ def fig11(outdir):
     labels = [tornado_label(k) for k, _ in items]
     vals = np.array([v for _, v in items])
     fig, ax = plt.subplots(figsize=ps.figsize(ps.ONEHALF, 0.46))
-    ax.barh(labels, vals, height=0.55, color=[BLUE if v >= 0 else RED for v in vals], edgecolor="black", lw=0.4)
+    ax.barh(labels, vals, height=0.5, color=BLUE, lw=0)
     span = float(np.max(np.abs(vals)))
     for y, v in enumerate(vals):
         ax.text(v + (0.02 if v >= 0 else -0.02) * span, y, f"{v:+.1f}", va="center",
                 ha="left" if v >= 0 else "right", fontsize=7)
-    ax.axvline(0.0, color="black", lw=0.6)
+    ax.axvline(0.0, color="black", lw=ps.LW_THIN)
     ax.set_xlim(min(0.0, vals.min()) - 0.05 * span, max(0.0, vals.max()) + 0.15 * span)
     ax.tick_params(axis="y", which="both", left=False, right=False)
     ax.set_xlabel(r"Shift in final oxide thickness $\Delta x_\mathrm{ox}$ (" + ANG + ")")
@@ -650,8 +753,8 @@ def fig12(outdir):
     axl.set_ylim(0.0, 18.0)
     axl.set_xlabel(r"Oxidation time $t$ (min)")
     axl.set_ylabel(r"Supersaturation $\langle C_I\rangle/C_I^*$")
-    frame_legend(axl, loc="lower right")
     ps.panel_label(axl, "a", x=0.88)
+    clear_legend(axl, None, candidates=("upper left", "lower right", "center right", "upper center"), fontsize=7.5)
 
     tt = np.linspace(5.0, 60.0, 16)
     for sp, T, c, ls, sym in OED_SPECIES:
@@ -661,7 +764,7 @@ def fig12(outdir):
         meas = np.array([(t, d) for t, d, _ in oedm.TABLE_I[(sp, T)]])
         axr.plot(meas[:, 0], meas[:, 1], marker="o", color=c, **ps.DATA_MARKER)
         nums[f"<D/D*> {sp} {T:g} C 60 min ({thin})"] = oedm.average_enhancement(sp, 60.0, T, thin_set=thin)
-    axr.axhline(1.0, color=GREY, lw=0.6, ls=DOTTED)
+    axr.axhline(1.0, color=GREY, lw=ps.LW_THIN, ls=DOTTED)
     axr.set_yscale("log")
     axr.set_xlim(0.0, 62.0)
     axr.set_ylim(0.2, 60.0)
@@ -669,8 +772,8 @@ def fig12(outdir):
     axr.set_ylabel(r"Diffusivity ratio $\langle D_A\rangle/D_A^*$")
     handles, _ = axr.get_legend_handles_labels()
     handles.append(Line2D([], [], marker="o", color="black", label="AM82 Table I", **ps.DATA_MARKER))
-    frame_legend(axr, handles=handles, loc="upper right", fontsize=7)
     ps.panel_label(axr, "b")
+    clear_legend(axr, handles, candidates=("upper right", "upper left", "lower right", "lower left"), fontsize=7)
     fig.tight_layout()
     finish(fig, outdir, stem)
     return stem, caption, source, nums

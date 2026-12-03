@@ -121,8 +121,8 @@ eq 6.20 and pressure by eqs 6.18 and 6.19. The package has the closed form x(t) 
 **Figure 1.** (a) Parabolic constant B and (b) linear constant B/A against 1000/T for every named Deal-Grove set, on
 (100) silicon at 1 atm. The sets are `icf` (ICF Table 6-1), the `pdg2000` rows (PDG Table 6.2, web draft),
 `massoud_1985` (Massoud 1985 Table III nodes) and `massoud_1985_fit` (its Arrhenius fits), the last two over 800 to
-1000 °C only. The dry ICF and PDG rows coincide and the PDG wet rows lie below ICF; the grey band marks where the wet
-table is an extrapolation. [PDF](docs/figures/fig01_arrhenius_rate_constants.pdf)
+1000 °C only. Each set has its own colour; solid lines are dry and dashed lines wet. The dry ICF and PDG rows
+coincide and the PDG wet rows lie below ICF; the grey band marks where the wet table is an extrapolation. [PDF](docs/figures/fig01_arrhenius_rate_constants.pdf)
 
 ![ODE against closed form](docs/figures/fig02_kinetics_and_validation.png)
 
@@ -135,7 +135,7 @@ curve on log axes with its linear (slope 1) and parabolic (slope 1/2) limits, wh
 
 **Figure 3.** (a) Oxide thickness after 60 min against temperature for `icf` (ICF Table 6-1) and the PDG sets
 `pdg2000`, `pdg2000_h2o` and `pdg2000_wet_o2` (PDG Table 6.2, web draft), from the closed form with no thin term,
-(100), 1 atm and a bare start. (b) Each PDG set's difference from `icf`. The dry sets agree to 0.16 % or better,
+(100), 1 atm and a bare start. (b) Each PDG set's difference from `icf`. Colour marks the set, solid lines are dry and dashed lines wet. The dry sets agree to 0.16 % or better,
 `pdg2000_h2o` is 4 to 8 % thinner, and `pdg2000_wet_o2` (95 °C bubbler) is 10 to 49 % thinner, most at low
 temperature. [PDF](docs/figures/fig03_parameter_set_deltas.pdf)
 
@@ -184,15 +184,15 @@ the parameter sets. `run_recipe` validates the file, integrates the growth step 
 ![Example furnace recipe](docs/figures/fig06_furnace_recipe.png)
 
 **Figure 6.** (a) Temperature and (b) oxide thickness through `examples/example_wet_1000C.yaml`, an illustrative
-recipe, with each step shaded by its ambient. The sets are dry `icf`, wet `icf` and thin `icf_massoud` (cross-source,
+recipe, with each step shaded by its ambient and named at the top of its band. The sets are dry `icf`, wet `icf` and thin `icf_massoud` (cross-source,
 D-4), on (100) silicon at 1 atm. The dry ramp grows 10.8 nm and the wet soak 729.8 nm, for 740.6 nm in total.
 [PDF](docs/figures/fig06_furnace_recipe.pdf)
 
 ![Design chart](docs/figures/fig07_design_chart.png)
 
-**Figure 7.** Oxide thickness against time from 800 to 1200 °C on (100) silicon at 1 atm from a bare start. Solid
-lines are dry growth with `icf_massoud` (ICF B and B/A with the Massoud 1985 C2 term); dashed lines are wet growth
-with `icf` (ICF Table 6-1). Wet growth at 800 °C is an extrapolation and is drawn dotted.
+**Figure 7.** Oxide thickness against time from 800 to 1200 °C on (100) silicon at 1 atm from a bare start, (a) dry
+with `icf_massoud` (ICF B and B/A with the Massoud 1985 C2 term) and (b) wet with `icf` (ICF Table 6-1). Each
+temperature is written at the end of its line. Wet growth at 800 °C is an extrapolation and is drawn dotted.
 [PDF](docs/figures/fig07_design_chart.pdf)
 
 ![Recipe design map](docs/figures/fig08_recipe_design_map.png)
@@ -212,14 +212,15 @@ assumptions (DECISIONS D-11).
 ![Scenario A histograms](docs/figures/fig09_monte_carlo_cpk.png)
 
 **Figure 9.** Final thickness distributions for scenario `A_whole_recipe` on `examples/example_wet_1000C.yaml`, wet set
-`icf`, 20 000 runs per panel with seeds 1 to 3, against spec limits of ±2 %. Panel (a) is the baseline tool (Cpk
+`icf`, 20 000 runs per panel with seeds 1 to 3, against spec limits of ±2 %. The thin vertical lines are the spec limits (LSL, USL), the curves are fitted normal distributions, and each
+panel gives its Cpk. Panel (a) is the baseline tool (Cpk
 0.64), (b) adds pressure feed-forward (0.78) and (c) also tightens the temperature sigma to 0.5 °C (1.90). The
 sigmas and the spec are assumptions (D-11). [PDF](docs/figures/fig09_monte_carlo_cpk.pdf)
 
 ![Cpk against temperature sigma](docs/figures/fig10_cpk_vs_temperature_sigma.png)
 
-**Figure 10.** Cpk of both scenarios against the furnace temperature sigma, at 1 % (solid) and 0.1 % (dashed)
-pressure sigma, for a wet 150 min soak at 1000 °C on (100) silicon with set `icf`; 20 000 runs per point with fixed
+**Figure 10.** Cpk of scenario A (whole recipe, blue) and scenario B (isothermal soak, red) against the furnace
+temperature sigma, at 1 % (solid) and 0.1 % (dashed) pressure sigma, for a wet 150 min soak at 1000 °C on (100) silicon with set `icf`; 20 000 runs per point with fixed
 seeds. The dotted lines mark 1.33 and 1.67, common industry thresholds. Without feed-forward neither scenario reaches
 1.33, and scenario B gives 0.47 at 3 °C. All sigmas and specs are assumptions (D-11).
 [PDF](docs/figures/fig10_cpk_vs_temperature_sigma.pdf)
