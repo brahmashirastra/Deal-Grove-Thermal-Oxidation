@@ -83,8 +83,6 @@ def test_am82_table_i_supersaturation():
     """AM82 Table I, average interstitial supersaturation, within 15 percent
     across four elements and 5 to 60 minutes."""
     for (sp, T), rows in oed.TABLE_I.items():
-        if sp == "boron":
-            continue                      # shares the 1000 C column with P
         for t_min, _, want in rows:
             got = oed.average_supersaturation(t_min, T)
             assert got == pytest.approx(want, rel=0.15)
@@ -183,3 +181,16 @@ def test_bias_separates_cp_and_cpk():
         tgt)
     assert centred["cp"] - centred["cpk"] < 0.05
     assert offset["cp"] - offset["cpk"] > 0.15
+
+
+def test_inputs_outside_the_sources_are_refused():
+    """README promise: inputs outside the sources' range are refused, not extrapolated (R1 report, 2026-12-04)."""
+    from oxidation_kinetics import RefusalError
+    from oxidation_kinetics.thin import simulate_isothermal
+    for temp_c in (650.0, 1250.0, 1500.0):
+        with pytest.raises(RefusalError, match="700-1200"):
+            simulate_isothermal(60.0, temp_c, "dry", thin_set="none")
+    with pytest.raises(RefusalError, match="positive"):
+        simulate_isothermal(-5.0, 1000.0, "dry")
+    with pytest.raises(RefusalError, match="zero or positive"):
+        simulate_isothermal(60.0, 1000.0, "dry", x_init_um=-0.01)

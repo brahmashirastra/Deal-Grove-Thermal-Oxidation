@@ -1,7 +1,9 @@
 """O5 thin-regime benchmark against eye-read points of massoud1987 Fig. 5 (specs/O5_thin_benchmark.md).
 
-The only physics benchmark of the thin regime. Tolerance class T5 (design choice, D-3): the default pairing
-`massoud_1985` within 4 % of every eye-read point (worst found 3.2 %, tcad-plan figures/src/massoud_pairing.py);
+The only physics benchmark of the thin regime. The start thickness is the printed native oxide, 10-15 A
+(massoud1987 p.3416), run at both ends. Each point must lie within the model band over that range, widened by
+the T5 model tolerance (4 %, D-3) and the +/-5 A reading uncertainty added in quadrature. `massoud_1985` was
+fitted by Massoud to these same runs, so this is a consistency check, not an independent validation;
 the cross-source `icf_massoud` pairing is recorded as low by 4-25 % at every point (direction row, not a pass of
 that pairing). Points are eye-read, not digitised (C-01)."""
 from pathlib import Path
@@ -13,6 +15,12 @@ from oxidation_kinetics.thin import simulate_isothermal
 
 DATA = yaml.safe_load((Path(__file__).parent / "data" / "massoud1987_fig5_eyeread.yaml").read_text(encoding="utf-8"))
 X0_UM = DATA["x0_A"] * 1e-4
+X0_RANGE_UM = [x * 1e-4 for x in DATA["x0_range_A"]]
+READ_A = DATA["uncertainty_A"]
+
+
+def thickness_A(t, tc, x0_um, thin_set):
+    return simulate_isothermal(t, tc, "dry", x_init_um=x0_um, thin_set=thin_set, n_pts=2)[1][-1] * 1e4
 
 
 def deviations(tc, thin_set):
@@ -29,8 +37,13 @@ def deviations(tc, thin_set):
 @pytest.mark.eyeread
 @pytest.mark.parametrize("tc", [800, 900, 1000])
 def test_fig5_massoud_1985(tc):
-    dev = deviations(tc, "massoud_1985")
-    assert max(abs(d) for d in dev) <= 0.04, [f"{d:+.1%}" for d in dev]
+    misses = []
+    for t, x in DATA["points"][tc]:
+        lo, hi = (thickness_A(t, tc, x0, "massoud_1985") for x0 in X0_RANGE_UM)
+        tol = (READ_A ** 2 + (0.04 * x) ** 2) ** 0.5
+        if not lo - tol <= x <= hi + tol:
+            misses.append((t, x, round(lo, 1), round(hi, 1), round(tol, 1)))
+    assert not misses, misses
 
 
 @pytest.mark.eyeread
