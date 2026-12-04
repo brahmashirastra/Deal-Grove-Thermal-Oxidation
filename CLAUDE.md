@@ -15,6 +15,10 @@ Work rules
 - `specs/` holds one spec per module (see `specs/README.md`); implement only specs with `Status: accepted`.
 - No spec yet for a milestone: the first task is to draft it (`Status: draft`) from its Vol I chapter and ch05 rows. It becomes `accepted` only when every benchmark row has a source (Vol I ch06) and the maintainer sets it; no code before that.
 - `DECISIONS.md` is append-only (D-n entries); `PROVENANCE.md` traces every number.
+- Tests: an expectation cites a printed source or an independent derivation (PROVENANCE.md), never the code's current output or a value tuned until the test passes.
+- Numbers: every number in a report, README or caption comes with the command that reproduces it. New inputs and outputs get a physical-limit check (temperature below the Si melting point; dose, time and thickness not negative).
+- Handoffs: a value sent to another suite repo carries its units and the convention or parameter set it was made with; the receiver refuses a mismatch.
+- Shared constants: a value both process repos use comes from one row of tcad-plan's `constants/constants.csv` and cites its id; no local copies.
 - Public repo: nothing personal in any file or commit.
 
 Run tests: `pip install -e ".[dev]" && ruff check . && pytest -q`; also `python scripts/legacy/oed.py` and `python scripts/legacy/deal_grove_oxidation.py` (v1 report, diffed in CI). Find code: `python3 .agent/tools/ctx.py "<task>"`.
