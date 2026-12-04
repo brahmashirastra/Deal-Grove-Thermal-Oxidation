@@ -290,6 +290,26 @@ figure and diffs the figure report against `tests/data/figures_report_expected.t
 compared), and it rebuilds the demos. Figures use LaTeX when it is installed (`PAPERSTYLE_USETEX=0` turns it off); the
 report is the same either way. The three HDF5 tests skip when h5py is missing.
 
+## Checked numbers, units and uncertainty
+
+Every constant the model uses has a record saying where it was printed: the paper or book, the page, the table cell,
+the text exactly as printed and its units. `python scripts/check_provenance.py --list` rebuilds each chain from that
+text to the value the code uses, converting units with pint, and lists every number that is untraced, mismatched,
+unverified or disputed. The test suite fails if a new problem appears.
+
+The functions in `oxidation_kinetics.typed` take and return quantities with units, so `Q_(1273.15, "K")` and
+`Q_(1000, "degC")` give the same oxide and a bare number or a length in place of a time is refused:
+
+```python
+from oxidation_kinetics.typed import thickness
+from oxidation_kinetics.units import Q_
+thickness(Q_(1, "h"), Q_(1000, "degC"), "dry").to("nm")     # 38.6 nm
+```
+
+`oxidation_kinetics.uncertainty.dg_thickness` carries the uncertainty each source prints into the result and names
+the inputs whose source prints none. The model equations and their limits are re-derived with SymPy in
+`tests/derivations/`, without importing the package, and compared with it in `tests/test_derivations_vs_code.py`.
+
 ## Provenance, decisions and the suite
 
 [`PROVENANCE.md`](PROVENANCE.md) gives the source of every constant with its status word.

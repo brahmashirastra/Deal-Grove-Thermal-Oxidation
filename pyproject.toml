@@ -17,14 +17,14 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Physics",
 ]
-dependencies = ["numpy>=2.0", "scipy>=1.10", "pyyaml>=6.0", "jsonschema>=4.18"]
+dependencies = ["numpy>=2.0", "scipy>=1.10", "pyyaml>=6.0", "jsonschema>=4.18", "pint>=0.23"]
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.6"]
 export = ["h5py>=3.8"]
 interactive = ["matplotlib>=3.6", "ipywidgets>=8"]
 all = ["oxidation-kinetics-sim[plot,export,interactive]"]
-dev = ["oxidation-kinetics-sim[all]", "pytest>=7", "ruff>=0.5"]
+dev = ["oxidation-kinetics-sim[all]", "pytest>=7", "ruff>=0.5", "sympy>=1.12"]
 
 [project.urls]
 Repository = "https://github.com/brahmashirastra/deal-grove-thermal-oxidation"

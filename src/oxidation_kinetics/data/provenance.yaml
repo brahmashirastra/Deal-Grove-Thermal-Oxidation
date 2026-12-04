@@ -1,0 +1,2316 @@
+# Provenance records (rigor layer R1). One record per number or table; checked by scripts/check_provenance.py.
+# Source fields of records with `registry` ids are filled by tcad-plan tools/provenance_sync.py.
+# Spec: specs/R1_rigor_layer.md. Status words as in the tcad-coding-assistant contract.
+schema: provenance/1
+scan:
+  python_exclude:
+  - paperstyle.py
+  - interactive.py
+  - units.py
+  - provenance.py
+  - uncertainty.py
+  - typed.py
+  yaml:
+  - data/oxidation_dg.yaml
+  - data/massoud.yaml
+  - data/oed.yaml
+records:
+- site: data/oxidation_dg.yaml#/dry/icf/B0
+  quantity: ICF dry B prefactor C1
+  code_units: um**2/min
+  registry: ox.icf.dry.B_pre
+  printed:
+    text: '12.87'
+    units: um**2/min
+    transcribed_from: plummer2023icf PDF p.264, page image read in the R1 provenance pass, 2026-12-04
+  runtime:
+  - path: kinetics:ARRHENIUS/dry/B0
+    units: um**2/min
+  uncertainty: &id001
+    status: not_stated
+    checked: 'plummer2023icf PDF p.264 (Table 6-1, book p.252): no uncertainty printed with the value'
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 264
+    locator: ICF Table 6-1 (book p.252)
+  status: verified in print
+  verified_by:
+    ref: VR#1
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.icf.dry.B_pre)
+  conflicts:
+  - C-26
+  - C-40
+- site: data/oxidation_dg.yaml#/dry/icf/EaB
+  quantity: ICF dry B activation energy E1
+  code_units: eV
+  registry: ox.icf.dry.B_Ea
+  printed:
+    text: '1.23'
+    units: eV
+    transcribed_from: plummer2023icf PDF p.264, page image read in the R1 provenance pass, 2026-12-04
+  runtime:
+  - path: kinetics:ARRHENIUS/dry/EaB
+    units: eV
+  uncertainty: *id001
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 264
+    locator: ICF Table 6-1 (book p.252)
+  status: verified in print
+  verified_by:
+    ref: VR#1
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.icf.dry.B_Ea)
+  conflicts:
+  - C-26
+  - C-40
+- site: data/oxidation_dg.yaml#/dry/icf/BA0
+  quantity: ICF dry B/A prefactor C2 (111)
+  code_units: um/min
+  registry: ox.icf.dry.BA_pre
+  printed:
+    text: 1.04 × 10^5
+    units: um/min
+    transcribed_from: plummer2023icf PDF p.264, page image read in the R1 provenance pass, 2026-12-04
+  runtime:
+  - path: kinetics:ARRHENIUS/dry/BA0
+    units: um/min
+  uncertainty: *id001
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 264
+    locator: ICF Table 6-1 (book p.252)
+  status: verified in print
+  verified_by:
+    ref: VR#1
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.icf.dry.BA_pre)
+  conflicts:
+  - C-26
+  - C-40
+- site: data/oxidation_dg.yaml#/dry/icf/EaBA
+  quantity: ICF dry B/A activation energy E2
+  code_units: eV
+  registry: ox.icf.dry.BA_Ea
+  printed:
+    text: '2.0'
+    units: eV
+    transcribed_from: plummer2023icf PDF p.264, page image read in the R1 provenance pass, 2026-12-04
+  runtime:
+  - path: kinetics:ARRHENIUS/dry/EaBA
+    units: eV
+  uncertainty: *id001
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 264
+    locator: ICF Table 6-1 (book p.252)
+  status: verified in print
+  verified_by:
+    ref: VR#1
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.icf.dry.BA_Ea)
+  conflicts:
+  - C-26
+  - C-40
+- site: data/oxidation_dg.yaml#/wet/icf/B0
+  quantity: ICF wet B prefactor C1
+  code_units: um**2/min
+  registry: ox.icf.wet.B_pre
+  printed:
+    text: '7.0'
+    units: um**2/min
+    transcribed_from: plummer2023icf PDF p.264, page image read in the R1 provenance pass, 2026-12-04
+  runtime:
+  - path: kinetics:ARRHENIUS/wet/B0
+    units: um**2/min
+  uncertainty: *id001
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 264
+    locator: ICF Table 6-1 (book p.252)
+  status: verified in print
+  verified_by:
+    ref: VR#1
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.icf.wet.B_pre)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/wet/icf/EaB
+  quantity: ICF wet B activation energy E1
+  code_units: eV
+  registry: ox.icf.wet.B_Ea
+  printed:
+    text: '0.78'
+    units: eV
+    transcribed_from: plummer2023icf PDF p.264, page image read in the R1 provenance pass, 2026-12-04
+  runtime:
+  - path: kinetics:ARRHENIUS/wet/EaB
+    units: eV
+  uncertainty: *id001
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 264
+    locator: ICF Table 6-1 (book p.252)
+  status: verified in print
+  verified_by:
+    ref: VR#1
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.icf.wet.B_Ea)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/wet/icf/BA0
+  quantity: ICF wet B/A prefactor C2 (111)
+  code_units: um/min
+  registry: ox.icf.wet.BA_pre
+  printed:
+    text: 2.95 × 10^6
+    units: um/min
+    transcribed_from: plummer2023icf PDF p.264, page image read in the R1 provenance pass, 2026-12-04
+  runtime:
+  - path: kinetics:ARRHENIUS/wet/BA0
+    units: um/min
+  uncertainty: *id001
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 264
+    locator: ICF Table 6-1 (book p.252)
+  status: verified in print
+  verified_by:
+    ref: VR#1
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.icf.wet.BA_pre)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/wet/icf/EaBA
+  quantity: ICF wet B/A activation energy E2
+  code_units: eV
+  registry: ox.icf.wet.BA_Ea
+  printed:
+    text: '2.05'
+    units: eV
+    transcribed_from: plummer2023icf PDF p.264, page image read in the R1 provenance pass, 2026-12-04
+  runtime:
+  - path: kinetics:ARRHENIUS/wet/EaBA
+    units: eV
+  uncertainty: *id001
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 264
+    locator: ICF Table 6-1 (book p.252)
+  status: verified in print
+  verified_by:
+    ref: VR#1
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.icf.wet.BA_Ea)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/dry/pdg2000/B0
+  quantity: PDG 2000 pdg2000 B prefactor C1
+  code_units: um**2/h
+  registry: ox.pdg.dry.B_pre
+  runtime:
+  - path: paramdata:dg_set(dry,pdg2000)/B0
+    units: um**2/min
+  uncertainty: &id002
+    status: not_read
+  source:
+    key: plummer2000vlsi
+    citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
+      Modeling, Prentice Hall (2000)'
+    isbn: 0-13-085037-3
+    page_pdf: 300
+    locator: PDG Table 6.2 (web draft dated 1999)
+  printed:
+    units: um^2/h
+    text: 7.72e2
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#13
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.pdg.dry.B_pre)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/dry/pdg2000/EaB
+  quantity: PDG 2000 pdg2000 B activation energy E1
+  code_units: eV
+  registry: ox.pdg.dry.B_Ea
+  runtime:
+  - path: paramdata:dg_set(dry,pdg2000)/EaB
+    units: eV
+  uncertainty: *id002
+  source:
+    key: plummer2000vlsi
+    citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
+      Modeling, Prentice Hall (2000)'
+    isbn: 0-13-085037-3
+    page_pdf: 300
+    locator: PDG Table 6.2 (web draft dated 1999)
+  printed:
+    units: eV
+    text: '1.23'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#13
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.pdg.dry.B_Ea)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/dry/pdg2000/BA0
+  quantity: PDG 2000 pdg2000 B/A prefactor C2 (111)
+  code_units: um/h
+  registry: ox.pdg.dry.BA_pre
+  runtime:
+  - path: paramdata:dg_set(dry,pdg2000)/BA0
+    units: um/min
+  uncertainty: *id002
+  source:
+    key: plummer2000vlsi
+    citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
+      Modeling, Prentice Hall (2000)'
+    isbn: 0-13-085037-3
+    page_pdf: 300
+    locator: PDG Table 6.2 (web draft dated 1999)
+  printed:
+    units: um/h
+    text: 6.23e6
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#13
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.pdg.dry.BA_pre)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/dry/pdg2000/EaBA
+  quantity: PDG 2000 pdg2000 B/A activation energy E2
+  code_units: eV
+  registry: ox.pdg.dry.BA_Ea
+  runtime:
+  - path: paramdata:dg_set(dry,pdg2000)/EaBA
+    units: eV
+  uncertainty: *id002
+  source:
+    key: plummer2000vlsi
+    citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
+      Modeling, Prentice Hall (2000)'
+    isbn: 0-13-085037-3
+    page_pdf: 300
+    locator: PDG Table 6.2 (web draft dated 1999)
+  printed:
+    units: eV
+    text: '2.0'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#13
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.pdg.dry.BA_Ea)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/wet/pdg2000_h2o/B0
+  quantity: PDG 2000 pdg2000_h2o B prefactor C1
+  code_units: um**2/h
+  registry: ox.pdg.h2o.B_pre
+  runtime:
+  - path: paramdata:dg_set(wet,pdg2000_h2o)/B0
+    units: um**2/min
+  uncertainty: *id002
+  source:
+    key: plummer2000vlsi
+    citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
+      Modeling, Prentice Hall (2000)'
+    isbn: 0-13-085037-3
+    page_pdf: 300
+    locator: PDG Table 6.2 (web draft dated 1999)
+  printed:
+    units: um^2/h
+    text: 3.86e2
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#13
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.pdg.h2o.B_pre)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/wet/pdg2000_h2o/EaB
+  quantity: PDG 2000 pdg2000_h2o B activation energy E1
+  code_units: eV
+  registry: ox.pdg.h2o.B_Ea
+  runtime:
+  - path: paramdata:dg_set(wet,pdg2000_h2o)/EaB
+    units: eV
+  uncertainty: *id002
+  source:
+    key: plummer2000vlsi
+    citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
+      Modeling, Prentice Hall (2000)'
+    isbn: 0-13-085037-3
+    page_pdf: 300
+    locator: PDG Table 6.2 (web draft dated 1999)
+  printed:
+    units: eV
+    text: '0.78'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#13
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.pdg.h2o.B_Ea)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/wet/pdg2000_h2o/BA0
+  quantity: PDG 2000 pdg2000_h2o B/A prefactor C2 (111)
+  code_units: um/h
+  registry: ox.pdg.h2o.BA_pre
+  runtime:
+  - path: paramdata:dg_set(wet,pdg2000_h2o)/BA0
+    units: um/min
+  uncertainty: *id002
+  source:
+    key: plummer2000vlsi
+    citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
+      Modeling, Prentice Hall (2000)'
+    isbn: 0-13-085037-3
+    page_pdf: 300
+    locator: PDG Table 6.2 (web draft dated 1999)
+  printed:
+    units: um/h
+    text: 1.63e8
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#13
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.pdg.h2o.BA_pre)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/wet/pdg2000_h2o/EaBA
+  quantity: PDG 2000 pdg2000_h2o B/A activation energy E2
+  code_units: eV
+  registry: ox.pdg.h2o.BA_Ea
+  runtime:
+  - path: paramdata:dg_set(wet,pdg2000_h2o)/EaBA
+    units: eV
+  uncertainty: *id002
+  source:
+    key: plummer2000vlsi
+    citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
+      Modeling, Prentice Hall (2000)'
+    isbn: 0-13-085037-3
+    page_pdf: 300
+    locator: PDG Table 6.2 (web draft dated 1999)
+  printed:
+    units: eV
+    text: '2.05'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#13
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.pdg.h2o.BA_Ea)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/wet/pdg2000_wet_o2/B0
+  quantity: PDG 2000 pdg2000_wet_o2 B prefactor C1
+  code_units: um**2/h
+  registry: ox.pdg.wet_o2.B_pre
+  runtime:
+  - path: paramdata:dg_set(wet,pdg2000_wet_o2)/B0
+    units: um**2/min
+  uncertainty: *id002
+  source:
+    key: plummer2000vlsi
+    citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
+      Modeling, Prentice Hall (2000)'
+    isbn: 0-13-085037-3
+    page_pdf: 300
+    locator: PDG Table 6.2 (web draft dated 1999)
+  printed:
+    units: um^2/h
+    text: 2.14e2
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VP1201
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.pdg.wet_o2.B_pre)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/wet/pdg2000_wet_o2/EaB
+  quantity: PDG 2000 pdg2000_wet_o2 B activation energy E1
+  code_units: eV
+  registry: ox.pdg.wet_o2.B_Ea
+  runtime:
+  - path: paramdata:dg_set(wet,pdg2000_wet_o2)/EaB
+    units: eV
+  uncertainty: *id002
+  source:
+    key: plummer2000vlsi
+    citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
+      Modeling, Prentice Hall (2000)'
+    isbn: 0-13-085037-3
+    page_pdf: 300
+    locator: PDG Table 6.2 (web draft dated 1999)
+  printed:
+    units: eV
+    text: '0.71'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VP1201
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.pdg.wet_o2.B_Ea)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/wet/pdg2000_wet_o2/BA0
+  quantity: PDG 2000 pdg2000_wet_o2 B/A prefactor C2 (111)
+  code_units: um/h
+  registry: ox.pdg.wet_o2.BA_pre
+  runtime:
+  - path: paramdata:dg_set(wet,pdg2000_wet_o2)/BA0
+    units: um/min
+  uncertainty: *id002
+  source:
+    key: plummer2000vlsi
+    citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
+      Modeling, Prentice Hall (2000)'
+    isbn: 0-13-085037-3
+    page_pdf: 300
+    locator: PDG Table 6.2 (web draft dated 1999)
+  printed:
+    units: um/h
+    text: 8.95e7
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VP1201
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.pdg.wet_o2.BA_pre)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/wet/pdg2000_wet_o2/EaBA
+  quantity: PDG 2000 pdg2000_wet_o2 B/A activation energy E2
+  code_units: eV
+  registry: ox.pdg.wet_o2.BA_Ea
+  runtime:
+  - path: paramdata:dg_set(wet,pdg2000_wet_o2)/EaBA
+    units: eV
+  uncertainty: *id002
+  source:
+    key: plummer2000vlsi
+    citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
+      Modeling, Prentice Hall (2000)'
+    isbn: 0-13-085037-3
+    page_pdf: 300
+    locator: PDG Table 6.2 (web draft dated 1999)
+  printed:
+    units: eV
+    text: '2.05'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VP1201
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.pdg.wet_o2.BA_Ea)
+  conflicts:
+  - C-03
+- site: data/oxidation_dg.yaml#/wet/icf/valid_min_c
+  quantity: lower temperature bound of the ICF wet set
+  code_units: degC
+  status: second-hand
+  source:
+    key: plummer2023icf
+    locator: 'ch 6 text: wet table is an extrapolation below about 900 C (page not recorded)'
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+  printed:
+    text: '900'
+    units: degC
+    transcribed_from: data/oxidation_dg.yaml comment (second-hand, C-04); not read on a page
+  conflicts:
+  - C-04
+  uncertainty: *id002
+- site: data/oxidation_dg.yaml#/orientation/ratio_111_over_100
+  quantity: (B/A)111 / (B/A)100
+  code_units: '1'
+  registry: ox.icf.orient.111_over_100
+  printed:
+    text: '1.68'
+    units: '1'
+    transcribed_from: plummer2023icf PDF p.264 Table 6-1 caption, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id001
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 264
+    locator: ICF Table 6-1 / eq 6.20
+  status: verified in print
+  verified_by:
+    ref: VR#1
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.icf.orient.111_over_100)
+- site: data/oxidation_dg.yaml#/orientation/ratio_111_over_110
+  quantity: (B/A)111 / (B/A)110
+  code_units: '1'
+  registry: ox.icf.orient.111_over_110
+  uncertainty: *id002
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 269
+    locator: ICF eq 6.20
+  printed:
+    units: '1'
+    text: '1.4'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VP1201
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.icf.orient.111_over_110)
+- site: data/oxidation_dg.yaml#/pressure/dry_BA_exponent
+  quantity: dry B/A pressure exponent
+  code_units: '1'
+  status: design choice
+  decision: D-7
+  uncertainty:
+    status: design choice
+  notes: inside ICF eq 6.19's 0.7-0.8 range
+- site: data/massoud.yaml#/range_c
+  quantity: temperature range of the Massoud dry data
+  code_units: degC
+  status: verified in print
+  source:
+    key: massoud1985a_kinetics
+    page_pdf: 7
+    locator: 'Table III caption, printed p.1750: ''800-1000°C range'''
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
+      Determination of the Kinetic Rate Constants", Journal of the Electrochemical Society 132, 1745-1753 (1985)'
+  printed:
+    cells:
+      '0': '800'
+      '1': '1000'
+    units: degC
+    transcribed_from: massoud1985a_kinetics PDF p.7, page image read in the R1 provenance pass, 2026-12-04
+  verified_by:
+    ref: R1-2026-12-04
+    method: page image read in the R1 provenance pass, 2026-12-04
+  uncertainty:
+    status: not_stated
+    checked: 'massoud1985a_kinetics PDF p.7: a range, no uncertainty'
+- site: data/massoud.yaml#/table_III/nodes/100
+  quantity: Massoud Table III B (col 0, A^2/min) and B/A (col 1, A/min), (100)
+  code_units:
+    /*/0: angstrom**2/min
+    /*/1: angstrom/min
+  registry_cells:
+    1000/0: ox.massoud.III.100.1000C.B
+    1000/1: ox.massoud.III.100.1000C.BA
+    950/0: ox.massoud.III.100.950C.B
+    950/1: ox.massoud.III.100.950C.BA
+    900/0: ox.massoud.III.100.900C.B
+    900/1: ox.massoud.III.100.900C.BA
+    850/0: ox.massoud.III.100.850C.B
+    850/1: ox.massoud.III.100.850C.BA
+    800/0: ox.massoud.III.100.800C.B
+    800/1: ox.massoud.III.100.800C.BA
+  printed:
+    cells:
+      1000/0: 28,600
+      1000/1: '8.65'
+      950/0: 12,100
+      950/1: '4.01'
+      900/0: 5,590
+      900/1: '2.08'
+      850/0: 1,890
+      850/1: '0.93'
+      800/0: '660'
+      800/1: '0.43'
+    units: as code
+    transcribed_from: massoud1985a_kinetics PDF p.7, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: &id003
+    status: not_stated
+    checked: 'massoud1985a_kinetics PDF p.7 (Table III, printed p.1750): no uncertainty printed with the value'
+  source:
+    key: massoud1985a_kinetics
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
+      Determination of the Kinetic Rate Constants", Journal of the Electrochemical Society 132, 1745-1753 (1985)'
+    page_pdf: 7
+    locator: Table III, printed p.1750
+  status: verified in print
+  verified_by:
+    ref: VP1201;VR#10
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.III.100.1000C.B
+      .. ox.massoud.III.100.800C.BA)
+  conflicts:
+  - C-26
+  - C-40
+- site: data/massoud.yaml#/table_III/nodes/111
+  quantity: Massoud Table III B (col 0, A^2/min) and B/A (col 1, A/min), (111)
+  code_units:
+    /*/0: angstrom**2/min
+    /*/1: angstrom/min
+  registry_cells:
+    1000/0: ox.massoud.III.111.1000C.B
+    1000/1: ox.massoud.III.111.1000C.BA
+    950/0: ox.massoud.III.111.950C.B
+    950/1: ox.massoud.III.111.950C.BA
+    900/0: ox.massoud.III.111.900C.B
+    900/1: ox.massoud.III.111.900C.BA
+    850/0: ox.massoud.III.111.850C.B
+    850/1: ox.massoud.III.111.850C.BA
+    800/0: ox.massoud.III.111.800C.B
+    800/1: ox.massoud.III.111.800C.BA
+  printed:
+    cells:
+      1000/0: 26,600
+      1000/1: '16.4'
+      950/0: 10,800
+      950/1: '9.91'
+      900/0: 6,500
+      900/1: '4.60'
+      850/0: 2,980
+      850/1: '2.09'
+      800/0: 1,350
+      800/1: '0.90'
+    units: as code
+    transcribed_from: massoud1985a_kinetics PDF p.7, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id003
+  source:
+    key: massoud1985a_kinetics
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
+      Determination of the Kinetic Rate Constants", Journal of the Electrochemical Society 132, 1745-1753 (1985)'
+    page_pdf: 7
+    locator: Table III, printed p.1750
+  status: verified in print
+  verified_by:
+    ref: VP1201b;VP1201c
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.III.111.1000C.B
+      .. ox.massoud.III.111.800C.BA)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/table_III/nodes/110
+  quantity: Massoud Table III B (col 0, A^2/min) and B/A (col 1, A/min), (110)
+  code_units:
+    /*/0: angstrom**2/min
+    /*/1: angstrom/min
+  registry_cells:
+    1000/0: ox.massoud.III.110.1000C.B
+    1000/1: ox.massoud.III.110.1000C.BA
+    950/0: ox.massoud.III.110.950C.B
+    950/1: ox.massoud.III.110.950C.BA
+    900/0: ox.massoud.III.110.900C.B
+    900/1: ox.massoud.III.110.900C.BA
+    850/0: ox.massoud.III.110.850C.B
+    850/1: ox.massoud.III.110.850C.BA
+    800/0: ox.massoud.III.110.800C.B
+    800/1: ox.massoud.III.110.800C.BA
+  printed:
+    cells:
+      1000/0: 14,300
+      1000/1: '25.4'
+      950/0: 6,590
+      950/1: '10.4'
+      900/0: 4,000
+      900/1: '4.61'
+      850/0: 1,840
+      850/1: '1.75'
+      800/0: '855'
+      800/1: '0.72'
+    units: as code
+    transcribed_from: massoud1985a_kinetics PDF p.7, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id003
+  source:
+    key: massoud1985a_kinetics
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
+      Determination of the Kinetic Rate Constants", Journal of the Electrochemical Society 132, 1745-1753 (1985)'
+    page_pdf: 7
+    locator: Table III, printed p.1750
+  status: verified in print
+  verified_by:
+    ref: VP1201c
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.III.110.1000C.B
+      .. ox.massoud.III.110.800C.BA)
+- site: data/massoud.yaml#/fit_1985/100/lt1000/B0
+  quantity: Massoud 1985 Arrhenius fit (100) lt1000 B0
+  code_units: angstrom**2/min
+  registry: ox.massoud.fit.100.lt1000C.B_pre
+  uncertainty: *id002
+  source:
+    key: massoud1985a_kinetics
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
+      Determination of the Kinetic Rate Constants", Journal of the Electrochemical Society 132, 1745-1753 (1985)'
+    locator: printed p.1751
+  printed:
+    units: Angstrom^2/min
+    text: 1.70e13
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#11
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.fit.100.lt1000C.B_pre)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/fit_1985/100/lt1000/EaB
+  quantity: Massoud 1985 Arrhenius fit (100) lt1000 EaB
+  code_units: eV
+  registry: ox.massoud.fit.100.lt1000C.B_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1985a_kinetics
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
+      Determination of the Kinetic Rate Constants", Journal of the Electrochemical Society 132, 1745-1753 (1985)'
+    locator: printed p.1751
+  printed:
+    units: eV
+    text: '2.22'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#11
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.fit.100.lt1000C.B_Ea)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/fit_1985/100/lt1000/BA0
+  quantity: Massoud 1985 Arrhenius fit (100) lt1000 BA0
+  code_units: angstrom/min
+  registry: ox.massoud.fit.100.lt1000C.BA_pre
+  uncertainty: *id002
+  source:
+    key: massoud1985a_kinetics
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
+      Determination of the Kinetic Rate Constants", Journal of the Electrochemical Society 132, 1745-1753 (1985)'
+    locator: printed p.1751
+  printed:
+    units: Angstrom/min
+    text: 7.35e7
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#11
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.fit.100.lt1000C.BA_pre)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/fit_1985/100/lt1000/EaBA
+  quantity: Massoud 1985 Arrhenius fit (100) lt1000 EaBA
+  code_units: eV
+  registry: ox.massoud.fit.100.lt1000C.BA_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1985a_kinetics
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
+      Determination of the Kinetic Rate Constants", Journal of the Electrochemical Society 132, 1745-1753 (1985)'
+    locator: printed p.1751
+  printed:
+    units: eV
+    text: '1.76'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#11
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.fit.100.lt1000C.BA_Ea)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/fit_1985/100/gt1000/B0
+  quantity: Massoud 1985 Arrhenius fit (100) gt1000 B0
+  code_units: angstrom**2/min
+  registry: ox.massoud.fit.100.gt1000C.B_pre
+  uncertainty: *id002
+  source:
+    key: massoud1985a_kinetics
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
+      Determination of the Kinetic Rate Constants", Journal of the Electrochemical Society 132, 1745-1753 (1985)'
+    locator: printed p.1751
+  printed:
+    units: Angstrom^2/min
+    text: 1.31e7
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#11
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.fit.100.gt1000C.B_pre)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/fit_1985/100/gt1000/EaB
+  quantity: Massoud 1985 Arrhenius fit (100) gt1000 EaB
+  code_units: eV
+  registry: ox.massoud.fit.100.gt1000C.B_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1985a_kinetics
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
+      Determination of the Kinetic Rate Constants", Journal of the Electrochemical Society 132, 1745-1753 (1985)'
+    locator: printed p.1751
+  printed:
+    units: eV
+    text: '0.68'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#11
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.fit.100.gt1000C.B_Ea)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/fit_1985/100/gt1000/BA0
+  quantity: Massoud 1985 Arrhenius fit (100) gt1000 BA0
+  code_units: angstrom/min
+  registry: ox.massoud.fit.100.gt1000C.BA_pre
+  uncertainty: *id002
+  source:
+    key: massoud1985a_kinetics
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
+      Determination of the Kinetic Rate Constants", Journal of the Electrochemical Society 132, 1745-1753 (1985)'
+    locator: printed p.1751
+  printed:
+    units: Angstrom/min
+    text: 3.53e13
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#11
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.fit.100.gt1000C.BA_pre)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/fit_1985/100/gt1000/EaBA
+  quantity: Massoud 1985 Arrhenius fit (100) gt1000 EaBA
+  code_units: eV
+  registry: ox.massoud.fit.100.gt1000C.BA_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1985a_kinetics
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
+      Determination of the Kinetic Rate Constants", Journal of the Electrochemical Society 132, 1745-1753 (1985)'
+    locator: printed p.1751
+  printed:
+    units: eV
+    text: '3.20'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#11
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.fit.100.gt1000C.BA_Ea)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/table_I_C2/100/C2_0
+  quantity: Massoud Part I C2(0) (100)
+  code_units: angstrom/min
+  registry: ox.massoud.I.100.C2_pre
+  printed:
+    text: 6.57 × 10^10
+    units: angstrom/min
+    transcribed_from: massoud1985b_part1 PDF p.5, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: &id004
+    status: not_stated
+    checked: 'massoud1985b_part1 PDF p.5 (Table I, printed p.2689): no uncertainty printed with the value'
+  source:
+    key: massoud1985b_part1
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
+      Enhancement in the Thin Regime. I. Experimental Results", Journal of the Electrochemical Society 132, 2685-2693 (1985)'
+    page_pdf: 5
+    locator: Part I Table I, printed p.2689
+  status: verified in print
+  verified_by:
+    ref: VP1201
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.I.100.C2_pre)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/table_I_C2/100/EaC2
+  quantity: Massoud Part I dE_C2 (100)
+  code_units: eV
+  registry: ox.massoud.I.100.C2_Ea
+  printed:
+    text: '2.37'
+    units: eV
+    transcribed_from: massoud1985b_part1 PDF p.5, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id004
+  source:
+    key: massoud1985b_part1
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
+      Enhancement in the Thin Regime. I. Experimental Results", Journal of the Electrochemical Society 132, 2685-2693 (1985)'
+    page_pdf: 5
+    locator: Part I Table I, printed p.2689
+  status: verified in print
+  verified_by:
+    ref: VP1201
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.I.100.C2_Ea)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/table_I_C2/100/L2
+  quantity: Massoud Part I L2 (100)
+  code_units: angstrom
+  registry: ox.massoud.I.100.L2
+  runtime:
+  - path: kinetics:MASSOUD/100/L2_um
+    units: um
+  uncertainty: *id002
+  source:
+    key: massoud1985b_part1
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
+      Enhancement in the Thin Regime. I. Experimental Results", Journal of the Electrochemical Society 132, 2685-2693 (1985)'
+    page_pdf: 4
+    locator: printed p.2688
+  printed:
+    units: Angstrom
+    text: '69'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VP1201
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.I.100.L2)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/table_I_C2/111/C2_0
+  quantity: Massoud Part I C2(0) (111)
+  code_units: angstrom/min
+  registry: ox.massoud.I.111.C2_pre
+  printed:
+    text: 5.87 × 10^10
+    units: angstrom/min
+    transcribed_from: massoud1985b_part1 PDF p.5, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id004
+  source:
+    key: massoud1985b_part1
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
+      Enhancement in the Thin Regime. I. Experimental Results", Journal of the Electrochemical Society 132, 2685-2693 (1985)'
+    page_pdf: 5
+    locator: Part I Table I, printed p.2689
+  status: verified in print
+  verified_by:
+    ref: VP1201
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.I.111.C2_pre)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/table_I_C2/111/EaC2
+  quantity: Massoud Part I dE_C2 (111)
+  code_units: eV
+  registry: ox.massoud.I.111.C2_Ea
+  printed:
+    text: '2.32'
+    units: eV
+    transcribed_from: massoud1985b_part1 PDF p.5, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id004
+  source:
+    key: massoud1985b_part1
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
+      Enhancement in the Thin Regime. I. Experimental Results", Journal of the Electrochemical Society 132, 2685-2693 (1985)'
+    page_pdf: 5
+    locator: Part I Table I, printed p.2689
+  status: verified in print
+  verified_by:
+    ref: VP1201
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.I.111.C2_Ea)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/table_I_C2/111/L2
+  quantity: Massoud Part I L2 (111)
+  code_units: angstrom
+  registry: ox.massoud.I.111.L2
+  runtime:
+  - path: kinetics:MASSOUD/111/L2_um
+    units: um
+  uncertainty: *id002
+  source:
+    key: massoud1985b_part1
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
+      Enhancement in the Thin Regime. I. Experimental Results", Journal of the Electrochemical Society 132, 2685-2693 (1985)'
+    page_pdf: 4
+    locator: printed p.2688
+  printed:
+    units: Angstrom
+    text: '78'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VP1201
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.I.111.L2)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/table_I_C2/110/C2_0
+  quantity: Massoud Part I C2(0) (110)
+  code_units: angstrom/min
+  registry: ox.massoud.I.110.C2_pre
+  printed:
+    text: 5.37 × 10^8
+    units: angstrom/min
+    transcribed_from: massoud1985b_part1 PDF p.5, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id004
+  source:
+    key: massoud1985b_part1
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
+      Enhancement in the Thin Regime. I. Experimental Results", Journal of the Electrochemical Society 132, 2685-2693 (1985)'
+    page_pdf: 5
+    locator: Part I Table I, printed p.2689
+  status: verified in print
+  verified_by:
+    ref: VP1201b
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.I.110.C2_pre)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/table_I_C2/110/EaC2
+  quantity: Massoud Part I dE_C2 (110)
+  code_units: eV
+  registry: ox.massoud.I.110.C2_Ea
+  printed:
+    text: '1.80'
+    units: eV
+    transcribed_from: massoud1985b_part1 PDF p.5, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id004
+  source:
+    key: massoud1985b_part1
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
+      Enhancement in the Thin Regime. I. Experimental Results", Journal of the Electrochemical Society 132, 2685-2693 (1985)'
+    page_pdf: 5
+    locator: Part I Table I, printed p.2689
+  status: verified in print
+  verified_by:
+    ref: VP1201b
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.I.110.C2_Ea)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/table_I_C2/110/L2
+  quantity: Massoud Part I L2 (110)
+  code_units: angstrom
+  registry: ox.massoud.I.110.L2
+  runtime: []
+  uncertainty: *id002
+  source:
+    key: massoud1985b_part1
+    citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
+      Enhancement in the Thin Regime. I. Experimental Results", Journal of the Electrochemical Society 132, 2685-2693 (1985)'
+    page_pdf: 4
+    locator: printed p.2688
+  printed:
+    units: Angstrom
+    text: '60'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VP1201b
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.massoud.I.110.L2)
+  conflicts:
+  - C-26
+- site: data/massoud.yaml#/time_1987/100/K1_0
+  quantity: Massoud-Plummer 1987 K1_0 (100)
+  code_units: angstrom**2/min
+  registry: ox.mp87.100.K1_pre
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: Angstrom^2/min
+    text: 2.49e13
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.100.K1_pre)
+  conflicts:
+  - C-02
+- site: data/massoud.yaml#/time_1987/100/EaK1
+  quantity: Massoud-Plummer 1987 EaK1 (100)
+  code_units: eV
+  registry: ox.mp87.100.K1_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: eV
+    text: '2.18'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.100.K1_Ea)
+  conflicts:
+  - C-02
+- site: data/massoud.yaml#/time_1987/100/K2_0
+  quantity: Massoud-Plummer 1987 K2_0 (100)
+  code_units: angstrom**2/min
+  registry: ox.mp87.100.K2_pre
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: Angstrom^2/min
+    text: 3.72e13
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.100.K2_pre)
+  conflicts:
+  - C-02
+- site: data/massoud.yaml#/time_1987/100/EaK2
+  quantity: Massoud-Plummer 1987 EaK2 (100)
+  code_units: eV
+  registry: ox.mp87.100.K2_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: eV
+    text: '2.28'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.100.K2_Ea)
+  conflicts:
+  - C-02
+- site: data/massoud.yaml#/time_1987/100/tau1_0
+  quantity: Massoud-Plummer 1987 tau1_0 (100)
+  code_units: min
+  registry: ox.mp87.100.tau1_pre
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: min
+    text: '4.14e-6'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.100.tau1_pre)
+  conflicts:
+  - C-02
+  - C-28
+- site: data/massoud.yaml#/time_1987/100/Etau1
+  quantity: Massoud-Plummer 1987 Etau1 (100)
+  code_units: eV
+  registry: ox.mp87.100.tau1_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: eV
+    text: '1.38'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.100.tau1_Ea)
+  conflicts:
+  - C-02
+  - C-28
+- site: data/massoud.yaml#/time_1987/100/tau2_0
+  quantity: Massoud-Plummer 1987 tau2_0 (100)
+  code_units: min
+  registry: ox.mp87.100.tau2_pre
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: min
+    text: '2.71e-7'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.100.tau2_pre)
+  conflicts:
+  - C-02
+  - C-28
+- site: data/massoud.yaml#/time_1987/100/Etau2
+  quantity: Massoud-Plummer 1987 Etau2 (100)
+  code_units: eV
+  registry: ox.mp87.100.tau2_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: eV
+    text: '1.88'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.100.tau2_Ea)
+  conflicts:
+  - C-02
+  - C-28
+- site: data/massoud.yaml#/time_1987/111/K1_0
+  quantity: Massoud-Plummer 1987 K1_0 (111)
+  code_units: angstrom**2/min
+  registry: ox.mp87.111.K1_pre
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: Angstrom^2/min
+    text: 2.70e11
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.111.K1_pre)
+  conflicts:
+  - C-02
+- site: data/massoud.yaml#/time_1987/111/EaK1
+  quantity: Massoud-Plummer 1987 EaK1 (111)
+  code_units: eV
+  registry: ox.mp87.111.K1_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: eV
+    text: '1.74'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.111.K1_Ea)
+  conflicts:
+  - C-02
+- site: data/massoud.yaml#/time_1987/111/K2_0
+  quantity: Massoud-Plummer 1987 K2_0 (111)
+  code_units: angstrom**2/min
+  registry: ox.mp87.111.K2_pre
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: Angstrom^2/min
+    text: 1.33e11
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.111.K2_pre)
+  conflicts:
+  - C-02
+- site: data/massoud.yaml#/time_1987/111/EaK2
+  quantity: Massoud-Plummer 1987 EaK2 (111)
+  code_units: eV
+  registry: ox.mp87.111.K2_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: eV
+    text: '1.76'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.111.K2_Ea)
+  conflicts:
+  - C-02
+- site: data/massoud.yaml#/time_1987/111/tau1_0
+  quantity: Massoud-Plummer 1987 tau1_0 (111)
+  code_units: min
+  registry: ox.mp87.111.tau1_pre
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: min
+    text: '1.72e-6'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.111.tau1_pre)
+  conflicts:
+  - C-02
+  - C-28
+- site: data/massoud.yaml#/time_1987/111/Etau1
+  quantity: Massoud-Plummer 1987 Etau1 (111)
+  code_units: eV
+  registry: ox.mp87.111.tau1_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: eV
+    text: '1.45'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.111.tau1_Ea)
+  conflicts:
+  - C-02
+  - C-28
+- site: data/massoud.yaml#/time_1987/111/tau2_0
+  quantity: Massoud-Plummer 1987 tau2_0 (111)
+  code_units: min
+  registry: ox.mp87.111.tau2_pre
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: min
+    text: '1.56e-7'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.111.tau2_pre)
+  conflicts:
+  - C-02
+  - C-28
+- site: data/massoud.yaml#/time_1987/111/Etau2
+  quantity: Massoud-Plummer 1987 Etau2 (111)
+  code_units: eV
+  registry: ox.mp87.111.tau2_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: eV
+    text: '1.90'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.111.tau2_Ea)
+  conflicts:
+  - C-02
+  - C-28
+- site: data/massoud.yaml#/time_1987/110/K1_0
+  quantity: Massoud-Plummer 1987 K1_0 (110)
+  code_units: angstrom**2/min
+  registry: ox.mp87.110.K1_pre
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: Angstrom^2/min
+    text: 4.07e10
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.110.K1_pre)
+  conflicts:
+  - C-02
+- site: data/massoud.yaml#/time_1987/110/EaK1
+  quantity: Massoud-Plummer 1987 EaK1 (110)
+  code_units: eV
+  registry: ox.mp87.110.K1_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: eV
+    text: '1.54'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.110.K1_Ea)
+  conflicts:
+  - C-02
+- site: data/massoud.yaml#/time_1987/110/K2_0
+  quantity: Massoud-Plummer 1987 K2_0 (110)
+  code_units: angstrom**2/min
+  registry: ox.mp87.110.K2_pre
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: Angstrom^2/min
+    text: 1.20e10
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.110.K2_pre)
+  conflicts:
+  - C-02
+- site: data/massoud.yaml#/time_1987/110/EaK2
+  quantity: Massoud-Plummer 1987 EaK2 (110)
+  code_units: eV
+  registry: ox.mp87.110.K2_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: eV
+    text: '1.56'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.110.K2_Ea)
+  conflicts:
+  - C-02
+- site: data/massoud.yaml#/time_1987/110/tau1_0
+  quantity: Massoud-Plummer 1987 tau1_0 (110)
+  code_units: min
+  registry: ox.mp87.110.tau1_pre
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: min
+    text: '5.38e-9'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.110.tau1_pre)
+  conflicts:
+  - C-02
+  - C-28
+- site: data/massoud.yaml#/time_1987/110/Etau1
+  quantity: Massoud-Plummer 1987 Etau1 (110)
+  code_units: eV
+  registry: ox.mp87.110.tau1_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: eV
+    text: '2.02'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.110.tau1_Ea)
+  conflicts:
+  - C-02
+  - C-28
+- site: data/massoud.yaml#/time_1987/110/tau2_0
+  quantity: Massoud-Plummer 1987 tau2_0 (110)
+  code_units: min
+  registry: ox.mp87.110.tau2_pre
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: min
+    text: '1.63e-8'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.110.tau2_pre)
+  conflicts:
+  - C-02
+  - C-28
+- site: data/massoud.yaml#/time_1987/110/Etau2
+  quantity: Massoud-Plummer 1987 Etau2 (110)
+  code_units: eV
+  registry: ox.mp87.110.tau2_Ea
+  uncertainty: *id002
+  source:
+    key: massoud1987
+    citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
+      the Thin-Film Regime", Journal of Applied Physics 62, 3416-3423 (1987)
+    doi: 10.1063/1.339305
+    locator: Table I, printed p.3418
+  printed:
+    units: eV
+    text: '2.12'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#8
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.mp87.110.tau2_Ea)
+  conflicts:
+  - C-02
+  - C-28
+- site: data/oed.yaml#/am82/KI_over_CI_star/values/1000.0
+  quantity: AM82 K_I/C_I* at 1000.0 C
+  code_units: (min/um)**0.5
+  registry: ox.oed.am82.KI_CI.1000C
+  printed:
+    text: '301.1'
+    units: (min/um)**0.5
+    transcribed_from: antoniadis1982 PDF p.4 eq 5a text, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: &id005
+    status: not_stated
+    checked: 'antoniadis1982 PDF p.4 (eq 5a and Table I, printed p.6790): no uncertainty printed with the value'
+  source:
+    key: antoniadis1982
+    citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
+      An Insight into Point Defect Kinetics", Journal of Applied Physics 53, 6788-6796 (1982)'
+    doi: 10.1063/1.330067
+    locator: eq 5a, printed p.6790
+  status: verified in print
+  verified_by:
+    ref: VR#25
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.oed.am82.KI_CI.1000C)
+  conflicts:
+  - C-35
+- site: data/oed.yaml#/am82/KI_over_CI_star/values/1090.0
+  quantity: AM82 K_I/C_I* at 1090.0 C
+  code_units: (min/um)**0.5
+  registry: ox.oed.am82.KI_CI.1090C
+  printed:
+    text: '56.3'
+    units: (min/um)**0.5
+    transcribed_from: antoniadis1982 PDF p.4 eq 5a text, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id005
+  source:
+    key: antoniadis1982
+    citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
+      An Insight into Point Defect Kinetics", Journal of Applied Physics 53, 6788-6796 (1982)'
+    doi: 10.1063/1.330067
+    locator: eq 5a, printed p.6790
+  status: verified in print
+  verified_by:
+    ref: VR#25
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.oed.am82.KI_CI.1090C)
+  conflicts:
+  - C-35
+- site: data/oed.yaml#/am82/KI_over_CI_star/values/1100.0
+  quantity: AM82 K_I/C_I* at 1100.0 C
+  code_units: (min/um)**0.5
+  registry: ox.oed.am82.KI_CI.1100C
+  printed:
+    text: '45.8'
+    units: (min/um)**0.5
+    transcribed_from: antoniadis1982 PDF p.4 eq 5a text, page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id005
+  source:
+    key: antoniadis1982
+    citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
+      An Insight into Point Defect Kinetics", Journal of Applied Physics 53, 6788-6796 (1982)'
+    doi: 10.1063/1.330067
+    locator: eq 5a, printed p.6790
+  status: verified in print
+  verified_by:
+    ref: VR#25
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.oed.am82.KI_CI.1100C)
+  conflicts:
+  - C-35
+- site: data/oed.yaml#/am82/growth_rate_exponent/value
+  quantity: AM82 exponent on dX/dt in eq 5a
+  code_units: '1'
+  status: verified in print
+  source:
+    key: antoniadis1982
+    page_pdf: 4
+    locator: 'eq 5a, printed p.6790: (dX/dτ'')^0.5'
+    citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
+      An Insight into Point Defect Kinetics", Journal of Applied Physics 53, 6788-6796 (1982)'
+    doi: 10.1063/1.330067
+  printed:
+    text: '0.5'
+    units: '1'
+    transcribed_from: antoniadis1982 PDF p.4, page image read in the R1 provenance pass, 2026-12-04
+  verified_by:
+    ref: R1-2026-12-04
+    method: page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id005
+  notes: data/oed.yaml cites eq 15 / Appendix A as second-hand; eq 5a prints the same exponent
+- site: data/oed.yaml#/am82/f_I/values/phosphorus
+  quantity: AM82 f_I phosphorus
+  code_units: '1'
+  registry: ox.oed.am82.fI.P
+  uncertainty: *id002
+  source:
+    key: antoniadis1982
+    citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
+      An Insight into Point Defect Kinetics", Journal of Applied Physics 53, 6788-6796 (1982)'
+    doi: 10.1063/1.330067
+    locator: Table III, printed p.6793
+  printed:
+    units: '1'
+    text: '0.38'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#25
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.oed.am82.fI.P)
+  conflicts:
+  - C-20
+- site: data/oed.yaml#/am82/f_I/values/boron
+  quantity: AM82 f_I boron
+  code_units: '1'
+  registry: ox.oed.am82.fI.B
+  uncertainty: *id002
+  source:
+    key: antoniadis1982
+    citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
+      An Insight into Point Defect Kinetics", Journal of Applied Physics 53, 6788-6796 (1982)'
+    doi: 10.1063/1.330067
+    locator: Table III, printed p.6793
+  printed:
+    units: '1'
+    text: '0.30'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#25
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.oed.am82.fI.B)
+  conflicts:
+  - C-20
+- site: data/oed.yaml#/am82/f_I/values/arsenic
+  quantity: AM82 f_I arsenic
+  code_units: '1'
+  registry: ox.oed.am82.fI.As
+  uncertainty: *id002
+  source:
+    key: antoniadis1982
+    citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
+      An Insight into Point Defect Kinetics", Journal of Applied Physics 53, 6788-6796 (1982)'
+    doi: 10.1063/1.330067
+    locator: Table III, printed p.6793
+  printed:
+    units: '1'
+    text: '0.35'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#25
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.oed.am82.fI.As)
+  conflicts:
+  - C-20
+- site: data/oed.yaml#/am82/f_I/values/antimony
+  quantity: AM82 f_I antimony
+  code_units: '1'
+  registry: ox.oed.am82.fI.Sb
+  uncertainty: *id002
+  source:
+    key: antoniadis1982
+    citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
+      An Insight into Point Defect Kinetics", Journal of Applied Physics 53, 6788-6796 (1982)'
+    doi: 10.1063/1.330067
+    locator: Table III, printed p.6793
+  printed:
+    units: '1'
+    text: '0.015'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#25
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ox.oed.am82.fI.Sb)
+  conflicts:
+  - C-20
+- site: data/oed.yaml#/am82/species_temp_c
+  quantity: AM82 temperature of each species' data
+  code_units: degC
+  status: verified in print
+  source:
+    key: antoniadis1982
+    page_pdf: 4
+    locator: Table I row labels, printed p.6790
+    citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
+      An Insight into Point Defect Kinetics", Journal of Applied Physics 53, 6788-6796 (1982)'
+    doi: 10.1063/1.330067
+  printed:
+    cells:
+      phosphorus: '1000'
+      boron: '1000'
+      arsenic: '1090'
+      antimony: '1100'
+    units: degC
+    transcribed_from: antoniadis1982 PDF p.4, page image read in the R1 provenance pass, 2026-12-04
+  verified_by:
+    ref: R1-2026-12-04
+    method: page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id005
+- site: data/oed.yaml#/am82/tau_V_s/values
+  quantity: AM82 vacancy lifetime tau_V
+  code_units: s
+  status: second-hand
+  source:
+    key: antoniadis1982
+    locator: Table III p.6793 as quoted in Vol I ch02 tab:ox:oed; not in the registry
+    citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
+      An Insight into Point Defect Kinetics", Journal of Applied Physics 53, 6788-6796 (1982)'
+    doi: 10.1063/1.330067
+  printed:
+    cells:
+      '1000.0': 9.0e3
+      '1090.0': 3.0e3
+      '1100.0': 2.0e3
+    units: s
+    transcribed_from: data/oed.yaml (second-hand)
+  uncertainty: *id002
+- site: data/oed.yaml#/icf/f_I/values/boron
+  quantity: ICF Table 7.4 f_I boron
+  code_units: '1'
+  registry: diff.icf.t74.fI.B
+  uncertainty: *id002
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 343
+    locator: ICF Table 7.4 (book p.331); PDG Table 7.6 identical
+  printed:
+    units: '1'
+    text: '1.0'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#4
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row diff.icf.t74.fI.B)
+  conflicts:
+  - C-20
+- site: data/oed.yaml#/icf/f_I/values/phosphorus
+  quantity: ICF Table 7.4 f_I phosphorus
+  code_units: '1'
+  registry: diff.icf.t74.fI.P
+  uncertainty: *id002
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 343
+    locator: ICF Table 7.4 (book p.331); PDG Table 7.6 identical
+  printed:
+    units: '1'
+    text: '1.0'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#4
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row diff.icf.t74.fI.P)
+  conflicts:
+  - C-20
+- site: data/oed.yaml#/icf/f_I/values/arsenic
+  quantity: ICF Table 7.4 f_I arsenic
+  code_units: '1'
+  registry: diff.icf.t74.fI.As
+  uncertainty: *id002
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 343
+    locator: ICF Table 7.4 (book p.331); PDG Table 7.6 identical
+  printed:
+    units: '1'
+    text: '0.4'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#4
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row diff.icf.t74.fI.As)
+  conflicts:
+  - C-20
+- site: data/oed.yaml#/icf/f_I/values/antimony
+  quantity: ICF Table 7.4 f_I antimony
+  code_units: '1'
+  registry: diff.icf.t74.fI.Sb
+  uncertainty: *id002
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 343
+    locator: ICF Table 7.4 (book p.331); PDG Table 7.6 identical
+  printed:
+    units: '1'
+    text: '0.02'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#4
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row diff.icf.t74.fI.Sb)
+  conflicts:
+  - C-20
+- site: adapters.py#UM_PER_CM
+  quantity: micrometres per centimetre
+  code_units: um/cm
+  status: definition
+  definition: SI prefixes
+  units_identity:
+    from: cm
+    to: um
+  uncertainty:
+    status: exact
+- site: kinetics.py#A_TO_UM
+  quantity: micrometres per angstrom
+  code_units: um/angstrom
+  status: definition
+  definition: 1 angstrom = 1e-10 m
+  units_identity:
+    from: angstrom
+    to: um
+  uncertainty:
+    status: exact
+- site: kinetics.py#MASSOUD/@lit0
+  quantity: angstrom to micrometre factor applied to L2
+  code_units: um/angstrom
+  status: definition
+  definition: 1 angstrom = 1e-10 m
+  units_identity:
+    from: angstrom
+    to: um
+  uncertainty:
+    status: exact
+- site: kinetics.py#ORIENTATION_FACTOR/@lit0
+  quantity: (111) reference factor 1 and the numerators of 1/ratio
+  code_units: '1'
+  status: definition
+  definition: B/A factors are relative to (111) (ICF eq 6.20); (111) is 1 and the others are 1/ratio
+  uncertainty:
+    status: exact
+- site: kinetics.py#ORIENTATION_FACTOR/@lit1
+  quantity: (111) reference factor 1 and the numerators of 1/ratio
+  code_units: '1'
+  status: definition
+  definition: B/A factors are relative to (111) (ICF eq 6.20); (111) is 1 and the others are 1/ratio
+  uncertainty:
+    status: exact
+- site: kinetics.py#ORIENTATION_FACTOR/@lit2
+  quantity: (111) reference factor 1 and the numerators of 1/ratio
+  code_units: '1'
+  status: definition
+  definition: B/A factors are relative to (111) (ICF eq 6.20); (111) is 1 and the others are 1/ratio
+  uncertainty:
+    status: exact
+- site: constants.py#MODES/exact/k_B
+  quantity: Boltzmann constant (exact mode)
+  code_units: eV/K
+  registry: fund.kB.eV_K.exact
+  uncertainty: *id002
+  source:
+    key: codata2022
+    citation: 'National Institute of Standards; Technology, CODATA Recommended Values of the Fundamental Physical Constants:
+      2022,  (2024)'
+    page_pdf: 1
+    locator: 'NIST SP 961 (May 2024) CODATA 2022 card: (1 K)k = 8.617 333 262... x 10^-5 eV (energy equivalents box); also
+      R row "in eV K^-1"'
+  printed:
+    units: eV/K
+    text: '8.617333262e-5'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VP1202
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row fund.kB.eV_K.exact)
+  conflicts:
+  - C-10
+- site: constants.py#MODES/exact/C_TO_K
+  quantity: Celsius to kelvin offset
+  code_units: K
+  status: definition
+  definition: T/K = t/degC + 273.15 (SI)
+  units_identity:
+    from: degC
+    to: K
+    offset: true
+  uncertainty:
+    status: exact
+- site: constants.py#MODES/book_examples/k_B
+  quantity: Boltzmann constant as printed in book examples
+  code_units: eV/K
+  registry: fund.kB.eV_K.book
+  uncertainty: *id002
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 612
+    locator: ch01 tab:suite:modes
+  printed:
+    units: eV/K
+    text: '8.617e-5'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VP1201b
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row fund.kB.eV_K.book)
+  conflicts:
+  - C-10
+- site: constants.py#MODES/book_examples/C_TO_K
+  quantity: book examples' Celsius to kelvin offset
+  code_units: K
+  status: design choice
+  decision: D-5
+  uncertainty:
+    status: design choice
+- site: capability.py#VariationModel.sigma_temp_c
+  quantity: Monte Carlo default sigma_temp_c
+  code_units: delta_degC
+  status: design choice
+  decision: D-11
+  uncertainty:
+    status: design choice
+- site: capability.py#VariationModel.sigma_time_min
+  quantity: Monte Carlo default sigma_time_min
+  code_units: min
+  status: design choice
+  decision: D-11
+  uncertainty:
+    status: design choice
+- site: capability.py#VariationModel.sigma_pressure_frac
+  quantity: Monte Carlo default sigma_pressure_frac
+  code_units: '1'
+  status: design choice
+  decision: D-11
+  uncertainty:
+    status: design choice
+- site: capability.py#VariationModel.native_mean_a
+  quantity: Monte Carlo default native_mean_a
+  code_units: angstrom
+  status: design choice
+  decision: D-11
+  uncertainty:
+    status: design choice
+- site: capability.py#VariationModel.native_sigma_a
+  quantity: Monte Carlo default native_sigma_a
+  code_units: angstrom
+  status: design choice
+  decision: D-11
+  uncertainty:
+    status: design choice
+- site: capability.py#VariationModel.bias_temp_c
+  quantity: Monte Carlo default bias_temp_c
+  code_units: delta_degC
+  status: design choice
+  decision: D-11
+  uncertainty:
+    status: design choice
+- site: capability.py#VariationModel.sigma_ramp_min
+  quantity: Monte Carlo default sigma_ramp_min
+  code_units: min
+  status: design choice
+  decision: D-11
+  uncertainty:
+    status: design choice
+- site: io.py#EXPORT_MESH
+  quantity: export mesh depth (um) and node count
+  code_units:
+    /depth_um: um
+    /n_nodes: '1'
+  status: design choice
+  decision: D-16
+  uncertainty:
+    status: design choice
+- site: io.py#DOSE_RTOL
+  quantity: export dose tolerance
+  code_units: '1'
+  status: design choice
+  decision: D-16
+  uncertainty:
+    status: design choice
+- site: io.py#NET_DOPING_RTOL
+  quantity: export net doping tolerance (Vol I ch01 invariant 3)
+  code_units: '1'
+  status: design choice
+  decision: null
+  uncertainty:
+    status: design choice
+  notes: no DECISIONS.md entry names it yet
+- site: recipe_io.py#DEFAULT_CONDITIONS
+  quantity: 'recipe defaults: pressure 1 atm, no initial oxide'
+  code_units:
+    /pressure_atm: atm
+    /initial_oxide_um: um
+  status: design choice
+  decision: null
+  uncertainty:
+    status: design choice
+  notes: no DECISIONS.md entry names these defaults yet
+- site: kinetics.py#SI_CONSUMED_FRACTION
+  quantity: silicon consumed per unit oxide grown
+  code_units: '1'
+  status: second-hand
+  source:
+    key: plummer2023icf
+    locator: ch 6 text (2.2x volume expansion) and Fig. 6.4 (44 %), page not recorded
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+  printed:
+    text: '0.44'
+    units: '1'
+    transcribed_from: kinetics.py comment N(SiO2)/N(Si) = 2.2e22/5.0e22; not read on a page
+  dispute:
+    register: proposed (A1 audit 2026-12-03)
+    note: 0.44 vs 1/2.2 = 0.4545 from the same chapter's 2.2x expansion; the implant repo keeps its own copy; research thread
+      confirming
+  uncertainty: *id002
+- site: kinetics.py#BORON/D0_cm2_s
+  quantity: boron intrinsic D0 (ICF Table 7.2)
+  code_units: cm**2/s
+  registry: diff.icf.t72.B.D0_pre
+  uncertainty: *id002
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 321
+    locator: ICF Table 7.2
+  printed:
+    units: cm^2/s
+    text: '1.0'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#2
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row diff.icf.t72.B.D0_pre)
+- site: kinetics.py#BORON/Ea_eV
+  quantity: boron intrinsic Ea (ICF Table 7.2)
+  code_units: eV
+  registry: diff.icf.t72.B.D0_Ea
+  uncertainty: *id002
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 321
+    locator: ICF Table 7.2
+  printed:
+    units: eV
+    text: '3.5'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: VR#2
+    method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row diff.icf.t72.B.D0_Ea)
+- site: parameter_sets.py#REGISTRY/@lit0
+  quantity: validity bound repeated in the set registry
+  code_units: degC
+  status: definition
+  definition: copy of data/oxidation_dg.yaml#/wet/icf/valid_min_c
+  same_as: data/oxidation_dg.yaml#/wet/icf/valid_min_c
+  uncertainty:
+    status: exact
+- site: parameter_sets.py#REGISTRY/@lit1
+  quantity: validity bound repeated in the set registry
+  code_units: degC
+  status: definition
+  definition: copy of data/massoud.yaml#/range_c/0
+  same_as: data/massoud.yaml#/range_c/0
+  uncertainty:
+    status: exact
+- site: parameter_sets.py#REGISTRY/@lit2
+  quantity: validity bound repeated in the set registry
+  code_units: degC
+  status: definition
+  definition: copy of data/massoud.yaml#/range_c/1
+  same_as: data/massoud.yaml#/range_c/1
+  uncertainty:
+    status: exact
+- site: parameter_sets.py#REGISTRY/@lit3
+  quantity: validity bound repeated in the set registry
+  code_units: degC
+  status: definition
+  definition: copy of data/massoud.yaml#/range_c/0
+  same_as: data/massoud.yaml#/range_c/0
+  uncertainty:
+    status: exact
+- site: parameter_sets.py#REGISTRY/@lit4
+  quantity: validity bound repeated in the set registry
+  code_units: degC
+  status: definition
+  definition: copy of data/massoud.yaml#/range_c/1
+  same_as: data/massoud.yaml#/range_c/1
+  uncertainty:
+    status: exact
+- site: oed.py#TABLE_I
+  quantity: 'AM82 Table I: time (min), <D_A>/D_A*, <C_I>/C_I* per species'
+  code_units:
+    /*/0: min
+    /*/1: '1'
+    /*/2: '1'
+  status: verified in print
+  source:
+    key: antoniadis1982
+    page_pdf: 4
+    locator: Table I, printed p.6790 (validation target)
+    citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
+      An Insight into Point Defect Kinetics", Journal of Applied Physics 53, 6788-6796 (1982)'
+    doi: 10.1063/1.330067
+  printed:
+    cells:
+      phosphorus,1000.0/0/0: '5'
+      phosphorus,1000.0/0/1: '6.38'
+      phosphorus,1000.0/0/2: '15.23'
+      phosphorus,1000.0/1/0: '10'
+      phosphorus,1000.0/1/1: '6.69'
+      phosphorus,1000.0/1/2: '14.22'
+      phosphorus,1000.0/2/0: '20'
+      phosphorus,1000.0/2/1: '5.19'
+      phosphorus,1000.0/2/2: '12.78'
+      phosphorus,1000.0/3/0: '30'
+      phosphorus,1000.0/3/1: '4.43'
+      phosphorus,1000.0/3/2: '11.77'
+      phosphorus,1000.0/4/0: '60'
+      phosphorus,1000.0/4/1: '3.53'
+      phosphorus,1000.0/4/2: '10.06'
+      boron,1000.0/0/0: '5'
+      boron,1000.0/0/1: '5.24'
+      boron,1000.0/0/2: '15.23'
+      boron,1000.0/1/0: '10'
+      boron,1000.0/1/1: '5.00'
+      boron,1000.0/1/2: '14.22'
+      boron,1000.0/2/0: '15'
+      boron,1000.0/2/1: '4.24'
+      boron,1000.0/2/2: '13.44'
+      boron,1000.0/3/0: '30'
+      boron,1000.0/3/1: '3.75'
+      boron,1000.0/3/2: '11.77'
+      boron,1000.0/4/0: '60'
+      boron,1000.0/4/1: '3.14'
+      boron,1000.0/4/2: '10.06'
+      arsenic,1090.0/0/0: '5'
+      arsenic,1090.0/0/1: '1.88'
+      arsenic,1090.0/0/2: '4.78'
+      arsenic,1090.0/1/0: '10'
+      arsenic,1090.0/1/1: '2.05'
+      arsenic,1090.0/1/2: '4.56'
+      arsenic,1090.0/2/0: '20'
+      arsenic,1090.0/2/1: '1.76'
+      arsenic,1090.0/2/2: '4.03'
+      arsenic,1090.0/3/0: '30'
+      arsenic,1090.0/3/1: '1.63'
+      arsenic,1090.0/3/2: '3.76'
+      arsenic,1090.0/4/0: '60'
+      arsenic,1090.0/4/1: '1.46'
+      arsenic,1090.0/4/2: '3.36'
+      antimony,1100.0/0/0: '5'
+      antimony,1100.0/0/1: '1.11'
+      antimony,1100.0/0/2: '4.62'
+      antimony,1100.0/1/0: '10'
+      antimony,1100.0/1/1: '0.92'
+      antimony,1100.0/1/2: '4.07'
+      antimony,1100.0/2/0: '20'
+      antimony,1100.0/2/1: '0.66'
+      antimony,1100.0/2/2: '3.69'
+      antimony,1100.0/3/0: '30'
+      antimony,1100.0/3/1: '0.52'
+      antimony,1100.0/3/2: '3.48'
+      antimony,1100.0/4/0: '60'
+      antimony,1100.0/4/1: '0.38'
+      antimony,1100.0/4/2: '3.01'
+    units: as code
+    transcribed_from: antoniadis1982 PDF p.4, page image read in the R1 provenance pass, 2026-12-04
+  verified_by:
+    ref: R1-2026-12-04
+    method: page image read in the R1 provenance pass, 2026-12-04
+  uncertainty: *id005
+  dispute:
+    register: proposed (A1 audit 2026-12-03)
+    note: page prints boron 3rd time 15 min (code 20) and arsenic 60-min <C_I>/C_I* 3.36 (code 3.16); code not changed here,
+      research thread confirming
