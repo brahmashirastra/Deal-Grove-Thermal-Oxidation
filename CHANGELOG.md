@@ -5,6 +5,7 @@ All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; 2.0.0 is
 ## [Unreleased]
 
 ### Changed
+- `CLAUDE.md` and `.agent/` (notes for coding agents) removed.
 - PDF copies of the figures moved to `docs/figures/pdf/`; the unused `.binder/` setup removed; README, docstrings and comments trimmed to describe what each part does.
 
 ## [2.0.0] - 2026-12-03
