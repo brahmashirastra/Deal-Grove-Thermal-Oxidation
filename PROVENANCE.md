@@ -240,3 +240,10 @@ fraction 0.44 is the ratio of molecular densities 2.2e22 / 5.0e22 that ICF chapt
 (plummer2023icf; second-hand in the constants registry). The substrate concentration and the export mesh are inputs and
 design choices (D-16). The `oed_supersaturation` value uses the AM82 constants listed under O6. The example
 `examples/example_dry_1000C_export.yaml` is illustrative, not a process-of-record.
+
+## Machine-checked records (R1)
+
+Every number above also has a record in `src/oxidation_kinetics/data/provenance.yaml` (source, page, table cell,
+printed text and units, who read it on which page image, and the uncertainty the source states). Run
+`python scripts/check_provenance.py --list` for the current pass and fail list; spec `specs/R1_rigor_layer.md`,
+decision D-25. Where this file and a record disagree, the checker's failure list names the site.
