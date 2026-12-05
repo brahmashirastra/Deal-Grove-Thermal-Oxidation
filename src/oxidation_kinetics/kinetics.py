@@ -138,7 +138,8 @@ def arrhenius(prefactor: float, ea_ev: float, temp_k):
     """
     return prefactor * np.exp(-ea_ev / (K_B * temp_k))
 
-def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_atm = 1.0, dg_set: str = "icf"):
+def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_atm = 1.0, dg_set: str = "icf",
+                   params: dict | None = None):
     """
     Return B, B/A, A for the given conditions.
     B     : parabolic rate constant, um^2/min (oxidant diffusion through oxide)
@@ -150,6 +151,9 @@ def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_
     dg_set (O3) names the parameter set: dry `icf` (default) | `pdg2000` | `massoud_1985` | `massoud_1985_fit`;
     wet `icf` (default) | `pdg2000_h2o` | `pdg2000_wet_o2`. The Massoud sets are dry, 1 atm, 800-1000 C, and carry
     their own orientation data; outside that they refuse (no extrapolation).
+
+    params (R1 uncertainty only): {B0, EaB, BA0, EaBA} in um^2/min, um/min and eV replacing the named Deal-Grove set's
+    values, so uncertainty.py can perturb one parameter at a time; the set name is still checked.
     """
     env = environment.lower()
     if env not in ARRHENIUS:
@@ -167,6 +171,8 @@ def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_
                          f"got {orientation!r}. Eq 6.20 gives the (111), (110) "
                          f"and (100) chain and nothing further.")
     p = ARRHENIUS[env] if dg_set == "icf" else paramdata.dg_set(env, dg_set)
+    if params is not None:
+        p = {**p, **params}
     temp_k = np.asarray(temp_c, dtype=float) + C_TO_K
 
     # Base rate constants at 1 atm.

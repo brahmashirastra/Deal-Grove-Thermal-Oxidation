@@ -27,7 +27,7 @@ None. O1 moves code; every equation keeps the citation it has in `PROVENANCE.md`
 | --- | --- | --- | --- |
 | legacy pytest cases pass unchanged | 24 of 24 (21 functions, 2 + 3 parametrised) | exact count | repo `test_oxidation.py`; ch05 O1 row ("verified in session, repo test run"); ch02 tab:ox:legacy |
 | inline self-tests converted one for one | 15 of 15 pass, printed assertions preserved | exact count | repo `run_self_tests` blocks 1-15; ch02 §Legacy tests carried over |
-| `python oed.py` runs | exit 0 | - | repo CLAUDE.md "Run tests" |
+| `python oed.py` runs | exit 0 | - | README "Testing" |
 | ruff lint and format | 0 violations | exact | ch01 §Tooling rules |
 | no plotting or printing in `src/` | 0 `fig_*` / `print(` in `src/` | exact | ch01 §Target layout ("library only: no recipes, no plotting, no prints") |
 
