@@ -42,7 +42,6 @@ markers = ["eyeread: compares a model with points read by eye from a printed plo
 [tool.ruff]
 line-length = 120
 target-version = "py310"
-extend-exclude = [".agent"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]

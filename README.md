@@ -272,7 +272,6 @@ scripts/legacy/              the standalone scripts deal_grove_oxidation.py and 
 docs/                        models.md, parameter_sets.md, figures/ (PNG and GIF; PDFs in figures/pdf/)
 tests/                       pytest suite; tests/data/ holds the Fig. 5 points and the expected reports
 specs/                       one spec per milestone (O1-O8)
-.agent/                      notes and tools for coding agents
 PROVENANCE.md, DECISIONS.md, CHANGELOG.md, CITATION.cff, LICENSE
 ```
 

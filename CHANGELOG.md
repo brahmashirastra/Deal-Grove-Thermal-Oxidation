@@ -8,6 +8,7 @@ All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; 2.0.0 is
 - Provenance records for every constant and a checker that rebuilds each chain from the printed text (`scripts/check_provenance.py`); unit-typed functions in `typed.py` (pint); SymPy re-derivations in `tests/derivations/`; source uncertainties carried into results (`uncertainty.py`). D-25.
 
 ### Changed
+- `CLAUDE.md` and `.agent/` (notes for coding agents) removed.
 - PDF copies of the figures moved to `docs/figures/pdf/`; the unused `.binder/` setup removed; README, docstrings and comments trimmed to describe what each part does.
 
 ## [2.0.0] - 2026-12-03

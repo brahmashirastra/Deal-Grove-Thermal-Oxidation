@@ -249,3 +249,10 @@ Options: records A in PROVENANCE.md prose, B one machine-readable record per num
 Chosen: B, B, B, B. Design choices. Records hold the printed text and units, and the checker converts with pint, so a per-hour value read as per minute, a miscopied digit or a wrong loader factor breaks the chain. Records backed by the tcad-plan constants table get their source fields from its `tools/provenance_sync.py`. A record reads "verified in print" only with a page-image verification (registry VR/VP row, or this pass: ICF p.264, Massoud 1985 Table III and Part I Table I, AM82 p.6790 viewed 2026-12-04). Values a page does not show an uncertainty for read `not_stated` only where that page was viewed; the rest read `not_read` and fail. Disputed values keep their code value and fail as DISPUTED until the register decides. Tolerances in the R1 tests are design choices (spec benchmark table). The checker, `units.py` and the ratchet test are kept identical in both process repos. Twin entry: D-35 in the implant repo.
 Consequence: new dependency pint (sympy in dev only); 13 + 10 + 13 + 4 new tests; CI prints the provenance report. Today 79 of 207 numbers pass; 74 named failures are listed in `tests/data/provenance_known_failures.txt`. `rate_constants` gains an optional `params` override. No model output changes.
 Register: proposed entries for AM82 Table I (two cells) and the Si consumed fraction (A1 audit); none edited here.
+
+## D-26 oxidation: agent notes removed from the public repository
+Context: the maintainer asked to remove `CLAUDE.md` and `.agent/` (2026-12-04).
+Options: (1) keep them; (2) remove both.
+Chosen: (2), the maintainer's choice. The working rules for coding agents stay with the suite's plan, outside this repository. Twin entry: D-36 in the implant repo.
+Consequence: README layout and the ruff exclude no longer list `.agent/`; specs that cited `CLAUDE.md` now cite the README or Vol I ch01. Earlier DECISIONS and CHANGELOG entries that name those files are left as written.
+Register: none.
