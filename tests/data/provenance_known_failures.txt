@@ -1,11 +1,8 @@
 # Known provenance failures (ratchet, decision D-25). One line per failure: CATEGORY site.
 # The test fails on any failure not listed here and on any listed line that now passes (delete it then).
 BROKEN io.py#NET_DOPING_RTOL
-BROKEN oed.py#TABLE_I/arsenic,1090.0/4/2
-BROKEN oed.py#TABLE_I/boron,1000.0/2/0
 BROKEN recipe_io.py#DEFAULT_CONDITIONS
 DISPUTED kinetics.py#SI_CONSUMED_FRACTION
-DISPUTED oed.py#TABLE_I
 INCOMPLETE data/oxidation_dg.yaml#/wet/icf/valid_min_c
 INCOMPLETE kinetics.py#SI_CONSUMED_FRACTION
 UNCERTAINTY constants.py#MODES/book_examples/k_B

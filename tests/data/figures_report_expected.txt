@@ -52,25 +52,25 @@ fig04_orientation_and_consumption.png
 fig05_thin_oxide_massoud.png
   caption: Thin dry oxide at 800-1000 °C: the thin-regime sets against Massoud 1987 Fig. 5
   source: Data: Massoud & Plummer 1987 Fig. 5 (eye-read, ±5 Å). Models: thin sets none, icf_massoud, massoud_1985, massoud_1985_fit (C2 form) and the 1987 time form; dry (100), 1 atm, 20 Å start.
-  start thickness A: 20
-  none 800 C at 1250 min A: 321.446
-  icf_massoud 800 C at 1250 min A: 380.633
-  massoud_1985 800 C at 1250 min A: 468.153
-  massoud_1985_fit 800 C at 1250 min A: 448.686
-  time_1987 800 C at 1250 min A: 496.012
-  massoud_1985 800 C worst deviation from Fig. 5 %: 2.15281
-  none 900 C at 300 min A: 447.904
-  icf_massoud 900 C at 300 min A: 516.157
-  massoud_1985 900 C at 300 min A: 589.241
-  massoud_1985_fit 900 C at 300 min A: 570.024
-  time_1987 900 C at 300 min A: 597.208
-  massoud_1985 900 C worst deviation from Fig. 5 %: 3.17223
-  none 1000 C at 80 min A: 508.382
-  icf_massoud 1000 C at 80 min A: 581.037
-  massoud_1985 1000 C at 80 min A: 670.102
-  massoud_1985_fit 1000 C at 80 min A: 636.58
-  time_1987 1000 C at 80 min A: 675.087
-  massoud_1985 1000 C worst deviation from Fig. 5 %: -2.04836
+  start thickness A: 12.5
+  none 800 C at 1250 min A: 314.436
+  icf_massoud 800 C at 1250 min A: 377.886
+  massoud_1985 800 C at 1250 min A: 465.659
+  massoud_1985_fit 800 C at 1250 min A: 446.206
+  time_1987 800 C at 1250 min A: 491.352
+  massoud_1985 800 C worst deviation from Fig. 5 %: -7.83763
+  none 900 C at 300 min A: 441.661
+  icf_massoud 900 C at 300 min A: 514.239
+  massoud_1985 900 C at 300 min A: 587.258
+  massoud_1985_fit 900 C at 300 min A: 568.112
+  time_1987 900 C at 300 min A: 591.946
+  massoud_1985 900 C worst deviation from Fig. 5 %: -3.96949
+  none 1000 C at 80 min A: 503.085
+  icf_massoud 1000 C at 80 min A: 579.741
+  massoud_1985 1000 C at 80 min A: 668.568
+  massoud_1985_fit 1000 C at 80 min A: 635.096
+  time_1987 1000 C at 80 min A: 669.703
+  massoud_1985 1000 C worst deviation from Fig. 5 %: -2.8117
 
 fig06_furnace_recipe.png
   caption: Example furnace recipe: temperature and oxide thickness

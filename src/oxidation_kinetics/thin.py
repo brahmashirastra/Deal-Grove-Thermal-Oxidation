@@ -104,6 +104,10 @@ def simulate_isothermal(t_total_min, temp_c, environment, orientation="100",
     have no closed-form solution.
     """
     name = resolve_thin(thin_set, use_massoud)
+    if not t_total_min > 0:
+        raise RefusalError(f"oxidation time must be positive; got {t_total_min} min")
+    if not x_init_um >= 0:
+        raise RefusalError(f"start oxide thickness must be zero or positive; got {x_init_um} um")
     if thin_form not in THIN_FORMS:
         raise ValueError(f"unknown thin_form {thin_form!r}; choose one of {', '.join(THIN_FORMS)}")
     dry = environment.lower() == "dry"

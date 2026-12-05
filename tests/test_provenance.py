@@ -69,7 +69,7 @@ def test_checker_flags_a_dropped_record_as_untraced():
 
 def test_disputed_values_stay_failing():
     res = P.check()
-    assert {"DISPUTED kinetics.py#SI_CONSUMED_FRACTION", "DISPUTED oed.py#TABLE_I"} <= set(P.failure_keys(res))
+    assert "DISPUTED kinetics.py#SI_CONSUMED_FRACTION" in P.failure_keys(res)
 
 
 @pytest.mark.parametrize("text,value", [("1.04 × 10^5", 1.04e5), ("6.57 x 10^10", 6.57e10), ("28,600", 28600.0),

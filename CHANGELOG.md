@@ -7,7 +7,11 @@ All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; 2.0.0 is
 ### Added
 - Provenance records for every constant and a checker that rebuilds each chain from the printed text (`scripts/check_provenance.py`); unit-typed functions in `typed.py` (pint); SymPy re-derivations in `tests/derivations/`; source uncertainties carried into results (`uncertainty.py`). D-25.
 
+### Fixed
+- AM82 Table I: third boron time is 15 min (was 20); arsenic 60-min supersaturation is 3.36 (was 3.16). D-27.
+
 ### Changed
+- Deal-Grove sets refuse temperatures outside 700-1200 C; time must be positive and the start thickness not negative. The Fig. 5 comparison starts at the printed native oxide (10-15 A) and is labelled a consistency check. D-27.
 - `CLAUDE.md` and `.agent/` (notes for coding agents) removed.
 - PDF copies of the figures moved to `docs/figures/pdf/`; the unused `.binder/` setup removed; README, docstrings and comments trimmed to describe what each part does.
 

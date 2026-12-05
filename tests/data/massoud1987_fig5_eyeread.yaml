@@ -4,7 +4,8 @@
 source: massoud1987 Fig. 5, p.3420
 status: eye-read
 uncertainty_A: 5
-x0_A: 20          # start thickness used by the own calculation (massoud_pairing.py); the print gives 10-25 A
+x0_A: 12.5        # middle of the printed native oxide, "typically 10-15 A" (massoud1987 p.3416, page image checked 2026-12-04)
+x0_range_A: [10, 15]   # the test runs both ends; 20 A (earlier value) is outside the print
 points:           # temperature C: [[time min, thickness A], ...]
   800: [[100, 85], [250, 150], [500, 240], [750, 325], [1000, 395], [1250, 468]]
   900: [[18, 90], [50, 175], [100, 272], [200, 425], [300, 580]]

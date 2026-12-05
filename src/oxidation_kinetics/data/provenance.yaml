@@ -2126,6 +2126,30 @@ records:
   uncertainty:
     status: design choice
   notes: no DECISIONS.md entry names these defaults yet
+- site: kinetics.py#DG_RANGE_C
+  quantity: temperature range the Deal-Grove sets may be used over
+  code_units: degC
+  status: verified in print
+  source:
+    key: dealgrove1965
+    page_pdf: 5
+    locator: 'section 3, printed p.3773: temperature controlled to +-1 C over the range 700 to 1200 C'
+    citation: 'Deal, B. E.; Grove, A. S., "General Relationship for the Thermal Oxidation of Silicon", Journal of Applied Physics
+      36, 3770-3778 (1965)'
+    doi: 10.1063/1.1713945
+  printed:
+    cells:
+      '0': '700'
+      '1': '1200'
+    units: degC
+    transcribed_from: dealgrove1965 PDF p.5, page image viewed 2026-12-05
+  verified_by:
+    ref: ready-2026-12-05
+    method: page image viewed 2026-12-05
+  uncertainty:
+    status: not_stated
+    checked: 'dealgrove1965 PDF p.5 viewed 2026-12-05: no uncertainty on the range limits (the +-1 C there is temperature control)'
+  notes: use of the range as a refusal bound is DECISIONS D-27
 - site: kinetics.py#SI_CONSUMED_FRACTION
   quantity: silicon consumed per unit oxide grown
   code_units: '1'
@@ -2310,7 +2334,3 @@ records:
     ref: R1-2026-12-04
     method: page image read in the R1 provenance pass, 2026-12-04
   uncertainty: *id005
-  dispute:
-    register: proposed (A1 audit 2026-12-03)
-    note: page prints boron 3rd time 15 min (code 20) and arsenic 60-min <C_I>/C_I* 3.36 (code 3.16); code not changed here,
-      research thread confirming

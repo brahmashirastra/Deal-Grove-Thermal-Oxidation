@@ -173,7 +173,11 @@ def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_
     p = ARRHENIUS[env] if dg_set == "icf" else paramdata.dg_set(env, dg_set)
     if params is not None:
         p = {**p, **params}
-    temp_k = np.asarray(temp_c, dtype=float) + C_TO_K
+    tc = np.asarray(temp_c, dtype=float)
+    if np.any(tc < DG_RANGE_C[0] - 1e-9) or np.any(tc > DG_RANGE_C[1] + 1e-9):
+        raise RefusalError(f"Deal-Grove sets are measured over {DG_RANGE_C[0]:g}-{DG_RANGE_C[1]:g} C only; "
+                           f"got {temp_c} C (no extrapolation; silicon melts at 1414 C)")
+    temp_k = tc + C_TO_K
 
     # Base rate constants at 1 atm.
     B = arrhenius(p["B0"], p["EaB"], temp_k)    # Parabolic, diffusion-limited
@@ -195,6 +199,11 @@ def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_
 
     A = B / BA
     return B, BA, A
+
+# Temperature range the Deal-Grove sets may be used over: dealgrove1965 grew its dry and wet
+# oxides over 700-1200 C (p.3773, text). Wet below 900 C stays an allowed, flagged
+# extrapolation (WET_TABLE_VALID_MIN_C, C-04); outside 700-1200 C every set refuses.
+DG_RANGE_C = (700.0, 1200.0)
 
 MASSOUD_DG_SETS = ("massoud_1985", "massoud_1985_fit")
 

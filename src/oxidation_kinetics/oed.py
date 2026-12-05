@@ -93,16 +93,18 @@ TAU_V_S = dict(_AM82["tau_V_s"]["values"])
 
 # AM82 Table I, the validation target: time-averaged normalized diffusivity
 # and interstitial concentration against oxidation time in minutes.
+# Checked against the page image (antoniadis1982 PDF p.4, 2026-12-04): the third
+# boron row is 15 min and the arsenic 60-min supersaturation is 3.36.
 TABLE_I = {
     ("phosphorus", 1000.0): [(5, 6.38, 15.23), (10, 6.69, 14.22),
                              (20, 5.19, 12.78), (30, 4.43, 11.77),
                              (60, 3.53, 10.06)],
     ("boron", 1000.0): [(5, 5.24, 15.23), (10, 5.00, 14.22),
-                        (20, 4.24, 13.44), (30, 3.75, 11.77),
+                        (15, 4.24, 13.44), (30, 3.75, 11.77),
                         (60, 3.14, 10.06)],
     ("arsenic", 1090.0): [(5, 1.88, 4.78), (10, 2.05, 4.56),
                           (20, 1.76, 4.03), (30, 1.63, 3.76),
-                          (60, 1.46, 3.16)],
+                          (60, 1.46, 3.36)],
     ("antimony", 1100.0): [(5, 1.11, 4.62), (10, 0.92, 4.07),
                            (20, 0.66, 3.69), (30, 0.52, 3.48),
                            (60, 0.38, 3.01)],
